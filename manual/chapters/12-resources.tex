@@ -1,0 +1,497 @@
+% Автоматаар үүсгэсэн — эх файл: docs/resource-budget.md
+\chapter{Нөөцийн төсөв}
+
+Энэ бол \textbf{чиглүүлэх тооцоо}. Бодит утгыг Лаб 1-д өөрсдөө хэмжинэ.
+
+\hypertarget{pi-raspberry-pi-3b-1-gb-ux44bux43d-ux430ux440ux438ux444ux43cux435ux442ux438ux43a}{%
+\section{1. {[}Pi{]} Raspberry Pi 3B --- 1 GB-ын арифметик}\label{pi-raspberry-pi-3b-1-gb-ux44bux43d-ux430ux440ux438ux444ux43cux435ux442ux438ux43a}}
+
+\hypertarget{ux44eux443-ux445ux430ux430ux43dux430-ux44fux432ux434ux430ux433-ux432ux44d}{%
+\subsection{Юу хаана явдаг вэ}\label{ux44eux443-ux445ux430ux430ux43dux430-ux44fux432ux434ux430ux433-ux432ux44d}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Хэсэг\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+MiB\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Тэмдэглэл\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Нийт физик санах ой\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+1024\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+албан ёсны үзүүлэлт: 1 GB\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+GPU-д (\texttt{gpu\_mem})\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+−16\ldots−76\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+1 GB-тай загварт анхдагч \textbf{76}. \texttt{gpu\_mem} нь legacy тохиргоо --- Bookworm ба түүнээс хойш албан ёсоор дэмжигдэхгүй, тиймээс SETUP.md Б.3-т өмнө/дараа нь \textbf{хэмжинэ}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Цөм + firmware\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textasciitilde85\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+таамаг\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{Системд харагдах (\texttt{MemTotal})}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{\textasciitilde925} (хэмжинэ)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{free\ -m} энийг харуулна\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Pi OS Lite, headless, амарч байгаа\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+−90\ldots−130\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+systemd, sshd, journald\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Docker демон\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+−60\ldots−80\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{dockerd} + \texttt{containerd}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{Ажилд боломжтой}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{\textasciitilde720\ldots780}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux438ux440ux43cux44dux433ux438ux439ux43d-ux4afux439ux43bux447ux438ux43bux433ux44dux44dux43dux438ux439-ux442ux4e9ux441ux4e9ux432}{%
+\subsection{Ирмэгийн үйлчилгээний төсөв}\label{ux438ux440ux43cux44dux433ux438ux439ux43d-ux4afux439ux43bux447ux438ux43bux433ux44dux44dux43dux438ux439-ux442ux4e9ux441ux4e9ux432}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llll@{}}
+\toprule
+\begin{minipage}[b]{0.22\columnwidth}\raggedright
+Үйлчилгээ\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Compose хязгаар\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Бодит амралтын хэрэглээ\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Тэмдэглэл\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{mosquitto}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+128 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+12--25 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+Дараалал дүүрэхэд өснө: 100k мессеж × 250 B ≈ 25 MiB\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+ирмэгийн агент (venv)\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+200 MiB (systemd)\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+45--70 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+numpy \textasciitilde25 MiB эзэлнэ\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
++ TFLite дүгнэлт (Лаб 6)\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+↑\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
++40\ldots+90 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+загварын хэмжээ ба цонхноос хамаарна\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+VS Code Remote сервер\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+---\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\textbf{150--250 MiB}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+⚠ хэмжилтийн өмнө таслах!\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\textbf{Нийлбэр (Лаб 1--5):} \textasciitilde120 MiB → \textbf{600 MiB илүүдэлтэй.} Тав тухтай.
+\textbf{Нийлбэр (Лаб 6, дүгнэлттэй):} \textasciitilde200 MiB → \textbf{520 MiB илүүдэлтэй.} Хангалттай.
+\textbf{Лаб 8 (K3s):} доорх §3-ыг үзнэ үү --- энэ нь хамгийн чанга.
+
+\hypertarget{ux445ux44dux437ux44dux44d-ux430ux43dux445ux430ux430ux440ux430ux445-ux432ux44d}{%
+\subsection{Хэзээ анхаарах вэ}\label{ux445ux44dux437ux44dux44d-ux430ux43dux445ux430ux430ux440ux430ux445-ux432ux44d}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{free}\NormalTok{ {-}m }\KeywordTok{|} \FunctionTok{awk} \StringTok{\textquotesingle{}/Mem:/\{print $7 " MiB available"\}\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}ll@{}}
+\toprule
+Үлдэгдэл & Утга\tabularnewline
+\midrule
+\endhead
+\textgreater{} 400 MiB & хэвийн\tabularnewline
+150--400 MiB & болгоомжтой --- шинэ үйлчилгээ нэмэхээс өмнө хэмж\tabularnewline
+\textless{} 150 MiB & \textbf{аюултай} --- swap идэвхжиж, бүх саатал 10--100 дахин өснө\tabularnewline
+swap \texttt{si/so} \textgreater{} 0 & аль хэдийн хязгаарт хүрсэн. Энэ нь \textbf{хэмжилт}, алдаа биш.\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\texttt{tools/\allowbreak{}measure\_\allowbreak{}stack.\allowbreak{}sh\ -\/\allowbreak{}-role\ edge} эдгээрийг автоматаар шалгана.
+
+\hypertarget{ux437ux43a-ux437ux4e9ux4e9ux432ux440ux438ux439ux43d-ux43aux43eux43cux43fux44cux44eux442ux435ux440-ux4afux4afux43bux43dux438ux439-ux434ux430ux432ux445ux430ux440ux433ux430}{%
+\section{2. {[}ЗК{]} Зөөврийн компьютер --- үүлний давхарга}\label{ux437ux43a-ux437ux4e9ux4e9ux432ux440ux438ux439ux43d-ux43aux43eux43cux43fux44cux44eux442ux435ux440-ux4afux4afux43bux43dux438ux439-ux434ux430ux432ux445ux430ux440ux433ux430}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lllll@{}}
+\toprule
+\begin{minipage}[b]{0.17\columnwidth}\raggedright
+Үйлчилгээ\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Профайл\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Compose хязгаар\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Хүлээгдэх хэрэглээ\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Тэмдэглэл\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{emqx}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+core\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+1024 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+150--250 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Холболт нэмэгдэхэд \textasciitilde4 KiB/холболт\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{influxdb}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+core\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+1024 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+250--500 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Бичилтийн ачаалалтай өснө\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{grafana}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+core\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+512 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+120--200 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Самбарын тоогоор өснө\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{registry}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+core\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+384 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+60--110 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+FastAPI + SQLite\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{nodered}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+pipeline\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+512 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+120--200 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Урсгалын нарийвчлалаас\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{dex}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+app\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+256 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+30--60 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{graphql-api}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+app\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+512 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+80--150 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Python/FastAPI\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{ollama}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+ai\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+4096 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+загвараас\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+qwen2.5:1.5b q4 ≈ 1.2--1.6 GiB + KV\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{thingsboard}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+tb (сонголт)\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+2500 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+1200--1800 MiB\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+зөвхөн Лаб 2-ын харьцуулалт; албан ёсны заавар хөгжүүлэлтэд ч 4 GB RAM\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux43fux440ux43eux444ux430ux439ux43bux44bux43d-ux43dux438ux439ux43bux431ux44dux440}{%
+\subsection{Профайлын нийлбэр}\label{ux43fux440ux43eux444ux430ux439ux43bux44bux43d-ux43dux438ux439ux43bux431ux44dux440}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llll@{}}
+\toprule
+Хослол & Хязгаарын нийлбэр & Практикт & Docker Desktop-д хэрэгтэй\tabularnewline
+\midrule
+\endhead
+core & 2.9 GiB & 0.6--1.1 GiB & 4 GB\tabularnewline
+core + pipeline & 3.4 GiB & 0.7--1.3 GiB & 4 GB\tabularnewline
+core + pipeline + app & 4.2 GiB & 0.8--1.5 GiB & 4 GB\tabularnewline
++ ai (Лаб 8) & 8.2 GiB & 2.0--3.1 GiB & \textbf{6 GB}\tabularnewline
+core + tb (Лаб 2 сонголт) & 5.4 GiB & 1.8--2.9 GiB & \textbf{6 GB}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+"Практикт" ба "Хүлээгдэх хэрэглээ" багана нь \textbf{таамаг} --- \texttt{docker\ stats}-аар өөрсдөө хэмжинэ. Лаб 8-д үүн дээр K3s server VM (4 GB) нэмэгдэнэ → зөөврийн компьютерт \textbf{16 GB RAM тав тухтай} (§3).
+
+\begin{quote}
+\textbf{Харьцуулалт:} ThingsBoard ГАНЦААРАА 1.2--1.8 GiB эзэлнэ --- энэ нь Pi 3B-ийн НИЙТ санах ойноос \textbf{хоёр дахин их}. Лаб 2-ын хяналтын асуултад: "яагаад ирмэг дээр бүрэн платформ ажиллуулж болохгүй вэ?" гэдгийн тоон хариулт нь энэ.
+\end{quote}
+
+\hypertarget{ux43bux430ux431-8-k3s-server-ux43dux44c-vm-ux434ux44dux44dux440-pi-ux43dux44c-agent}{%
+\section{3. Лаб 8 --- K3s: server нь VM дээр, Pi нь agent}\label{ux43bux430ux431-8-k3s-server-ux43dux44c-vm-ux434ux44dux44dux440-pi-ux43dux44c-agent}}
+
+K3s-ийн албан ёсны доод шаардлага: \textbf{server 2 цөм / 2 GB}, \textbf{agent 1 цөм / 512 MB}. Тиймээс K3s \textbf{server} нь зөөврийн компьютер дээрх Ubuntu Server VM-д, Raspberry Pi 3B нь зөвхөн \textbf{agent} болж нэгдэнэ (дэлгэрэнгүй: \texttt{lab08/\allowbreak{}k3s/\allowbreak{}README.\allowbreak{}md}). Pi дээр Compose-ийн mosquitto ба Docker демоныг зогсооно --- хоёуланг зэрэг ажиллуулах орон зай байхгүй, мөн ижил client ID-тай хоёр гүүр \texttt{bridge/state}-ийг анивчуулна.
+
+\hypertarget{pi-pi-3b-agent}{%
+\subsection{3.1 {[}Pi{]} Pi 3B (agent)}\label{pi-pi-3b-agent}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Хэсэг\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+MiB\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Эх сурвалж / тэмдэглэл\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{MemTotal}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textasciitilde925\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+SETUP.md Б.3-т хэмжсэн утгаа бич\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+OS (Lite, headless)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+90--130\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+таамаг --- хэмжинэ\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+k3s agent (containerd + kubelet + flannel)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{≈ 268}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+K3s Resource Profiling-ийн \textbf{Pi 4B} хэмжилт (Pi 3B-д албан ёсны тоо алга)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{Pod-уудад бодитоор үлдэх}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{≈ 525--565}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+925 − OS − agent\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+Товлогч (scheduler) бодит RSS-ийг биш, \textbf{Allocatable} ба \texttt{requests}-ийн нийлбэрийг харьцуулна. K3s-ийн kubelet-д \textbf{reserved санах ой тавиагүй}, hard eviction нь зөвхөн дискний (\texttt{imagefs}/\allowbreak\texttt{nodefs} 5 \%) --- санах ойн босго \textbf{байхгүй} (K3s CIS Self-Assessment). Тиймээс \textbf{Allocatable ≈ Capacity ≈ 925 Mi}.
+
+\begingroup\scriptsize\begin{longtable}[]{@{}ll@{}}
+\toprule
+Pod & \texttt{requests}\tabularnewline
+\midrule
+\endhead
+\texttt{mosquitto} & 32 Mi\tabularnewline
+\texttt{edge-agent} × N & 96 Mi × N (N = 1 → нийт \textbf{128 Mi})\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\textbf{HPA-ийн гол зөрчил (Лаб 8):} товлогчийн тооцоогоор \texttt{32\ +\ 96·N\ ≤\ 925} → \textbf{N\_sched ≈ 9} хүртэл "багтана". Гэтэл бодит ≈ 545 MiB-д \textasciitilde110 MiB-ийн агент \textbf{N\_real ≈ 4--5}-аас илүү багтахгүй. Үр дүн нь \texttt{Pending} биш --- цөмийн OOM killer (\texttt{OOMKilled}) эсвэл swap дээр мөлхөх. Аль нь болсныг \texttt{kubectl\ top} + \texttt{free\ -m} + \texttt{vmstat}-аар хэмжиж нотолно.
+
+\hypertarget{vm-server-vm-ux431ux430-ux437ux43a-ux437ux4e9ux4e9ux432ux440ux438ux439ux43d-ux43aux43eux43cux43fux44cux44eux442ux435ux440}{%
+\subsection{3.2 {[}VM{]} Server VM ба {[}ЗК{]} зөөврийн компьютер}\label{vm-server-vm-ux431ux430-ux437ux43a-ux437ux4e9ux4e9ux432ux440ux438ux439ux43d-ux43aux43eux43cux43fux44cux44eux442ux435ux440}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+Хэсэг & Утга & Эх сурвалж\tabularnewline
+\midrule
+\endhead
+K3s server + 1 agent (ачаалалгүй) & ≈ \textbf{1428 M} & K3s Resource Profiling (x86\_64)\tabularnewline
+VM-ийн RAM & доод \textbf{2 GB}, санал \textbf{4 GB}; ≥ 2 vCPU & K3s Requirements\tabularnewline
+Docker Desktop (үүлний стек + Ollama) & 6 GB & §2, SETUP.md А.2\tabularnewline
+\textbf{Зөөврийн компьютерт нийт} & 6 + 4 GB + хост OS → \textbf{16 GB} тав тухтай &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\begin{quote}
+\texttt{traefik}/\allowbreak\texttt{servicelb}-ийг унтраах эсэх нь \textbf{server VM}-ийн суулгалтын асуудал (Pi биш) --- \texttt{lab08/\allowbreak{}k3s/\allowbreak{}README.\allowbreak{}md}.
+\end{quote}
+
+\hypertarget{ux441ux430ux43dux430ux43cux436}{%
+\section{4. Санамж}\label{ux441ux430ux43dux430ux43cux436}}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{deploy.\allowbreak{}resources.\allowbreak{}limits} нь \textbf{хязгаар} л тавьдаг, нөөц \textbf{баталгаажуулдаггүй}. Pi дээр хязгаарыг давсан контейнерийг цөм OOM-оор устгана; лог нь \texttt{docker\ inspect\ \textless{}c\textgreater{}\ \textbar{}\ grep\ OOMKilled}.
+\item
+  Cgroup-ийн санах ойн хянагч (\texttt{cgroup\_\allowbreak{}memory=\allowbreak{}1\ cgroup\_\allowbreak{}enable=\allowbreak{}memory}) нь \texttt{docker\ stats}-ын санах ойн тоо ба K3s agent-д хэрэгтэй (SETUP.md Б.5).
+\item
+  Идэвхтэй хөргөлт байхгүй бол Pi 3B ачаалал дор 80--85 °C-д хүрч давтамжаа бууруулна --- бүх хэмжилт гажина. \texttt{vcgencmd\ get\_\allowbreak{}throttled} нь \textbf{\texttt{0x0}} байх ёстой.
+\item
+  microSD-гийн бичих хурд нь mosquitto persistence ба swap-ыг зэрэг хязгаарлана. Лаб 5-д үүнийг бодитоор хэмжинэ.
+\item
+  Хэмжилтийн өмнө \textbf{VS Code Remote серверийг таслах}: \texttt{pkill\ -f\ vscode-server}. VS Code-ийн баримтаар Remote-SSH-ийн хостод 1 GB RAM \emph{шаардлагатай} --- Pi 3B-д энэ бол том зардал; ялгааг Лаб 1-д хэмж.
+\end{itemize}
+
+\hypertarget{ux44dux445-ux441ux443ux440ux432ux430ux43bux436}{%
+\section{Эх сурвалж}\label{ux44dux445-ux441ux443ux440ux432ux430ux43bux436}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llll@{}}
+\toprule
+\begin{minipage}[b]{0.22\columnwidth}\raggedright
+\#\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Эх сурвалж\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Юуг баталгаажуулсан\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Хандсан\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://www.raspberrypi.com/documentation/computers/legacy_config_txt.html}{Legacy config.\allowbreak{}txt --- gpu\_\allowbreak{}mem} (\href{https://github.com/raspberrypi/documentation/blob/develop/documentation/asciidoc/computers/legacy_config_txt/legacy.adoc}{эх 1}, \href{https://github.com/raspberrypi/documentation/blob/develop/documentation/asciidoc/computers/legacy_config_txt/memory.adoc}{эх 2})\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+1 GB-д анхдагч 76; legacy, Bookworm+ дээр дэмжигдэхгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.k3s.io/installation/requirements}{K3s --- Requirements}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+server 2 цөм/2 GB, agent 1 цөм/512 MB; Raspberry Pi-гийн cgroup\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+3\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.k3s.io/reference/resource-profiling}{K3s --- Resource Profiling}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+agent (Pi 4B) ≈ 268 M; server + 1 agent (x86\_64) ≈ 1428 M\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.k3s.io/security/self-assessment-1.12}{K3s --- CIS 1.\allowbreak{}12 Self-Assessment}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+kubelet: reserved алга, \texttt{evictionHard} зөвхөн imagefs/nodefs\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+5\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/}{Kubernetes --- Reserve Compute Resources}, \href{https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/}{Resource Management for Pods}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+Allocatable = Capacity − reserved − eviction; товлогч \texttt{requests}-ээр шийднэ\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+6\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://thingsboard.io/docs/installation/docker/}{ThingsBoard CE --- Docker}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+PoC-д 4 GB RAM\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+7\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.docker.com/reference/compose-file/deploy/}{Compose Deploy Specification --- resources}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{limits} нь платформ хуваарилахыг хориглох дээд хязгаар, \texttt{reservations} нь баталгаа\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+8\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://code.visualstudio.com/docs/remote/ssh}{VS Code --- Remote Development using SSH}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+алсын хостод 1 GB RAM шаардлагатай\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+9\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://www.raspberrypi.com/documentation/computers/raspberry-pi.html\#frequency-management-and-thermal-control}{Frequency management and thermal control} (\href{https://github.com/raspberrypi/documentation/blob/develop/documentation/asciidoc/computers/raspberry-pi/frequency-management.adoc}{эх})\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+80--85 °C throttle\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup

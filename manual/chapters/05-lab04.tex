@@ -1,0 +1,1822 @@
+% Автоматаар үүсгэсэн — эх файл: lab04/README.md
+\chapter{Лаб 4 — Багтаамжийн хязгаар: ирмэг ба үүл}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}ll@{}}
+\toprule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\textbf{7 хоног}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+IX\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\textbf{Хугацаа}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+4 цаг\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\textbf{Суралцахуйн үр дүн}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+ҮД2 (өргөтгөх боломжтой backend), ҮД4, ҮД6, ҮД8\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\textbf{Үнэлгээ}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+\textbf{10 минутын багийн ҮЗҮҮЛЭН} (бичгийн тайлан биш), 10 оноо\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\textbf{Гол хэмжилт}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Аль нөөц ХАМГИЙН ТҮРҮҮНД ханав --- RAM, CPU, 100 Mb/s өгсөх урсгал (uplink) эсвэл microSD\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux437ux43eux440ux438ux43bux433ux43e}{%
+\section{1. Зорилго}\label{ux437ux43eux440ux438ux43bux433ux43e}}
+
+Энэ бол хичээлийн \textbf{гол лаборатори}. Та нэг брокер биш, \textbf{хоёр брокерыг} ачаалж, тэдгээрийн хязгаарыг харьцуулна:
+
+\begin{itemize}
+\tightlist
+\item
+  {[}Pi{]} Raspberry Pi 3B дээрх \textbf{mosquitto} --- 1 GB RAM, 4 × Cortex-A53 (1.2 GHz), 100 Mb/s Ethernet, 4 × USB 2.0, microSD. Контейнер нь \textbf{128 MiB} санах ойн хязгаартай (\texttt{edge/\allowbreak{}docker-compose.\allowbreak{}yml})
+\item
+  {[}ЗК{]} Зөөврийн компьютер дээрх \textbf{EMQX} --- олон GB RAM, олон цөм, SSD
+\end{itemize}
+
+Гурван асуултад тоон хариулт өгнө:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Хоёр брокер тус бүр хэдэн холболт, хэдэн мессеж/сек даах вэ?
+\item
+  \textbf{Аль нөөц түрүүлж ханав?} --- RAM (хост эсвэл контейнерийн хязгаар), CPU, өгсөх урсгал (uplink), эсвэл microSD. Хариултаа \textbf{нотол}, зүгээр битгий бич.
+\item
+  Мессежийг хаана боловсруулах вэ --- брокер дээр (EMQX rule engine) үү, тусдаа хэрэглэгч дээр үү?
+\end{enumerate}
+
+\begin{quote}
+\textbf{Хамгийн чухал зарчим:} "Pi 3B 200 холболт даасан" гэдэг нь хариулт биш. "200 холболт дээр сул RAM 118 MiB болж swap \texttt{si/so} тэгээс өссөн, харин CPU 140\% буюу 4 цөмийн 35\% л байсан --- тиймээс хязгаар нь \textbf{санах ой}" гэдэг нь хариулт. Үзүүлэнгийн оноо энэ ялгаан дээр тогтоно.
+\end{quote}
+
+\begin{quote}
+\textbf{Анхаар:} энэ лабораторийг \textbf{үзүүлэнгээр} үнэлнэ. Багийн гурван гишүүн бүгд ярина. Слайд шаардлагагүй --- ажиллаж буй график ба тоо хангалттай.
+\end{quote}
+
+\hypertarget{ux443ux440ux44cux434ux447ux438ux43bux441ux430ux43d-ux43dux4e9ux445ux446ux4e9ux43b-ux431ux430-ux431ux44dux43bux442ux433ux44dux43b-20-ux43cux438ux43d}{%
+\section{2. Урьдчилсан нөхцөл ба бэлтгэл (20 мин)}\label{ux443ux440ux44cux434ux447ux438ux43bux441ux430ux43d-ux43dux4e9ux445ux446ux4e9ux43b-ux431ux430-ux431ux44dux43bux442ux433ux44dux43b-20-ux43cux438ux43d}}
+
+\begin{itemize}
+\tightlist
+\item
+  Лаб 1--3 дууссан. \textbf{Лаб 1-ийн Хүснэгт 1.5 (ирмэгийн ачааллын хариу үйлдэл) ба Лаб 3-ын Хүснэгт 3.6 (ачааллын хэмжээний нөлөө) гар дор байх ёстой} --- өнөөдөр тэдгээрээс таамаг гаргана.
+\item
+  Лаб 2-ын authenticator унтраалттай (\texttt{authn\ false}).
+\end{itemize}
+
+\begin{quote}
+☞ \textbf{Алхмуудыг дарааллаар нь хий.} Алхам бүрийн төгсгөлд ✓ \textbf{Шалгах} хэсэг бий. Үр дүн нь таарахгүй бол \textbf{цааш бүү яв} --- ✗ мөр эсвэл §8-аас шалтгааныг ол.
+\end{quote}
+
+\hypertarget{ux442ux435ux440ux43cux438ux43dux430ux43bux443ux443ux434}{%
+\subsection{2.1 Терминалууд}\label{ux442ux435ux440ux43cux438ux43dux430ux43bux443ux443ux434}}
+
+Энэ лабд \textbf{таван} терминал хэрэгтэй --- Алхам 3-т гурван Pi цонх зэрэг ажиллана:
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+Цонх & Хаана & Хэрхэн нээх\tabularnewline
+\midrule
+\endhead
+\textbf{{[}Pi-1{]}} & Raspberry Pi & PowerShell таб → \texttt{ssh\ pi}\tabularnewline
+\textbf{{[}Pi-2{]}} & Raspberry Pi & шинэ PowerShell таб → \texttt{ssh\ pi}\tabularnewline
+\textbf{{[}Pi-3{]}} & Raspberry Pi & шинэ PowerShell таб → \texttt{ssh\ pi}\tabularnewline
+\textbf{{[}ЗК · Ubuntu-1{]}} & Зөөврийн компьютер (WSL) & Terminal-ын \texttt{▼} → \textbf{Ubuntu}\tabularnewline
+\textbf{{[}ЗК · Ubuntu-2{]}} & Зөөврийн компьютер (WSL) & дахин \texttt{▼} → \textbf{Ubuntu}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\texttt{\textless{}PI\_\allowbreak{}IP\textgreater{}} --- \textbf{{[}Pi-1{]}} \texttt{hostname\ -I}. \texttt{\textless{}LAPTOP\_\allowbreak{}IP\textgreater{}} --- \textbf{{[}ЗК · PowerShell{]}} \texttt{ipconfig}.
+
+\hypertarget{ux43eux440ux447ux43dux43eux43e-ux431ux44dux43bux442ux433ux44dux445-ux446ux43eux43dux445-ux43dux44dux44dux445-ux431ux4afux440ux442-ux430ux436ux438ux43bux43bux443ux443ux43bux43dux430}{%
+\subsection{\texorpdfstring{2.2 Орчноо бэлтгэх --- \textbf{цонх нээх бүрт} ажиллуулна}{2.2 Орчноо бэлтгэх --- цонх нээх бүрт ажиллуулна}}\label{ux43eux440ux447ux43dux43eux43e-ux431ux44dux43bux442ux433ux44dux445-ux446ux43eux43dux445-ux43dux44dux44dux445-ux431ux4afux440ux442-ux430ux436ux438ux43bux43bux443ux443ux43bux43dux430}}
+
+\textbf{{[}ЗК · Ubuntu-1{]}} ба \textbf{{[}ЗК · Ubuntu-2{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302 }\KeywordTok{\&\&} \BuiltInTok{source}\NormalTok{ .venv/bin/activate}
+\KeywordTok{set} \ExtensionTok{{-}a} \KeywordTok{\&\&} \BuiltInTok{source}\NormalTok{ \textasciitilde{}/cnc302/stack/.env }\KeywordTok{\&\&} \KeywordTok{set} \ExtensionTok{+a}
+\FunctionTok{mkdir}\NormalTok{ {-}p measurements}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{stack/.env}-ийг ачаалснаар \texttt{EMQX\_\allowbreak{}API\_\allowbreak{}KEY}, \texttt{EMQX\_\allowbreak{}API\_\allowbreak{}SECRET}, \texttt{EMQX\_\allowbreak{}DASHBOARD\_\allowbreak{}PASSWORD} бэлэн болно. EMQX 5-ын REST API самбарын нэр/нууц үгээр Basic auth \textbf{хүлээн авдаггүй} тул \texttt{collect\_\allowbreak{}metrics.\allowbreak{}py} эхлээд API түлхүүрийг (Лаб 2), байхгүй бол \texttt{/api/v5/login}-ийг ашиглана.
+
+\textbf{{[}Pi-1{]}}, \textbf{{[}Pi-2{]}}, \textbf{{[}Pi-3{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302}
+\VariableTok{PY=}\NormalTok{\textasciitilde{}/cnc302/edge/.venv/bin/python}
+\KeywordTok{set} \ExtensionTok{{-}a} \KeywordTok{\&\&} \BuiltInTok{source}\NormalTok{ \textasciitilde{}/cnc302/edge/.env }\KeywordTok{\&\&} \KeywordTok{set} \ExtensionTok{+a}
+\FunctionTok{mkdir}\NormalTok{ {-}p measurements}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{ux43dux44dux433-ux443ux434ux430ux430ux433ux438ux439ux43d-ux431ux44dux43bux442ux433ux44dux43b}{%
+\subsection{2.3 Нэг удаагийн бэлтгэл}\label{ux43dux44dux433-ux443ux434ux430ux430ux433ux438ux439ux43d-ux431ux44dux43bux442ux433ux44dux43b}}
+
+\textbf{(а) Pi дээр \texttt{requests} сан.} \texttt{lab04/\allowbreak{}collect\_\allowbreak{}metrics.\allowbreak{}py} нь \texttt{requests}-ийг ашигладаг, харин ирмэгийн venv-д зөвхөн \texttt{paho-mqtt} бий:
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ pull}
+\VariableTok{$PY} \ExtensionTok{{-}m}\NormalTok{ pip install }\StringTok{"requests\textgreater{}=2.31,\textless{}3"}
+\VariableTok{$PY} \ExtensionTok{{-}c} \StringTok{"import requests, paho.mqtt; print(\textquotesingle{}OK\textquotesingle{})"}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{OK}.
+
+\textbf{(б) Компьютер дээр emqtt-bench дүрс.} Ачаалал үүсгэгч \texttt{emqtt-bench}-ийг Docker-оор ажиллуулна:
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ pull}
+\ExtensionTok{docker}\NormalTok{ pull emqx/emqtt{-}bench:0.6.3}
+\ExtensionTok{docker}\NormalTok{ run {-}{-}rm emqx/emqtt{-}bench:0.6.3 pub {-}{-}help }\KeywordTok{|} \FunctionTok{head}\NormalTok{ {-}3}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{Usage:\allowbreak{}\ emqtt\_\allowbreak{}bench\ pub\ \ldots{}}. Дүрс amd64 ба arm64-д бий.
+
+\begin{quote}
+Албан ёсны баримт: \href{https://github.com/emqx/emqtt-bench}{emqtt-bench README} --- \texttt{conn} / \texttt{sub} / \texttt{pub} дэд команд; \texttt{-c} клиентийн тоо, \texttt{-i} холбогдох завсар (мс), \texttt{-I} нийтлэх завсар (мс), \texttt{-s} ачааллын хэмжээ, \texttt{-q} QoS, \texttt{-t} сэдэв (\texttt{\%i} = клиентийн дэс дугаар); анхдагчаар MQTT 5.0 (\texttt{-V\ 5}). Docker-оор ажиллуулахад хостын \texttt{ulimit\ -n} контейнерт шилждэггүй тул \texttt{loadtest.sh} \texttt{-\/\allowbreak{}-ulimit\ nofile=\allowbreak{}65535:\allowbreak{}65535} өгдөг --- Ubuntu дээр \texttt{ulimit}-ыг өөрчлөх шаардлагагүй.
+\end{quote}
+
+\hypertarget{ux443ux440ux44cux434ux447ux438ux43bux441ux430ux43d-ux448ux430ux43bux433ux430ux43bux442}{%
+\subsection{2.4 Урьдчилсан шалгалт}\label{ux443ux440ux44cux434ux447ux438ux43bux441ux430ux43d-ux448ux430ux43bux433ux430ux43bux442}}
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/stack }\KeywordTok{\&\&} \FunctionTok{make}\NormalTok{ up }\KeywordTok{\&\&} \FunctionTok{make}\NormalTok{ health}
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Дөрвөн мөр \texttt{200}.
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/edge }\KeywordTok{\&\&} \FunctionTok{make}\NormalTok{ check }\KeywordTok{\&\&} \FunctionTok{make}\NormalTok{ up }\KeywordTok{\&\&} \FunctionTok{make}\NormalTok{ mem}
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Бүгд \texttt{OK}, \texttt{throttled=0x0}.
+
+\hypertarget{ux43eux43dux43eux43bux44bux43d-ux441ux430ux43dux443ux443ux43bux433ux430}{%
+\section{3. Онолын сануулга}\label{ux43eux43dux43eux43bux44bux43d-ux441ux430ux43dux443ux443ux43bux433ux430}}
+
+\hypertarget{ux445ux430ux43dux430ux43bux442-saturation-ux433ux443ux440ux432ux430ux43d-ux4afux435-ux448ux430ux442ux442ux430ux439}{%
+\subsection{Ханалт (saturation) гурван үе шаттай}\label{ux445ux430ux43dux430ux43bux442-saturation-ux433ux443ux440ux432ux430ux43d-ux4afux435-ux448ux430ux442ux442ux430ux439}}
+
+Ачаалал нэмэгдэхэд систем эхлээд \textbf{шугаман} өснө, дараа нь \textbf{тэгширнэ}, эцэст нь \textbf{буурна}. Сүүлийн үе шат хамгийн аюултай: систем ажиллаж байгаа мэт харагдаад бодит хүчин чадал нь буурсан байдаг. Түүнийг олж харах нь энэ лабораторийн зорилго.
+
+\hypertarget{ux434ux4e9ux440ux432ux4e9ux43d-ux431ux43eux43bux43eux43cux436ux438ux442-ux445ux44fux437ux433ux430ux430ux440ux43bux430ux433ux447-ux431ux430-ux442ux44dux434ux433ux44dux44dux440ux438ux439ux43d-ux433ux430ux440ux44bux43d-ux4afux441ux44dux433}{%
+\subsection{Дөрвөн боломжит хязгаарлагч ба тэдгээрийн гарын үсэг}\label{ux434ux4e9ux440ux432ux4e9ux43d-ux431ux43eux43bux43eux43cux436ux438ux442-ux445ux44fux437ux433ux430ux430ux440ux43bux430ux433ux447-ux431ux430-ux442ux44dux434ux433ux44dux44dux440ux438ux439ux43d-ux433ux430ux440ux44bux43d-ux4afux441ux44dux433}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Хязгаарлагч\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Ямар тоогоор илэрнэ\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Хаанаас харах\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{RAM --- контейнер}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+mosquitto-гийн \texttt{MEM\ \%} 100-д ойртоно; kernel OOM-оор алагдаж дахин асна\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{docker\ stats}, \texttt{mem\_\allowbreak{}mosquitto\_\allowbreak{}pct}, \texttt{docker\ inspect\ -f\ \textquotesingle{}\{\{.State.OOMKilled\}\}\textquotesingle{}\ cnc302-mosquitto}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{RAM --- хост}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+сул RAM 150 MiB-ээс доош, swap \texttt{si/so} \textgreater{} 0\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{measure\_\allowbreak{}stack.\allowbreak{}sh}, \texttt{vmstat\ 1}, \texttt{swap\_\allowbreak{}out\_\allowbreak{}pages\_\allowbreak{}s}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{CPU}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+нийт CPU 380--400\% (4 цөм × 100\%)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{docker\ stats}, \texttt{cpu\_\allowbreak{}total\_\allowbreak{}pct}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{Өгсөх урсгал (uplink)}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{net\_\allowbreak{}tx\_\allowbreak{}mbit} тооцоолсон таазад ойртоно, саатал огцом өснө\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{collect\_\allowbreak{}metrics.\allowbreak{}py}, доорх арифметик\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{microSD}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+I/O хүлээлт (\texttt{wa}) өснө, mosquitto-гийн persistence удаашрана\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{vmstat\ 1}, \texttt{iostat}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\begin{quote}
+Албан ёсны баримт: \href{https://man7.org/linux/man-pages/man8/vmstat.8.html}{vmstat(8)} --- \texttt{si}: дискнээс swap-аар орж ирсэн санах ой (/с), \texttt{so}: диск рүү swap хийсэн санах ой (/с), \texttt{wa}: I/O хүлээсэн хугацаа. \href{https://docs.docker.com/engine/containers/resource_constraints/}{Docker --- Resource constraints}: санах ойн хязгаарыг хэтэрвэл kernel контейнер доторх процессыг OOM-оор алдаг; \texttt{-\/-memory} өгөөд \texttt{-\/-memory-swap} өгөөгүй бол хостод swap байвал контейнер хязгаартайгаа тэнцэх хэмжээний swap ашиглаж болно.
+\end{quote}
+
+Pi 3B дээр \textbf{RAM (эхлээд контейнерийн 128 MiB) түрүүлнэ, CPU биш} гэдэг бол таамаг. Өнөөдөр үүнийг батлах эсвэл няцаах нь та.
+
+\hypertarget{ux4e9ux433ux441ux4e9ux445-ux443ux440ux441ux433ux430ux43bux44bux43d-uplink-ux430ux440ux438ux444ux43cux435ux442ux438ux43a-ux445ux44dux43cux436ux438ux445ux44dux44dux441ux44dux44d-ux4e9ux43cux43dux4e9-ux442ux43eux43eux446ux43eux43eux43b}{%
+\subsection{Өгсөх урсгалын (uplink) арифметик --- хэмжихээсээ ӨМНӨ тооцоол}\label{ux4e9ux433ux441ux4e9ux445-ux443ux440ux441ux433ux430ux43bux44bux43d-uplink-ux430ux440ux438ux444ux43cux435ux442ux438ux43a-ux445ux44dux43cux436ux438ux445ux44dux44dux441ux44dux44d-ux4e9ux43cux43dux4e9-ux442ux43eux43eux446ux43eux43eux43b}}
+
+Зөвхөн ачааллыг (\texttt{S\ ×\ 8}) тоолбол зурвасыг дутуу үнэлнэ. Нэг MQTT мессеж утсан дээр дараах давхаргуудыг зөөнө:
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Давхарга\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Байт\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Эх сурвалж\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+MQTT 5.0 PUBLISH: fixed header 1 + Remaining Length 1--2 + сэдвийн урт 2 + сэдэв \emph{L} + Packet Identifier 2 (QoS \textgreater{} 0) + Property Length 1 + ачаалал \emph{S}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+7 + \emph{L} + \emph{S} (\emph{S} ≥ \textasciitilde120 үед)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+MQTT 5.0 §2.1, §1.5.5, §3.3\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+TCP толгой 20 + timestamps option 12 (Linux-д анхдагчаар идэвхтэй)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+32\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+RFC 9293, RFC 7323\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+IPv4 толгой\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+20\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+RFC 791\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Ethernet толгой 14 + FCS 4 + преамбул 8 + кадр хоорондын завсар 12\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+38\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+IEEE 802.3 (курсын таамаглал)\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+TCP сегмент бүрт 90 байт нэмэгдэнэ (MTU 1500 → MSS 1448). Хэд хэдэн жижиг мессеж нэг сегментэд нийлбэл нэмэгдэл багасна --- тиймээс доорх нь \textbf{дээд} үнэлгээ:
+
+\begin{verbatim}
+B_утас (Б)      = (7 + L + S) + ⌈(7 + L + S) / 1448⌉ × 90
+Bitrate (Mbit/с) = N_холболт × R_мсж/с × B_утас × 8 / 1 000 000
+\end{verbatim}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llll@{}}
+\toprule
+\begin{minipage}[b]{0.22\columnwidth}\raggedright
+Жишээ (QoS 1, сэдэв \emph{L} ≈ 40 Б)\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+MQTT (Б)\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Утсан дээр (Б)\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+100 Mb/s-ийн онолын тааз\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+\emph{S} = 200 Б\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+249\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+339\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+≈ 36 900 мсж/с\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+\emph{S} = 2000 Б\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2 050\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2 230 (2 сегмент)\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+≈ 5 600 мсж/с\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\texttt{loadtest.sh} нь \texttt{pub} горимд «зөвхөн ачаалал» ба «утсан дээр ≈» хоёр тоог хэвлэнэ. Энэ бол \textbf{онолын} тааз: TCP ACK, PUBACK, брокерын боловсруулалт, Pi-гийн CPU нь бодит таазыг үүнээс доош буулгана --- хэдий хэр доош вэ гэдэг нь таны хэмжилт.
+
+\begin{quote}
+\textbf{Урхи:} \texttt{loadtest.sh}-ийн анхдагч сэдэв нь \texttt{cnc302/\allowbreak{}bench/\allowbreak{}\%i/\allowbreak{}telemetry}. Гүүр нь зөвхөн \texttt{cnc302/\allowbreak{}\textless{}SITE\textgreater{}/\allowbreak{}\#}-ийг үүл рүү дамжуулдаг тул \textbf{анхдагч ачаалал өгсөх урсгалыг огт хөндөхгүй} --- зөвхөн Pi-гийн mosquitto-г ачаална. Өгсөх урсгалыг ачаалах бол \texttt{TOPIC}-ыг гүүрээр дамжих угтвартай болгоно (Алхам 3.3). Тэгэхэд мессеж бүр Pi-гийн Ethernet-ээр \textbf{хоёр удаа} гарна: зөөврийн компьютерээс Pi руу (Pi-д rx), гүүрээр Pi-гаас EMQX руу (Pi-гаас tx). 100 Mb/s Ethernet full-duplex бол хоёр чиглэл тус тусдаа 100 Mb/s --- \texttt{net\_\allowbreak{}tx\_\allowbreak{}mbit} ба \texttt{net\_\allowbreak{}rx\_\allowbreak{}mbit}-ийг хоёуланг нь ажигла.
+\end{quote}
+
+\hypertarget{ux445ux430ux430ux43dux430-ux431ux43eux43bux43eux432ux441ux440ux443ux443ux43bux430ux445-ux432ux44d}{%
+\subsection{Хаана боловсруулах вэ}\label{ux445ux430ux430ux43dux430-ux431ux43eux43bux43eux432ux441ux440ux443ux443ux43bux430ux445-ux432ux44d}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Байрлал\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Давуу тал\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Сул тал\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Брокер дээр (EMQX rule engine)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+хамгийн бага саатал, нэмэлт үсрэлт үгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+брокерын CPU иднэ, SQL-ээр хязгаарлагдмал\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Тусдаа хэрэглэгч (Node-RED, Python)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+бүрэн уян хатан, тусад нь өргөтгөнө\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+нэмэлт үсрэлт, нэмэлт үйлчилгээ\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Ирмэг дээр (агент)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+өгсөх урсгал (uplink) хэмнэнэ, холбоос тасарсан ч ажиллана\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Pi-гийн CPU/RAM хязгаартай\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux430ux43bux445ux43cux443ux443ux434}{%
+\section{4. Алхмууд}\label{ux430ux43bux445ux43cux443ux443ux434}}
+
+\begin{figure}
+\centering
+\includegraphics{figures/fig-loadtest.pdf}
+\caption{Зураг 4.1 --- Ачааллын туршилтын бүтэц: emqtt-bench (зөөврийн компьютер) → ирмэгийн Mosquitto (Pi 3B) ба үүлний EMQX, хэмжүүр цуглуулалт}
+\end{figure}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lllll@{}}
+\toprule
+Алхам & Хаана & Юу хийх & Мин & Хүснэгт\tabularnewline
+\midrule
+\endhead
+1 & {[}Pi{]}{[}ЗК{]} & Суурь төлөв & 20 & 4.1\tabularnewline
+2 & {[}ЗК{]} & Таамаг (хэмжихээс өмнө) & 25 & 4.2\tabularnewline
+3 & {[}ЗК{]}{[}Pi{]} & Ирмэгийн ачааллын тест & 60 & 4.3, 4.4\tabularnewline
+4 & {[}ЗК{]} & Үүлний ачааллын тест & 45 & 4.5\tabularnewline
+5 & {[}ЗК{]} & EMQX rule engine & 30 & 4.6\tabularnewline
+6 & {[}ЗК{]} & Ханалтын шинжилгээ & 30 & 4.7, 4.8\tabularnewline
+7 & {[}ЗК{]} & Багтаамжийн томьёо & 15 & ---\tabularnewline
+8 & {[}ЗК{]} & Үзүүлэн ба Git & 15 & ---\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\begin{quote}
+⚠ \textbf{Ачаалал ҮРГЭЛЖ өөр хостоос ирнэ.} \texttt{loadtest.sh} нь \textbf{зөвхөн компьютер дээр} ажиллана --- Pi дээр ажиллуулбал Pi өөрийгөө ачаална.
+\end{quote}
+
+\hypertarget{ux430ux43bux445ux430ux43c-1-ux441ux443ux443ux440ux44c-ux442ux4e9ux43bux4e9ux432-ux445ux43eux451ux440-ux445ux43eux441ux442-ux434ux44dux44dux440-20-ux43cux438ux43d-piux437ux43a}{%
+\subsection{Алхам 1 --- Суурь төлөв, хоёр хост дээр (20 мин) {[}Pi{]}{[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-1-ux441ux443ux443ux440ux44c-ux442ux4e9ux43bux4e9ux432-ux445ux43eux451ux440-ux445ux43eux441ux442-ux434ux44dux44dux440-20-ux43cux438ux43d-piux437ux43a}}
+
+Ачаалал өгөхийн өмнөх төлөв. Дараагийн бүх тоо үүнтэй харьцуулагдана.
+
+\textbf{1.1 Pi.} Ирмэгийн агент ажиллаж байвал зогсоо (\texttt{Ctrl\ +\ C}):
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{pkill}\NormalTok{ {-}f vscode{-}server}
+\FunctionTok{bash}\NormalTok{ tools/measure\_stack.sh {-}{-}role edge }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ measurements/l4{-}01{-}edge.txt}
+\ExtensionTok{mosquitto\_sub}\NormalTok{ {-}h localhost {-}t }\StringTok{\textquotesingle{}$SYS/broker/clients/connected\textquotesingle{}}\NormalTok{ {-}C 1}
+\ExtensionTok{mosquitto\_sub}\NormalTok{ {-}h localhost {-}t }\StringTok{\textquotesingle{}$SYS/broker/store/messages/count\textquotesingle{}}\NormalTok{ {-}C 1}
+\ExtensionTok{docker}\NormalTok{ stats {-}{-}no{-}stream {-}{-}format }\StringTok{\textquotesingle{}\{\{.Name\}\} \{\{.MemUsage\}\} \{\{.MemPerc\}\}\textquotesingle{}}\NormalTok{ cnc302{-}mosquitto}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{\$SYS/\allowbreak{}broker/\allowbreak{}clients/\allowbreak{}connected} нь 1--2 (гүүр ба таны \texttt{mosquitto\_sub}); \texttt{cnc302-mosquitto\ \ldots{}\ /\allowbreak{}\ 128MiB\ \ldots{}\%}.
+
+✗ \texttt{\$SYS/\allowbreak{}broker/\allowbreak{}store/\allowbreak{}messages/\allowbreak{}count} юу ч хэвлэхгүй гацвал \texttt{Ctrl\ +\ C} --- хуучин хувилбарт нэр нь \texttt{\$SYS/\allowbreak{}broker/\allowbreak{}messages/\allowbreak{}stored}.
+
+\textbf{1.2 Компьютер.}
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{bash}\NormalTok{ tools/measure\_stack.sh {-}{-}role cloud }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ measurements/l4{-}01{-}cloud.txt}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-4.1-ux441ux443ux443ux440ux44c-ux442ux4e9ux43bux4e9ux432}{%
+\subsubsection{Хүснэгт 4.1 --- Суурь төлөв}\label{ux445ux4afux441ux43dux44dux433ux442-4.1-ux441ux443ux443ux440ux44c-ux442ux4e9ux43bux4e9ux432}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+Хэмжигдэхүүн & {[}Pi{]} ирмэг (Pi 3B) & {[}ЗК{]} үүл (компьютер)\tabularnewline
+\midrule
+\endhead
+Сул RAM (MiB) & &\tabularnewline
+Swap ашигласан (MiB) & &\tabularnewline
+CPU \% (сул үед) & &\tabularnewline
+Температур (°C) / \texttt{get\_throttled} & / & ---\tabularnewline
+Брокерын одоогийн холболт & &\tabularnewline
+Брокерын RAM (MiB) / хязгаарын \% & / & /\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux430ux43bux445ux430ux43c-2-ux442ux430ux430ux43cux430ux433-ux445ux44fux437ux433ux430ux430ux440ux44bux433-ux445ux44dux43cux436ux438ux445ux44dux44dux441ux44dux44d-ux4e9ux43cux43dux4e9-ux442ux43eux43eux446ux43eux43eux43b-25-ux43cux438ux43d-ux437ux43a}{%
+\subsection{Алхам 2 --- Таамаг: хязгаарыг ХЭМЖИХЭЭСЭЭ ӨМНӨ тооцоол (25 мин) {[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-2-ux442ux430ux430ux43cux430ux433-ux445ux44fux437ux433ux430ux430ux440ux44bux433-ux445ux44dux43cux436ux438ux445ux44dux44dux441ux44dux44d-ux4e9ux43cux43dux4e9-ux442ux43eux43eux446ux43eux43eux43b-25-ux43cux438ux43d-ux437ux43a}}
+
+Багаараа цаасан дээр тооцоолж, \textbf{дараа нь битгий засаарай}. Буруу таамаг бол сонирхолтой үр дүн; засварласан таамаг бол оноогүй.
+
+\textbf{2.1 Өгсөх урсгалын (uplink) таазыг тооцоол} (200 байт ачаалал, 1 мсж/с нэг холболтод, §3-ын томьёо). \texttt{loadtest.sh}-ийн анхдагч сэдэв нь \texttt{cnc302/\allowbreak{}bench/\allowbreak{}\%i/\allowbreak{}telemetry}:
+
+\begin{verbatim}
+Сэдвийн урт L (өөрийн TOPIC)            = ______ Б
+MQTT PUBLISH = 7 + L + 200               = ______ Б
+Утсан дээр  = MQTT + 90                  = ______ Б  = ______ бит
+100 000 000 ÷ ______ бит                 = ______ мсж/с   ← онолын дээд хязгаар
+Ачааллын шатууд 10…500 холболт × 1 мсж/с = 10…500 мсж/с
+→ Өгсөх урсгал ханах уу? ______  (Хэдэн % ашиглагдах вэ: ______)
+\end{verbatim}
+
+\textbf{2.2 Санах ойн таазыг тооцоол.} Лаб 1-ийн Хүснэгт 1.5-аас нэг холболтод ногдох RAM-ыг гарга:
+
+\begin{verbatim}
+ΔRAM (MiB) / Δхолболт = ______ KiB/холболт
+Контейнер: 128 MiB − mosquitto-гийн суурь RAM (Хүснэгт 4.1) = ______ MiB
+Хост:      Сул RAM (Хүснэгт 4.1) − 150 MiB нөөц            = ______ MiB
+→ RAM ханах холболтын тоо ≈ ______  (аль хязгаар нь түрүүлэх вэ?)
+\end{verbatim}
+
+\textbf{2.3 CPU-гийн таазыг тооцоол.} Лаб 1-д хэмжсэн нэг мессежид ногдох CPU-гаас:
+
+\begin{verbatim}
+4 цөм × 100% = 400% боломжтой;  70% ашиглалтаар = 280%
+→ CPU ханах мессежийн хурд ≈ ______ мсж/с
+\end{verbatim}
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-4.2-ux442ux430ux430ux43cux430ux433-ux445ux44dux43cux436ux438ux445ux44dux44dux441-ux4e9ux43cux43dux4e9-ux431ux4e9ux433ux43bux4e9ux43dux4e9}{%
+\subsubsection{Хүснэгт 4.2 --- Таамаг (хэмжихээс ӨМНӨ бөглөнө)}\label{ux445ux4afux441ux43dux44dux433ux442-4.2-ux442ux430ux430ux43cux430ux433-ux445ux44dux43cux436ux438ux445ux44dux44dux441-ux4e9ux43cux43dux4e9-ux431ux4e9ux433ux43bux4e9ux43dux4e9}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+Нөөц & Ханах цэг (холболт эсвэл мсж/с) & Тооцооны үндэс\tabularnewline
+\midrule
+\endhead
+RAM & &\tabularnewline
+CPU & &\tabularnewline
+100 Mb/s өгсөх урсгал (uplink) & &\tabularnewline
+microSD (persistence) & &\tabularnewline
+\textbf{Бидний таамаг: ХАМГИЙН ТҮРҮҮНД ханах нөөц} & &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+✓ Хүснэгт 4.2-ыг \textbf{гэрэл зургаар} авч хадгал (эсвэл \texttt{git\ commit}) --- дараа нь засаагүйгээ нотлох баримт.
+
+\hypertarget{ux430ux43bux445ux430ux43c-3-ux438ux440ux43cux44dux433ux438ux439ux43d-ux430ux447ux430ux430ux43bux43bux44bux43d-ux442ux435ux441ux442-60-ux43cux438ux43d-ux437ux43api}{%
+\subsection{Алхам 3 --- Ирмэгийн ачааллын тест (60 мин) {[}ЗК{]}{[}Pi{]}}\label{ux430ux43bux445ux430ux43c-3-ux438ux440ux43cux44dux433ux438ux439ux43d-ux430ux447ux430ux430ux43bux43bux44bux43d-ux442ux435ux441ux442-60-ux43cux438ux43d-ux437ux43api}}
+
+\textbf{3.1 Дасгал ажиллуулалт} --- бүх зүйл холбогдож байгааг батлах:
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{bash}\NormalTok{ lab04/loadtest.sh {-}{-}target edge pub }\OperatorTok{\textless{}}\NormalTok{PI\_IP}\OperatorTok{\textgreater{}}\NormalTok{ 10 1}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{→\ {[}edge{]}\ 10\ нийтлэгч\ ×\ 1\ мсж/\allowbreak{}с\ =\allowbreak{}\ 10\ мсж/\allowbreak{}с\ зорилтот} гарч, emqtt-bench \texttt{connected:\ 10} хэлбэрийн мөр хэвлэнэ.
+
+Ажиллаж байх \textbf{зуур} Pi дээр шалга:
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sleep}\NormalTok{ 15}\KeywordTok{;} \ExtensionTok{mosquitto\_sub}\NormalTok{ {-}h localhost {-}t }\StringTok{\textquotesingle{}$SYS/broker/clients/connected\textquotesingle{}}\NormalTok{ {-}C 1}
+\end{Highlighting}
+\end{Shaded}
+
+✓ ≈ \texttt{11}--\texttt{12} (10 + гүүр + таны клиент). Дараа нь \textbf{{[}ЗК · Ubuntu-1{]}}-д \texttt{Ctrl\ +\ C}.
+
+✗ emqtt-bench \texttt{econnrefused} / \texttt{timeout} → \texttt{\textless{}PI\_\allowbreak{}IP\textgreater{}} буруу эсвэл Pi-гийн mosquitto асаагүй (\texttt{cd\ \textasciitilde{}/cnc302/edge\ \&\&\ make\ up}).
+
+\textbf{3.2 Бүтэн шат дараалсан тест.} Шатууд \textbf{10 25 50 100 200 350 500} холболт, шат бүр 120 сек + 20 сек амралт ≈ \textbf{17 минут}. Дөрвөн цонхыг \textbf{дарааллаар} асаана:
+
+\textbf{{[}Pi-1{]}} --- систем хэмжилт (1100 сек):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{bash}\NormalTok{ tools/measure\_stack.sh {-}{-}role edge {-}{-}watch 1100 5 }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ measurements/l4{-}03{-}edge{-}watch.txt}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{{[}Pi-2{]}} --- үзүүлэлт цуглуулагч (CSV-д \texttt{target=edge}; mosquitto-г \texttt{\$SYS}-ээр уншина):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{$PY} \ExtensionTok{lab04/collect\_metrics.py}\NormalTok{ {-}{-}target edge {-}{-}label ramp {-}{-}seconds 1100}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{{[}Pi-3{]}} --- swap-ын хяналт. \texttt{si}/\allowbreak\texttt{so} \textgreater{} 0 бол \textbf{ХЯЗГААР ОЛДЛОО}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{vmstat}\NormalTok{ 5 }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ measurements/l4{-}03{-}vmstat.txt}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Гурван цонх бүгд мөр хэвлэж эхэлсэн. Одоо л ачааллыг асаа:
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{bash}\NormalTok{ lab04/loadtest.sh {-}{-}target edge ramp }\OperatorTok{\textless{}}\NormalTok{PI\_IP}\OperatorTok{\textgreater{}}
+\end{Highlighting}
+\end{Shaded}
+
+Скрипт \texttt{collect\_\allowbreak{}metrics.\allowbreak{}py\ ажиллаж\ эхэлсэн\ үү?\allowbreak{}\ {[}enter{]}} гэж асуухад \texttt{Enter} дар.
+
+✓ Шат бүрд \texttt{────────\ ШАТ:\allowbreak{}\ N\ төхөөрөмж\ \ldots{}} ба \texttt{────────\ N\ дууслаа\ (брокер\ амьд)\ \ldots{}}.
+
+\begin{quote}
+⚠ \textbf{{[}Pi-3{]}-ын \texttt{si}/\allowbreak\texttt{so} багана тэгээс өссөн мөчид {[}ЗК · Ubuntu-1{]}-д \texttt{Ctrl\ +\ C} дарж ачааллыг зогсоо.} Тэр бол хязгаар. Цааш шахах нь Pi-г царцааж, microSD-г элээнэ. Энэ нь алдаа биш --- \textbf{энэ бол таны хэмжилт}. Аль шатанд зогсоосноо тэмдэглэ.
+\end{quote}
+
+Ачаалал дууссаны (эсвэл зогсоосны) дараа Pi-1, Pi-2, Pi-3-т \texttt{Ctrl\ +\ C}.
+
+✓ \textbf{{[}Pi-2{]}}-ийн төгсгөлд \texttt{measurements/\allowbreak{}loadtest-edge-ramp-YYYYmmdd-HHMMSS.\allowbreak{}csv} бичигдсэн гэж гарна.
+
+\begin{quote}
+\textbf{Санамж:} \texttt{-\/-target\ edge} үед CSV-ийн \texttt{broker\_\allowbreak{}connections} ба \texttt{broker\_\allowbreak{}msg\_\allowbreak{}in\_\allowbreak{}rate} нь ирмэгийн mosquitto-гийн \texttt{\$SYS/\allowbreak{}broker/\allowbreak{}clients/\allowbreak{}connected} ба \texttt{\$SYS/\allowbreak{}broker/\allowbreak{}publish/\allowbreak{}messages/\allowbreak{}received}-ээс ирнэ (mosquitto \texttt{sys\_interval} тутам, анхдагч 10 с шинэчилнэ). Цуглуулагч өөрөө нэг холболт эзэлдэг --- холболтын тоо шатнаас 1--2-оор их байна. \texttt{emqx\_*} баганууд edge дээр хоосон. Хэмжилтийн хэрэгсэл юуг хэмжиж байгааг үргэлж мэдэж бай.
+
+Албан ёсны баримт: \href{https://mosquitto.org/man/mosquitto-8.html}{mosquitto(8) --- \$SYS topics}.
+\end{quote}
+
+\textbf{3.3 Хүснэгт 4.3-ыг бөглө.} CSV-г шат бүрээр нь харах:
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{column}\NormalTok{ {-}s, {-}t }\OperatorTok{\textless{}} \VariableTok{$(}\FunctionTok{ls}\NormalTok{ {-}t measurements/loadtest{-}edge{-}ramp{-}*.csv }\KeywordTok{|} \FunctionTok{head}\NormalTok{ {-}1}\VariableTok{)} \KeywordTok{|} \FunctionTok{less}\NormalTok{ {-}S}
+\end{Highlighting}
+\end{Shaded}
+
+(\texttt{q}-ээр гарна; сум баруун/зүүн.) «Бодит илгээсэн»-ийг \textbf{{[}ЗК · Ubuntu-1{]}}-ийн emqtt-bench гаралтаас, \texttt{si/so}-г \texttt{measurements/\allowbreak{}l4-03-vmstat.\allowbreak{}txt}-ээс ав.
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-4.3-ux438ux440ux43cux44dux433-pi-3b-mosquitto-ux448ux430ux442ux443ux443ux434}{%
+\subsubsection{Хүснэгт 4.3 --- Ирмэг (Pi 3B, mosquitto): шатууд}\label{ux445ux4afux441ux43dux44dux433ux442-4.3-ux438ux440ux43cux44dux433-pi-3b-mosquitto-ux448ux430ux442ux443ux443ux434}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lllllllllll@{}}
+\toprule
+\begin{minipage}[b]{0.07\columnwidth}\raggedright
+Холболт\strut
+\end{minipage} & \begin{minipage}[b]{0.07\columnwidth}\raggedright
+Зорилтот мсж/с\strut
+\end{minipage} & \begin{minipage}[b]{0.07\columnwidth}\raggedright
+Бодит илгээсэн\strut
+\end{minipage} & \begin{minipage}[b]{0.07\columnwidth}\raggedright
+mosquitto холболт (\texttt{\$SYS})\strut
+\end{minipage} & \begin{minipage}[b]{0.07\columnwidth}\raggedright
+mosquitto MEM \% (128 MiB)\strut
+\end{minipage} & \begin{minipage}[b]{0.07\columnwidth}\raggedright
+CPU \% (4 цөм = 400)\strut
+\end{minipage} & \begin{minipage}[b]{0.07\columnwidth}\raggedright
+Сул RAM (MiB)\strut
+\end{minipage} & \begin{minipage}[b]{0.07\columnwidth}\raggedright
+Swap \texttt{si/so}\strut
+\end{minipage} & \begin{minipage}[b]{0.07\columnwidth}\raggedright
+tx Mbit/с\strut
+\end{minipage} & \begin{minipage}[b]{0.07\columnwidth}\raggedright
+°C\strut
+\end{minipage} & \begin{minipage}[b]{0.07\columnwidth}\raggedright
+\texttt{throttled}\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.07\columnwidth}\raggedright
+10\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+10\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.07\columnwidth}\raggedright
+25\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+25\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.07\columnwidth}\raggedright
+50\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+50\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.07\columnwidth}\raggedright
+100\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+100\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.07\columnwidth}\raggedright
+200\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+200\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.07\columnwidth}\raggedright
+350\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+350\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.07\columnwidth}\raggedright
+500\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+500\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.07\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\textbf{Хэзээ зогсоох вэ:} сул RAM \textless{} 150 MiB, \texttt{si/so} \textgreater{} 0, \texttt{throttled} ≠ \texttt{0x0}, mosquitto контейнер дахин асав (\texttt{docker\ inspect\ -f\ \textquotesingle{}\{\{.State.OOMKilled\}\}\ \{\{.RestartCount\}\}\textquotesingle{}\ cnc302-mosquitto}), брокер шинэ холболт авахаа больсон (скрипт өөрөө илрүүлж зогсоно), эсвэл хүлээн авалт илгээсний 95\%-иас доош.
+
+\textbf{3.4 Өгсөх урсгалыг (uplink) зориудаар ачаалах.} Дээрх шатууд өгсөх урсгалыг \textbf{хөндөөгүй} (яагаад? --- §3-ын урхи: анхдагч сэдэв \texttt{cnc302/\allowbreak{}bench/\allowbreak{}\ldots{}} гүүрийн \texttt{cnc302/shutis/\#} дүрэмд багтахгүй). Одоо сэдвийг гүүрээр дамжих угтвартай болгож, ачааллыг том болгоно. 200 холболт × 5 мсж/с × 2000 Б: зөвхөн ачаалал 16 Mbit/с, утсан дээр ≈ 17.8 Mbit/с.
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{TOPIC=}\StringTok{\textquotesingle{}cnc302/shutis/mhts/lab/bench{-}\%i/telemetry\textquotesingle{}} \VariableTok{PAYLOAD\_SIZE=}\NormalTok{2000 }\KeywordTok{\textbackslash{}}
+  \FunctionTok{bash}\NormalTok{ lab04/loadtest.sh {-}{-}target edge pub }\OperatorTok{\textless{}}\NormalTok{PI\_IP}\OperatorTok{\textgreater{}}\NormalTok{ 200 5}
+\end{Highlighting}
+\end{Shaded}
+
+(\texttt{SITE} нь \texttt{shutis}-ээс өөр бол сэдвийг өөрийн \texttt{edge/.env}-ийн утгаар соль.)
+
+60 секундын дараа, ачаалал ажиллаж байх \textbf{зуур}:
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ stats {-}{-}no{-}stream {-}{-}format }\StringTok{\textquotesingle{}table \{\{.Name\}\}\textbackslash{}t\{\{.NetIO\}\}\textbackslash{}t\{\{.MemUsage\}\}\textbackslash{}t\{\{.CPUPerc\}\}\textquotesingle{}}
+\FunctionTok{sleep}\NormalTok{ 10}
+\ExtensionTok{docker}\NormalTok{ stats {-}{-}no{-}stream {-}{-}format }\StringTok{\textquotesingle{}table \{\{.Name\}\}\textbackslash{}t\{\{.NetIO\}\}\textbackslash{}t\{\{.MemUsage\}\}\textbackslash{}t\{\{.CPUPerc\}\}\textquotesingle{}}
+\FunctionTok{free}\NormalTok{ {-}m}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Хэмжсэн Mbit/с} = (хоёр дахь NET I/O-ийн «гарсан» − эхнийх) × 8 / 10 сек. Мөн компьютер дээр гүүрээр ирж байгааг шалга:
+
+\textbf{{[}ЗК · Ubuntu-2{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{mosquitto\_sub}\NormalTok{ {-}h localhost {-}t }\StringTok{\textquotesingle{}cnc302/shutis/mhts/lab/bench{-}1/telemetry\textquotesingle{}}\NormalTok{ {-}C 3 }\KeywordTok{|} \FunctionTok{wc}\NormalTok{ {-}c}
+\end{Highlighting}
+\end{Shaded}
+
+✓ 0-ээс их тоо = гүүрээр үүлэнд \textbf{хүрсэн}.
+
+\textbf{{[}ЗК · Ubuntu-1{]}}-д \texttt{Ctrl\ +\ C}, дараа нь \texttt{\ldots{}\ pub\ \textless{}PI\_\allowbreak{}IP\textgreater{}\ 200\ 10}, тэгээд \texttt{\ldots{}\ pub\ \textless{}PI\_\allowbreak{}IP\textgreater{}\ 500\ 10}-оор давт (≈ 35.7 ба ≈ 89 Mbit/с). Өгсөх урсгал тэр хэмжээнд хүрэв үү, эсвэл түүнээс өмнө RAM (контейнер/хост) эсвэл CPU ханав уу? Сул RAM 150 MiB-ээс доош унавал \textbf{зогсоо}.
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-4.4-ux4e9ux433ux441ux4e9ux445-ux443ux440ux441ux433ux430ux43bux44bux43d-uplink-ux430ux447ux430ux430ux43bux430ux43b-ux441ux44dux434ux44dux432-ux433ux4afux4afux440ux44dux44dux440-ux434ux430ux43cux436ux438ux43dux430}{%
+\subsubsection{Хүснэгт 4.4 --- Өгсөх урсгалын (uplink) ачаалал (сэдэв гүүрээр дамжина)}\label{ux445ux4afux441ux43dux44dux433ux442-4.4-ux4e9ux433ux441ux4e9ux445-ux443ux440ux441ux433ux430ux43bux44bux43d-uplink-ux430ux447ux430ux430ux43bux430ux43b-ux441ux44dux434ux44dux432-ux433ux4afux4afux440ux44dux44dux440-ux434ux430ux43cux436ux438ux43dux430}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llllll@{}}
+\toprule
+\begin{minipage}[b]{0.14\columnwidth}\raggedright
+Холболт × мсж/с × Б\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+Тооцоолсон Mbit/с\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+Хэмжсэн Mbit/с\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+Сул RAM (MiB)\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+CPU \%\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+Гүүрээр үүлэнд хүрсэн үү\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+200 × 5 × 2000\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+17.8\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+200 × 10 × 2000\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+35.7\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+500 × 10 × 2000\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+89.2\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+ule{1.5cm}{0.4pt}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux430ux43bux445ux430ux43c-4-ux4afux4afux43bux43dux438ux439-ux430ux447ux430ux430ux43bux43bux44bux43d-ux442ux435ux441ux442-45-ux43cux438ux43d-ux437ux43a}{%
+\subsection{Алхам 4 --- Үүлний ачааллын тест (45 мин) {[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-4-ux4afux4afux43bux43dux438ux439-ux430ux447ux430ux430ux43bux43bux44bux43d-ux442ux435ux441ux442-45-ux43cux438ux43d-ux437ux43a}}
+
+Ижил аргачлал, өөр зорилт. Шатууд \textbf{50 100 250 500 1000 2000}, ≈ 14 минут.
+
+\textbf{4.1 Цуглуулагч} (CSV-д \texttt{target=cloud}):
+
+\textbf{{[}ЗК · Ubuntu-2{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ lab04/collect\_metrics.py {-}{-}target cloud {-}{-}label ramp {-}{-}seconds 900}
+\end{Highlighting}
+\end{Shaded}
+
+✓ 5 сек тутам мөр хэвлэнэ; \texttt{emqx\_\allowbreak{}connections} багана тоо агуулна. ✗ \texttt{401} → API түлхүүр (§2.2, Лаб 2 Алхам 0).
+
+\textbf{4.2 Ачаалал.} Хаягт \texttt{localhost} \textbf{биш}, \texttt{\textless{}LAPTOP\_\allowbreak{}IP\textgreater{}}-ийг өг --- emqtt-bench Docker Desktop-ийн дотоод VM-д ажилладаг тул тэндээс \texttt{localhost} нь Windows-ийн EMQX биш:
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{bash}\NormalTok{ lab04/loadtest.sh {-}{-}target cloud ramp }\OperatorTok{\textless{}}\NormalTok{LAPTOP\_IP}\OperatorTok{\textgreater{}}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{{[}enter{]}} асуухад \texttt{Enter}.
+
+✓ Шат бүрд \texttt{\ldots{}\ дууслаа\ (брокер\ амьд)}. Дууссаны дараа \textbf{{[}ЗК · Ubuntu-2{]}} CSV бичигдэнэ (эсвэл \texttt{Ctrl\ +\ C}).
+
+✗ \texttt{✗\ \textless{}LAPTOP\_\allowbreak{}IP\textgreater{}:\allowbreak{}1883\ хариу\ өгөхгүй} → IP өөрчлөгдсөн (\texttt{ipconfig}) эсвэл галт хана (SETUP А.6).
+
+\begin{quote}
+Ачаалал үүсгэгч ба брокер нэг машин дээр байвал \textbf{компьютер өөрөө хязгаарлагч} болж мэднэ. Хоёр дахь машинаас (эсвэл багийн нөгөө гишүүний компьютерээс) ачаалж чадвал илүү зөв. Аль нөхцөлд хэмжсэнээ үзүүлэнд заавал хэл.
+\end{quote}
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-4.5-ux4afux4afux43b-ux43aux43eux43cux43fux44cux44eux442ux435ux440-emqx-ux448ux430ux442ux443ux443ux434}{%
+\subsubsection{Хүснэгт 4.5 --- Үүл (компьютер, EMQX): шатууд}\label{ux445ux4afux441ux43dux44dux433ux442-4.5-ux4afux4afux43b-ux43aux43eux43cux43fux44cux44eux442ux435ux440-emqx-ux448ux430ux442ux443ux443ux434}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lllllll@{}}
+\toprule
+\begin{minipage}[b]{0.12\columnwidth}\raggedright
+Холболт\strut
+\end{minipage} & \begin{minipage}[b]{0.12\columnwidth}\raggedright
+Зорилтот мсж/с\strut
+\end{minipage} & \begin{minipage}[b]{0.12\columnwidth}\raggedright
+EMQX холболт\strut
+\end{minipage} & \begin{minipage}[b]{0.12\columnwidth}\raggedright
+EMQX хүлээн авсан мсж/с\strut
+\end{minipage} & \begin{minipage}[b]{0.12\columnwidth}\raggedright
+Хаягдсан (\texttt{msg\_dropped})\strut
+\end{minipage} & \begin{minipage}[b]{0.12\columnwidth}\raggedright
+CPU \%\strut
+\end{minipage} & \begin{minipage}[b]{0.12\columnwidth}\raggedright
+Сул RAM (MiB)\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.12\columnwidth}\raggedright
+50\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+50\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.12\columnwidth}\raggedright
+100\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+100\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.12\columnwidth}\raggedright
+250\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+250\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.12\columnwidth}\raggedright
+500\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+500\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.12\columnwidth}\raggedright
+1000\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+1000\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.12\columnwidth}\raggedright
+2000\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+2000\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux430ux43bux445ux430ux43c-5-emqx-rule-engine-ux43cux435ux441ux441ux435ux436ux438ux439ux433-ux431ux440ux43eux43aux435ux440-ux434ux44dux44dux440-ux447ux438ux433ux43bux4afux4afux43bux44dux445-30-ux43cux438ux43d-ux437ux43a}{%
+\subsection{Алхам 5 --- EMQX rule engine: мессежийг брокер дээр чиглүүлэх (30 мин) {[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-5-emqx-rule-engine-ux43cux435ux441ux441ux435ux436ux438ux439ux433-ux431ux440ux43eux43aux435ux440-ux434ux44dux44dux440-ux447ux438ux433ux43bux4afux4afux43bux44dux445-30-ux43cux438ux43d-ux437ux43a}}
+
+\textbf{5.1 Дүрэм үүсгэх.} Windows-ийн хөтчөөр http://localhost:18083 →
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Зүүн цэс \textbf{Integration → Rules} (хувилбараас хамаарч «Data Integration») → \textbf{+ Create}.
+\item
+  \textbf{Name} (хувилбараас хамаарч \textbf{Rule ID}): \texttt{vibration\_alert}.
+\item
+  \textbf{SQL Editor}-т байгаа текстийг устгаж, доорхийг буулга:
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}
+\NormalTok{  payload.device\_id     }\KeywordTok{as}\NormalTok{ device\_id,}
+\NormalTok{  payload.vibration\_rms }\KeywordTok{as}\NormalTok{ vibration,}
+\NormalTok{  payload.temperature   }\KeywordTok{as}\NormalTok{ temperature,}
+\NormalTok{  clientid              }\KeywordTok{as} \KeywordTok{source}\NormalTok{,}
+  \DataTypeTok{timestamp}             \KeywordTok{as}\NormalTok{ ts}
+\KeywordTok{FROM}
+  \OtherTok{"cnc302/+/+/+/+/telemetry"}
+\KeywordTok{WHERE}
+\NormalTok{  payload.vibration\_rms }\OperatorTok{\textgreater{}} \FloatTok{1.5}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  Баруун талд \textbf{+ Add Action} → Type of Action: \textbf{Republish} → Topic \texttt{cnc302/\allowbreak{}alerts/\allowbreak{}vibration}, QoS \texttt{1}, Payload \texttt{\$\{.\}} (SELECT-ийн бүх талбарыг JSON болгоно) → \textbf{Add}.
+\item
+  Доод талд \textbf{Save} (эсвэл \textbf{Create}).
+\end{enumerate}
+
+✓ Rules жагсаалтад \texttt{vibration\_alert} \textbf{Enabled}.
+
+\begin{quote}
+EMQX 5.8.6 дээр шууд туршсан: энэ дүрэм \texttt{sim\_\allowbreak{}device.\allowbreak{}py\ -\/\allowbreak{}-anomaly-rate\ 0.\allowbreak{}5} урсгал дээр \texttt{\{"vibration":\allowbreak{}3.\allowbreak{}37,"ts":\allowbreak{}\ldots{},"temperature":\allowbreak{}32.\allowbreak{}1,"source":\allowbreak{}"dev0002","device\_\allowbreak{}id":\allowbreak{}"dev0002"\}} хэлбэрийн дохиолол гаргав. \texttt{cnc302/\allowbreak{}alerts/\allowbreak{}\ldots{}} нь 6 хэсэгтэй UNS схемд багтахгүй (Лаб 3, \texttt{uns\_\allowbreak{}tree.\allowbreak{}py\ -\/\allowbreak{}-strict}) --- багийн схемд хаана байрлуулахаа шийд.
+\end{quote}
+
+\textbf{5.2 Туршина.} Эхлээд дохиоллыг сонс:
+
+\textbf{{[}ЗК · Ubuntu-2{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{mosquitto\_sub}\NormalTok{ {-}h localhost {-}t }\StringTok{\textquotesingle{}cnc302/alerts/\#\textquotesingle{}}\NormalTok{ {-}v}
+\end{Highlighting}
+\end{Shaded}
+
+Дараа нь гажилтай өгөгдөл илгээ:
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ tools/sim\_device.py {-}{-}target cloud {-}{-}host localhost {-}{-}devices 5 {-}{-}interval 1 {-}{-}anomaly{-}rate 0.2}
+\end{Highlighting}
+\end{Shaded}
+
+✓ (5.3-ын эхэнд \texttt{RULE=} хоосон бол 5.1-ийн нэрийг шалга.) \textbf{{[}ЗК · Ubuntu-2{]}}-д хэдэн секунд тутам \texttt{cnc302/\allowbreak{}alerts/\allowbreak{}vibration\ \{"vibration":\allowbreak{}\ldots{}\}} гарна. 30 секундын дараа хоёуланд \texttt{Ctrl\ +\ C}.
+
+\textbf{5.3 Ачаалалтай үед дүрэм ажиллаж байна уу?} Дүрмийн ID-г олж, тоолуурыг унш:
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{RULE=$(}\ExtensionTok{curl}\NormalTok{ {-}s {-}u }\StringTok{"}\VariableTok{$EMQX\_API\_KEY}\StringTok{:}\VariableTok{$EMQX\_API\_SECRET}\StringTok{"}\NormalTok{ http://localhost:18083/api/v5/rules }\KeywordTok{\textbackslash{}}
+  \KeywordTok{|} \ExtensionTok{jq}\NormalTok{ {-}r }\StringTok{\textquotesingle{}.data[] | select(.name=="vibration\_alert" or .id=="vibration\_alert") | .id\textquotesingle{}}\VariableTok{)}
+\BuiltInTok{echo} \StringTok{"RULE=}\VariableTok{$RULE}\StringTok{"}
+\ExtensionTok{curl}\NormalTok{ {-}s {-}u }\StringTok{"}\VariableTok{$EMQX\_API\_KEY}\StringTok{:}\VariableTok{$EMQX\_API\_SECRET}\StringTok{"} \KeywordTok{\textbackslash{}}
+  \ExtensionTok{http}\NormalTok{://localhost:18083/api/v5/rules/}\VariableTok{$RULE}\NormalTok{/metrics }\KeywordTok{|} \ExtensionTok{jq} \StringTok{\textquotesingle{}.metrics\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+Одоо Алхам 4-ийн \textbf{500 холболтын} шатыг дүрэмтэй үед дахин ажиллуул (2 мин), тоолуур ба EMQX-ийн CPU-г (\texttt{docker\ stats\ -\/\allowbreak{}-no-stream\ cnc302-emqx}) дүрэмгүй үетэй (Хүснэгт 4.5) харьцуул:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{TOPIC=}\StringTok{\textquotesingle{}cnc302/shutis/mhts/lab/bench{-}\%i/telemetry\textquotesingle{}} \ExtensionTok{timeout}\NormalTok{ 120 }\KeywordTok{\textbackslash{}}
+  \FunctionTok{bash}\NormalTok{ lab04/loadtest.sh {-}{-}target cloud pub }\OperatorTok{\textless{}}\NormalTok{LAPTOP\_IP}\OperatorTok{\textgreater{}}\NormalTok{ 500 1}
+\end{Highlighting}
+\end{Shaded}
+
+Гол тоолуурууд: \texttt{matched} (FROM-д таарсан), \texttt{passed} (WHERE үнэн), \texttt{failed.\allowbreak{}no\_\allowbreak{}result} (WHERE худал --- \textbf{алдаа биш}, шүүгдсэн мессеж), \texttt{failed.exception} (жинхэнэ алдаа), \texttt{actions.success} / \texttt{actions.failed}, \texttt{matched.rate}. Анхаар: \texttt{failed} нь \texttt{failed.\allowbreak{}no\_\allowbreak{}result}-ийг агуулдаг тул «Failed» өндөр байх нь шүүлтүүр ажиллаж байгааг л илэрхийлж болно.
+
+\textbf{5.4 Цонхны нэгтгэл.} 5.1-ийн адил \textbf{шинэ} дүрэм үүсгэх гэж оролдож, доорх SQL-ийг буулгаад \textbf{Save} дар. EMQX хүлээн авах эсэхийг шалгаж, самбарын буцаасан мессежийг \textbf{үгчлэн} тайландаа бич --- хүлээн авахгүй бол энэ нь Лаб 5-д Node-RED хэрэгтэй болох шалтгаан:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT} \FunctionTok{avg}\NormalTok{(payload.temperature) }\KeywordTok{as}\NormalTok{ avg\_temp}
+\KeywordTok{FROM} \OtherTok{"cnc302/+/+/+/+/telemetry"}
+\KeywordTok{GROUP} \KeywordTok{BY}\NormalTok{ device\_id, }\DataTypeTok{INTERVAL}\NormalTok{ 60s}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-4.6-ux431ux43eux43bux43eux432ux441ux440ux443ux443ux43bux430ux43bux442ux44bux43d-ux431ux430ux439ux440ux43bux430ux43b}{%
+\subsubsection{Хүснэгт 4.6 --- Боловсруулалтын байрлал}\label{ux445ux4afux441ux43dux44dux433ux442-4.6-ux431ux43eux43bux43eux432ux441ux440ux443ux443ux43bux430ux43bux442ux44bux43d-ux431ux430ux439ux440ux43bux430ux43b}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lllll@{}}
+\toprule
+\begin{minipage}[b]{0.17\columnwidth}\raggedright
+Байрлал\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Дундаж саатал (мс)\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Нэмэгдсэн CPU \%\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+500 холболт дээр ажиллав уу\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Логикийн уян хатан (1--5)\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+EMQX rule engine ({[}ЗК{]})\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Ирмэгийн агентын шүүлт ({[}Pi{]}, Лаб 1)\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Node-RED ({[}ЗК{]}, Лаб 5-д хэмжинэ)\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+---\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+---\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+---\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+Цонхны нэгтгэл EMQX CE-д дэмжигдэв үү: ule{1.5cm}{0.4pt} Хэрэв үгүй бол хаана хийх вэ: ule{1.5cm}{0.4pt}
+
+\hypertarget{ux430ux43bux445ux430ux43c-6-ux445ux43eux451ux440-ux43cux443ux440ux443ux439-ux43dux44dux433-ux442ux44dux43dux445ux43bux44dux433-ux445ux430ux43dux430ux43bux442ux44bux43d-ux448ux438ux43dux436ux438ux43bux433ux44dux44d-30-ux43cux438ux43d-ux437ux43a}{%
+\subsection{Алхам 6 --- Хоёр муруй, нэг тэнхлэг: ханалтын шинжилгээ (30 мин) {[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-6-ux445ux43eux451ux440-ux43cux443ux440ux443ux439-ux43dux44dux433-ux442ux44dux43dux445ux43bux44dux433-ux445ux430ux43dux430ux43bux442ux44bux43d-ux448ux438ux43dux436ux438ux43bux433ux44dux44d-30-ux43cux438ux43d-ux437ux43a}}
+
+\textbf{6.1 Pi-гийн CSV-г компьютер руу хуулах.} (Лаб 1 Алхам 8.1-д SSH түлхүүрээ \texttt{\textasciitilde{}/.ssh/cnc302}-д хуулсан.)
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{scp}\NormalTok{ {-}i \textasciitilde{}/.ssh/cnc302 }\StringTok{\textquotesingle{}cnc302@\textless{}PI\_IP\textgreater{}:cnc302/measurements/loadtest{-}edge{-}ramp{-}*.csv\textquotesingle{}} \KeywordTok{\textbackslash{}}
+    \StringTok{\textquotesingle{}cnc302@\textless{}PI\_IP\textgreater{}:cnc302/measurements/l4{-}*.txt\textquotesingle{}} \ExtensionTok{measurements/}
+\FunctionTok{ls}\NormalTok{ measurements/}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{loadtest-edge-ramp-\ldots{}csv} ба \texttt{loadtest-cloud-ramp-\ldots{}csv} хоёулаа байна.
+
+\textbf{6.2 График.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ lab04/plot\_scaling.py measurements/loadtest{-}edge{-}*.csv }\KeywordTok{\textbackslash{}}
+       \ExtensionTok{measurements/loadtest{-}cloud{-}*.csv}\NormalTok{ {-}{-}out lab04/scaling.png}
+\end{Highlighting}
+\end{Shaded}
+
+matplotlib байхгүй бол ASCII график гарна (edge = ●, cloud = ○) --- үзүүлэнд ч хангалттай. PNG хэрэгтэй бол: \texttt{pip\ install\ "matplotlib\textgreater{}=\allowbreak{}3.\allowbreak{}8,\textless{}4"} → дахин ажиллуул.
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-4.7-ux430ux43bux44c-ux43dux4e9ux4e9ux446-ux442ux4afux440ux4afux4afux43bux436-ux445ux430ux43dux430ux432}{%
+\subsubsection{Хүснэгт 4.7 --- Аль нөөц түрүүлж ханав}\label{ux445ux4afux441ux43dux44dux433ux442-4.7-ux430ux43bux44c-ux43dux4e9ux4e9ux446-ux442ux4afux440ux4afux4afux43bux436-ux445ux430ux43dux430ux432}}
+
+Багана бүрд \textbf{тоо ба эх сурвалж} бич. «RAM ханасан» гэсэн ганц үг оноо авахгүй.
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llll@{}}
+\toprule
+\begin{minipage}[b]{0.22\columnwidth}\raggedright
+Нөөц\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Ирмэг: ханасан уу, ямар тоогоор\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Үүл: ханасан уу, ямар тоогоор\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Нотолгоо (хүснэгт/багана)\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+RAM (сул MiB, swap si/so)\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+CPU (\% 400-аас)\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+mosquitto контейнер (128 MiB-ийн \%, OOMKilled)\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+---\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+Өгсөх урсгал (tx Mbit/с, §3-ын онолын таазаас)\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+microSD (I/O хүлээлт \texttt{wa})\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+Холболтын тоо / файлын дескриптор\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+\textbf{ХАМГИЙН ТҮРҮҮНД ханасан нь}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\texttt{wa} (I/O хүлээлт) нь \texttt{measurements/\allowbreak{}l4-03-vmstat.\allowbreak{}txt}-ийн \texttt{wa} багана.
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-4.8-ux442ux430ux430ux43cux430ux433-ux431ux430-ux431ux43eux434ux438ux442}{%
+\subsubsection{Хүснэгт 4.8 --- Таамаг ба бодит}\label{ux445ux4afux441ux43dux44dux433ux442-4.8-ux442ux430ux430ux43cux430ux433-ux431ux430-ux431ux43eux434ux438ux442}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llll@{}}
+\toprule
+& Таамаг (Хүснэгт 4.2) & Бодит & Зөрүү \%\tabularnewline
+\midrule
+\endhead
+Ирмэгийн дээд холболт & & &\tabularnewline
+Ирмэгийн дээд мсж/с & & &\tabularnewline
+Түрүүлж ханасан нөөц & & & таарсан уу: тийм/үгүй\tabularnewline
+Үүлний дээд холболт & & &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+Зөрүү 30\%-иас их бол шалтгааныг 2--4 өгүүлбэрээр бич. Боломжит шалтгаанууд: холболт бүрийн тогтмол зардал шугаман биш; дараалал дүүрэхэд саатал экспоненциалаар өснө; температур өсөж давтамж буурсан; swap эхэлсэн (microSD рүү бичих нь RAM-аас олон зуун дахин удаан).
+
+\hypertarget{ux430ux43bux445ux430ux43c-7-ux431ux430ux433ux442ux430ux430ux43cux436ux438ux439ux43d-ux442ux43eux43cux44cux451ux43e-ux431ux430-ux442ux4e9ux441ux43bux438ux439ux43d-ux442ux43eux43eux446ux43eux43e-15-ux43cux438ux43d-ux437ux43a}{%
+\subsection{Алхам 7 --- Багтаамжийн томьёо ба төслийн тооцоо (15 мин) {[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-7-ux431ux430ux433ux442ux430ux430ux43cux436ux438ux439ux43d-ux442ux43eux43cux44cux451ux43e-ux431ux430-ux442ux4e9ux441ux43bux438ux439ux43d-ux442ux43eux43eux446ux43eux43e-15-ux43cux438ux43d-ux437ux43a}}
+
+\begin{verbatim}
+Шаардлагатай ирмэгийн зангилааны тоо =  ⌈ N × R ⌉ / C_edge × S
+
+  N        — төхөөрөмжийн тоо
+  R        — нэг төхөөрөмжийн мессежийн хурд (мсж/с)
+  C_edge   — хэмжсэн багтаамж (мсж/с), 70% ашиглалтаар
+  S        — аюулгүйн коэффициент (санал: 1.5)
+\end{verbatim}
+
+Өөрсдийн тоогоор бөглө:
+
+\begin{verbatim}
+C_edge (70%) = ______ мсж/с      C_cloud (70%) = ______ мсж/с
+Төслийн ачаалал: ______ төхөөрөмж × ______ мсж/с = ______ мсж/с
+→ Хэрэгтэй Pi: ______     → Нэг үүл хангалттай юу: ______
+Нэг Pi-д ногдох дээд төхөөрөмж (RAM-аар хязгаарлавал): ______
+\end{verbatim}
+
+Дараа нь хариул: \textbf{ижил ачааллыг үүл дээр авах уу, эсвэл ирмэг нэмэх үү?} Өгсөх урсгалын (uplink) зардал, тасалдалд тэсвэртэй байдал, төхөөрөмжийн үнэ гурвыг харьцуул (Лаб 5-д холбоос тасрахад юу болохыг үзнэ).
+
+\hypertarget{ux430ux43bux445ux430ux43c-8-ux4afux437ux4afux4afux43bux44dux43dux433ux438ux439ux43d-ux431ux44dux43bux442ux433ux44dux43b-ux431ux430-commit-15-ux43cux438ux43d-ux437ux43a}{%
+\subsection{Алхам 8 --- Үзүүлэнгийн бэлтгэл ба commit (15 мин) {[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-8-ux4afux437ux4afux4afux43bux44dux43dux433ux438ux439ux43d-ux431ux44dux43bux442ux433ux44dux43b-ux431ux430-commit-15-ux43cux438ux43d-ux437ux43a}}
+
+\textbf{10 минут, гурван гишүүн бүгд ярина:}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Хэсэг\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Хугацаа\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Хэн\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+1. Таамаг ба арифметик (Хүснэгт 4.2), аргачлал\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+3 мин\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+гишүүн 1\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+2. Хоёр муруй нэг тэнхлэгт, аль нөөц түрүүлж ханав (4.3--4.5, 4.7)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+4 мин\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+гишүүн 2\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+3. Rule engine, багтаамжийн томьёо, төслийн тооцоо (4.6, 4.8)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+3 мин\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+гишүүн 3\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\textbf{Заавал үзүүлэх:} ханалтын график, хязгаарын цэг, таамаг--бодит зөрүү, ханасан нөөцийн \textbf{нотолгоо}.
+
+\textbf{8.1 Нэмэх ба шалгах.} \texttt{measurements/} нь \texttt{.gitignore}-д --- тайланд хэрэгтэй CSV-г \textbf{зориуд} \texttt{-f}-ээр нэмнэ:
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cp}\NormalTok{ docs/report{-}template.md lab04/report.md     \# үзүүлэнгийн тэмдэглэлээ энд}
+\FunctionTok{git}\NormalTok{ add lab04/report.md}
+\BuiltInTok{[} \OtherTok{{-}f}\NormalTok{ lab04/scaling.png}\BuiltInTok{ ]} \KeywordTok{\&\&} \FunctionTok{git}\NormalTok{ add lab04/scaling.png}
+\FunctionTok{git}\NormalTok{ add {-}f measurements/loadtest{-}edge{-}ramp{-}*.csv measurements/loadtest{-}cloud{-}ramp{-}*.csv measurements/l4{-}*.txt}
+\FunctionTok{git}\NormalTok{ status {-}{-}short}
+\FunctionTok{git}\NormalTok{ ls{-}files }\KeywordTok{|} \FunctionTok{grep}\NormalTok{ {-}E }\StringTok{\textquotesingle{}\textbackslash{}.env$|bridge\textbackslash{}.conf$|\textbackslash{}.key$|\textbackslash{}.crt$|devices\textbackslash{}.csv\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Сүүлийн команд \textbf{юу ч хэвлэхгүй}.
+
+\textbf{8.2 Commit ба push.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ commit {-}m }\StringTok{"Лаб 4: ирмэг ба үүлний багтаамжийн хязгаар"}
+\FunctionTok{git}\NormalTok{ tag lab04{-}done}
+\FunctionTok{git}\NormalTok{ push }\KeywordTok{\&\&} \FunctionTok{git}\NormalTok{ push {-}{-}tags}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{ux445ux44fux43dux430ux43bux442ux44bux43d-ux430ux441ux443ux443ux43bux442ux443ux443ux434-ux4afux437ux4afux4afux43bux44dux43dux434-ux430ux43cux430ux430ux440-ux445ux430ux440ux438ux443ux43bux43dux430}{%
+\section{5. Хяналтын асуултууд (үзүүлэнд амаар хариулна)}\label{ux445ux44fux43dux430ux43bux442ux44bux43d-ux430ux441ux443ux443ux43bux442ux443ux443ux434-ux4afux437ux4afux4afux43bux44dux43dux434-ux430ux43cux430ux430ux440-ux445ux430ux440ux438ux443ux43bux43dux430}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Хүснэгт 4.7-д ирмэг дээр аль нөөц түрүүлж ханав? Тухайн шатанд сул RAM хэдэн MiB, mosquitto контейнер хязгаарынхаа хэдэн \%, CPU хэдэн \%, өгсөх урсгал хэдэн Mbit/с байв --- тоог нь хэл. Яагаад бусад нь хязгаарлагч биш вэ?
+\item
+  Хүснэгт 4.2-ын таамаг ба Хүснэгт 4.8-ын бодит үр дүн хэдэн хувиар зөрөв? Шугаман экстраполяци яг хаанаас алдагдав?
+\item
+  Хүснэгт 4.3-т swap \texttt{si/so} тэгээс өссөн шат аль вэ? Түүнээс хойшхи саатлын тоог яагаад тайланд оруулж болохгүй вэ?
+\item
+  Хүснэгт 4.4-т тооцоолсон ба хэмжсэн Mbit/с хэр таарав? Зөрүү гарсан бол хаана алдагдав (TCP/IP/Ethernet толгой, MQTT толгой, олон мессеж нэг сегментэд нийлэх, PUBACK ба TCP ACK урсгал, гүүрний QoS)?
+\item
+  Хүснэгт 4.3 ба 4.5-ын дээд мсж/с хэдэн дахин зөрөв? Тэр харьцаа нь техник хангамжийн (RAM, цөм) харьцаатай таарч байна уу, эсвэл програм хангамжийн (mosquitto vs EMQX) ялгаа нь давамгайлав уу?
+\item
+  Хүснэгт 4.6-д rule engine 500 холболт дээр ажиллав уу? Хэрэв EMQX-ийн CPU дүрэмтэй үед мэдэгдэхүйц өссөн бол 10 000 төхөөрөмжийн флотод юу хийх вэ?
+\item
+  Таны төслийн тооцоогоор (Алхам 7) хэдэн Pi хэрэгтэй гарав? Хэрэв ирмэг дээр 90\% шүүлт хийж, зөвхөн 10\%-ийг үүл рүү илгээвэл энэ тоо хэрхэн өөрчлөгдөх вэ --- өгсөх урсгалын (uplink) арифметикээр хариул.
+\end{enumerate}
+
+\hypertarget{ux445ux4afux43bux44dux44dux43bux433ux44dux43d-ux4e9ux433ux4e9ux445-ux437ux4afux439ux43b}{%
+\section{6. Хүлээлгэн өгөх зүйл}\label{ux445ux4afux43bux44dux44dux43bux433ux44dux43d-ux4e9ux433ux4e9ux445-ux437ux4afux439ux43b}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+\#\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Зүйл\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Байрлал\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+10 минутын үзүүлэн (гурван гишүүн)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+хичээл дээр\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Ачааллын муруй (хоёр зорилт нэг тэнхлэгт)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{lab04/\allowbreak{}scaling.\allowbreak{}png} эсвэл ASCII гаралт\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+3\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Хоёр хостын түүхий CSV\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{measurements/\allowbreak{}loadtest-edge-*.\allowbreak{}csv}, \texttt{loadtest-cloud-*.\allowbreak{}csv}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Хүснэгт 4.1--4.8 (слайд эсвэл нэг хуудас)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{lab04/tables.md}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+5\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Git tag\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{lab04-done}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux4afux43dux44dux43bux433ux44dux44dux43dux438ux439-ux448ux430ux43bux433ux443ux443ux440-10-ux43eux43dux43eux43e}{%
+\section{7. Үнэлгээний шалгуур (10 оноо)}\label{ux4afux43dux44dux43bux433ux44dux44dux43dux438ux439-ux448ux430ux43bux433ux443ux443ux440-10-ux43eux43dux43eux43e}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+Шалгуур\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+Оноо\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Хоёр зорилт (ирмэг ба үүл) бүрэн шатаар ачаалагдаж, хязгаар нь олдсон\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+3\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\textbf{Түрүүлж ханасан нөөц зөв тогтоогдож, тоогоор нотлогдсон} (Хүснэгт 4.7)\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+3\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Өгсөх урсгалын (uplink) арифметик хийгдэж, хэмжилттэй харьцуулагдсан (4.2, 4.4)\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+2\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Rule engine ажиллаж, ачаалалтай үед хэмжигдсэн\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+1\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+Гурван гишүүн бүгд ярьж, асуултад хариулсан\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+1\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\textbf{Онцгой оноо (+1):} ханалтын муруйн \textbf{буурах} хэсгийг баримтжуулсан бол (ачаалал нэмэгдэхэд хүлээн авалт буурсан).
+
+\textbf{Оноо хасах гол шалтгаан:} ханасан нөөцийг нотолгоогүй нэрлэх; throttle \texttt{0x0} биш үеийн тоог хүчинтэй мэт үзүүлэх.
+
+\hypertarget{ux442ux4afux433ux44dux44dux43cux44dux43b-ux430ux43bux434ux430ux430}{%
+\section{8. Түгээмэл алдаа}\label{ux442ux4afux433ux44dux44dux43cux44dux43b-ux430ux43bux434ux430ux430}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Шинж\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Шалтгаан\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Шийдэл\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+emqtt-bench 1024 холболт дээр зогсоно\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{ulimit\ -n} бага\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+binary: \texttt{ulimit\ -n\ 65535}; Docker: скрипт \texttt{-\/\allowbreak{}-ulimit\ nofile=\allowbreak{}65535:\allowbreak{}65535} өгдөг\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{failed\ to\ connect\ to\ the\ docker\ API}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Docker CLI бий, демон ажиллахгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Docker-ийг асаа, эсвэл \texttt{USE\_DOCKER=0} + releases-ийн \texttt{emqtt\_bench}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Ачаалал өгсөн ч Pi дээр юу ч өөрчлөгдөхгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+ачаалал үүлний EMQX рүү явж байна\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{-\/-target\ edge} ба \texttt{\textless{}PI\_\allowbreak{}IP\textgreater{}}-ээ шалга\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Өгсөх урсгал (tx) огт ачаалагдахгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+сэдэв \texttt{cnc302/\allowbreak{}\textless{}SITE\textgreater{}/\allowbreak{}} угтваргүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Алхам 3.4-ийн \texttt{TOPIC=}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{collect\_\allowbreak{}metrics.\allowbreak{}py} EMQX API алдаа \texttt{401}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+EMQX 5-д самбарын нэр/нууц үгээр Basic auth хийхгүй; түлхүүр эсвэл нууц үг буруу\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{EMQX\_\allowbreak{}API\_\allowbreak{}KEY}/\allowbreak\texttt{EMQX\_\allowbreak{}API\_\allowbreak{}SECRET} (stack/.env) эсвэл зөв \texttt{EMQX\_\allowbreak{}DASHBOARD\_\allowbreak{}PASSWORD}; эсвэл \texttt{-\/-no-emqx}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+edge CSV-д \texttt{broker\_\allowbreak{}connections} хоосон\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+mosquitto \$SYS-д холбогдсонгүй, эсвэл 10 с хүлээгээгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{-\/-mqtt-host}/\allowbreak\texttt{-\/-mqtt-port}; \texttt{mosquitto\_sub\ -t\ \textquotesingle{}\$SYS/\#\textquotesingle{}\ -C\ 5\ -v}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+mosquitto гэнэт дахин асав, холболтууд тасрав\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+контейнерийн 128 MiB хязгаар → OOM\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{docker\ inspect\ -f\ \textquotesingle{}\{\{.State.OOMKilled\}\}\textquotesingle{}\ cnc302-mosquitto} → Хүснэгт 4.7-д \textbf{нотолгоо} болгон бич\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Pi гэнэт хариу өгөхөө болино\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+swap + microSD дүүрсэн\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+тэжээл унтраахаас өмнө 2 мин хүлээ; шатыг буулга\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+CPU 400\% харагдана\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+4 цөмийн нийлбэр\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+100\% = нэг цөм, 400\% = бүрэн ханалт\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{throttled} ≠ \texttt{0x0}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+халалт эсвэл сул тэжээл\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+хөргөлт, 5 V/2.5 A тэжээл; хэмжилтийг \textbf{дахин} хий\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Компьютер өөрөө эхэлж ханана\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+ачаалал үүсгэгч нэг машин дээр\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+өөр машинаас ачаал, эсвэл \texttt{-c} багасгаж хурдыг нэмэгдүүл\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{collect\_\allowbreak{}metrics.\allowbreak{}py} (Pi): \texttt{No\ module\ named\ \textquotesingle{}requests\textquotesingle{}}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+ирмэгийн venv-д \texttt{requests} алга\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+§2.3 (а)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{collect\_\allowbreak{}metrics.\allowbreak{}py} (Pi): \texttt{No\ module\ named\ \textquotesingle{}paho\textquotesingle{}}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{python3} гэж бичсэн\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{\$PY} (§2.2)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{measure\_\allowbreak{}stack.\allowbreak{}sh}: \texttt{Permission\ denied}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{./tools/\ldots{}} гэж ажиллуулсан\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{bash\ tools/\allowbreak{}measure\_\allowbreak{}stack.\allowbreak{}sh\ \ldots{}}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Үүлний тест: \texttt{localhost:\allowbreak{}1883\ хариу\ өгөхгүй}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+emqtt-bench Docker Desktop-ийн VM-д ажилладаг\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{\textless{}LAPTOP\_\allowbreak{}IP\textgreater{}} өг (Алхам 4.2)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Шатны тест дуусахаас өмнө Pi-гийн цонхнууд зогсов\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{-\/-watch} / \texttt{-\/-seconds} хугацаа богино\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+1100 сек (Алхам 3.2)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{scp}: \texttt{Permission\ denied\ (publickey)}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+хэрэглэгч \texttt{pi@} гэж бичсэн\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{cnc302@\textless{}PI\_\allowbreak{}IP\textgreater{}}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux44dux445-ux441ux443ux440ux432ux430ux43bux436}{%
+\section{9. Эх сурвалж}\label{ux44dux445-ux441ux443ux440ux432ux430ux43bux436}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llll@{}}
+\toprule
+\begin{minipage}[b]{0.22\columnwidth}\raggedright
+\#\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Эх сурвалж\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Юуг баталгаажуулсан\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Хандсан\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://github.com/emqx/emqtt-bench}{emqtt-bench README (GitHub)}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{conn}/\allowbreak\texttt{sub}/\allowbreak\texttt{pub} дэд команд; \texttt{-h\ -p\ -c\ -i\ -I\ -s\ -q\ -t} туг; \texttt{\%i} орлуулагч; анхдагч \texttt{-V\ 5}, \texttt{-F\ 1}; releases-ийн бэлэн багц, Raspberry Pi (arm64) дээр ажиллуулах заавар\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://hub.docker.com/r/emqx/emqtt-bench/tags}{emqx/\allowbreak{}emqtt-bench --- Docker Hub tags}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{0.6.3} таг бий (2026-06), amd64 + arm64; \texttt{0.4.20} хуучирсан\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+3\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://mosquitto.org/man/mosquitto-8.html}{mosquitto(8)}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{\$SYS/\allowbreak{}broker/\allowbreak{}clients/\allowbreak{}connected}, \texttt{\ldots{}/\allowbreak{}publish/\allowbreak{}messages/\allowbreak{}received}, \texttt{\ldots{}/\allowbreak{}publish/\allowbreak{}messages/\allowbreak{}dropped}, \texttt{\ldots{}/\allowbreak{}store/\allowbreak{}messages/\allowbreak{}count} (\texttt{messages/stored} хуучирсан), \texttt{\ldots{}/\allowbreak{}bytes/\allowbreak{}received}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://mosquitto.org/man/mosquitto-conf-5.html}{mosquitto.conf(5)}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{sys\_interval} анхдагч 10 с; bridge \texttt{topic\ \ldots{}\ out\ \textless{}qos\textgreater{}}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+5\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html}{MQTT Version 5.\allowbreak{}0, OASIS Standard}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+PUBLISH-ийн бүтэц (§2.1, §3.3), Variable Byte Integer 1 байт ≤ 127, 2 байт ≤ 16 383 (§1.5.5); PUBACK Remaining Length 2 (§3.4)\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+6\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://www.rfc-editor.org/rfc/rfc9293.txt}{RFC 9293 --- TCP}, \href{https://www.rfc-editor.org/rfc/rfc7323.txt}{RFC 7323 --- TCP timestamps}, \href{https://www.rfc-editor.org/rfc/rfc791.txt}{RFC 791 --- IPv4}, \href{https://www.rfc-editor.org/rfc/rfc894.txt}{RFC 894 --- IP over Ethernet}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+TCP толгой 20 Б (Data Offset), timestamps option 10 Б (+2 padding); IPv4 толгой ≥ 20 Б (IHL ≥ 5); Ethernet MTU 1500\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+7\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://man7.org/linux/man-pages/man8/vmstat.8.html}{vmstat(8)}, \href{https://man7.org/linux/man-pages/man5/proc_vmstat.5.html}{proc\_vmstat(5)}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{si}/\allowbreak\texttt{so}/\allowbreak\texttt{wa} утга; \texttt{/proc/vmstat}-ийн \texttt{pswpin}/\allowbreak\texttt{pswpout}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+8\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.docker.com/engine/containers/resource_constraints/}{Docker --- Resource constraints}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+санах ойн хязгаар хэтрэхэд OOM kill; \texttt{-\/-memory-swap} өгөөгүй үед хязгаартай тэнцүү swap\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+9\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://github.com/raspberrypi/documentation}{Raspberry Pi documentation (эх репо: github.\allowbreak{}com/\allowbreak{}raspberrypi/\allowbreak{}documentation)} --- \href{https://www.raspberrypi.com/documentation/computers/raspberry-pi.html}{raspberrypi.\allowbreak{}com/\allowbreak{}documentation/\allowbreak{}computers/\allowbreak{}raspberry-pi.\allowbreak{}html}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+Pi 3B: 1 GB, 100 Mb/s Ethernet, 4 × USB 2.0; BCM2837 4 × Cortex-A53 1.2 GHz; Pi 3-т 2.5 A тэжээл зөвлөнө. raspberrypi.com автомат татахыг хаадаг тул эх репогоос уншив\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+10\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+Шууд туршилт: EMQX 5.8.6 (албан ёсны release), mosquitto 2.0.18, emqtt-bench 0.6.0\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+REST API: самбарын нэрээр Basic auth → 401, \texttt{/api/v5/login} Bearer ба API key ажиллана; \texttt{stats}/\allowbreak\texttt{metrics} түлхүүрийн нэр; Алхам 5.1-ийн дүрэм + Republish \texttt{\$\{.\}} ажилласан; дүрмийн тоолуур \texttt{matched/\allowbreak{}passed/\allowbreak{}failed.\allowbreak{}no\_\allowbreak{}result}; \texttt{GROUP\ BY\ \ldots{}\ INTERVAL} → SQL parse error; \texttt{loadtest.sh} conn/pub/ramp, \texttt{collect\_\allowbreak{}metrics.\allowbreak{}py} edge/cloud, \texttt{plot\_scaling.py}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\begin{quote}
+docs.emqx.com нь robots.txt-ээр автомат татахыг хориглодог тул EMQX-ийн зан төлөвийг 5.8.6 хувилбар дээр шууд туршиж баталгаажуулав.
+\end{quote}

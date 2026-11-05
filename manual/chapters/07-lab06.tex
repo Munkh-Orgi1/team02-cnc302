@@ -1,0 +1,1444 @@
+% Автоматаар үүсгэсэн — эх файл: lab06/README.md
+\chapter{Лаб 6 — Ирмэгийн хиймэл оюун: CPU дээр}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}ll@{}}
+\toprule
+\endhead
+\textbf{7 хоног} & XII\tabularnewline
+\textbf{Хугацаа} & 4 цаг\tabularnewline
+\textbf{Суралцахуйн үр дүн} & ҮД5 (шинжлэх), ҮД7 (хэмжих)\tabularnewline
+\textbf{Үнэлгээ} & Бичгийн тайлан, 10 оноо\tabularnewline
+\textbf{Гол хэмжилт} & Дүгнэлтийн саатал (p99), санах ой, ирмэгийн шүүлтийн үр ашиг\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux437ux43eux440ux438ux43bux433ux43e}{%
+\section{1. Зорилго}\label{ux437ux43eux440ux438ux43bux433ux43e}}
+
+Энэ лаборатори загвар \textbf{сургах} тухай биш. Сургалт X--XI долоо хоногийн бие даалтаар аль хэдийн хийгдсэн байх ёстой (§2). Лабораторийн 4 цагт бид \textbf{байршуулалтын өртгийг} хэмжинэ:
+
+\begin{verbatim}
+  нарийвчлал  ←→  саатал  ←→  санах ой  ←→  зурвасын өргөн
+\end{verbatim}
+
+Хамгийн чухал нь: \textbf{энэ курсын ирмэг бол хурдасгуургүй CPU.} Raspberry Pi AI Kit нь M.2 HAT+-аар Raspberry Pi \textbf{5}-ын PCIe 2.0 интерфэйст холбогддог; Raspberry Pi 3B-д PCIe холбогч байхгүй тул AI Kit \textbf{физикийн хувьд} холбогдох боломжгүй. Энэ бол дутагдал биш, \textbf{заах нөхцөл}: бодит үйлдвэрийн ирмэгийн зангилааны олонх нь яг ийм байдаг --- хэдэн зуун МГц-ийн ARM, хэдэн зуун MiB RAM, хурдасгуургүй.
+
+Дөрвөн асуултад тоон хариулт өгнө:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  int8 квантчилал 4×Cortex-A53 дээр саатлыг хэдэн дахин багасгав?
+\item
+  4 цөмийг бүгдийг ашиглах нь үргэлж дээр үү? (Санамж: \textbf{үгүй}. Үүнийг нотол.)
+\item
+  MobileNet зэрэглэлийн зурган загвар Pi 3B дээр \textbf{хэр удаан} вэ? Тэр тоо юуг хэлж байна вэ?
+\item
+  Ирмэг дээр шүүлт хийснээр 100 Mbit өгсөх урсгалаар явах мессеж, байт \textbf{хэдэн хувиар} буурав?
+\end{enumerate}
+
+\begin{quote}
+\textbf{Гол зарчим:} Pi 3B дээр байршуулж болох цорын ганц бодит загвар бол \textbf{жижиг хүснэгтэн/цонхны гажил илрүүлэгч} (3--5 оролт, хэдэн KiB). Зурган загвар нь харьцуулалтын \textbf{сөрөг жишээ} болж орно --- хэр удаан болохыг хэмжих нь даалгаврын нэг хэсэг.
+\end{quote}
+
+\hypertarget{ux443ux440ux44cux434ux447ux438ux43bux441ux430ux43d-ux43dux4e9ux445ux446ux4e9ux43b-ux431ux438ux435-ux434ux430ux430ux43bux442ux430ux430ux440-ux443ux440ux44cux434ux447ux438ux43bux430ux43d-ux445ux438ux439ux43dux44d}{%
+\section{2. Урьдчилсан нөхцөл --- БИЕ ДААЛТААР УРЬДЧИЛАН ХИЙНЭ}\label{ux443ux440ux44cux434ux447ux438ux43bux441ux430ux43d-ux43dux4e9ux445ux446ux4e9ux43b-ux431ux438ux435-ux434ux430ux430ux43bux442ux430ux430ux440-ux443ux440ux44cux434ux447ux438ux43bux430ux43d-ux445ux438ux439ux43dux44d}}
+
+Лабораторийн цагаар загвар сургах хугацаа \textbf{байхгүй}. Доорх 2.1--2.6-г X--XI долоо хоногийн бие даалтаар хийж, лабд ирэхэд \textbf{2.7-ийн шалгалт бүгд ✓} байх ёстой.
+
+\begin{quote}
+☞ \textbf{Алхмуудыг дарааллаар нь хий.} Алхам бүрийн төгсгөлд ✓ \textbf{Шалгах} хэсэг бий. Үр дүн нь таарахгүй бол \textbf{цааш бүү яв} --- ✗ мөр эсвэл §8-аас шалтгааныг ол.
+\end{quote}
+
+\hypertarget{ux442ux435ux440ux43cux438ux43dux430ux43bux443ux443ux434-ux431ux430-ux43eux440ux447ux438ux43d}{%
+\subsection{2.0 Терминалууд ба орчин}\label{ux442ux435ux440ux43cux438ux43dux430ux43bux443ux443ux434-ux431ux430-ux43eux440ux447ux438ux43d}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}ll@{}}
+\toprule
+Цонх & Хаана\tabularnewline
+\midrule
+\endhead
+\textbf{{[}Pi-1{]}}, \textbf{{[}Pi-2{]}} & Raspberry Pi (\texttt{ssh\ pi})\tabularnewline
+\textbf{{[}ЗК · Ubuntu-1{]}}, \textbf{{[}ЗК · Ubuntu-2{]}} & Зөөврийн компьютер (WSL)\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+Цонх \textbf{нээх бүрт}:
+
+\textbf{{[}Pi-1{]}} ба \textbf{{[}Pi-2{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302}
+\VariableTok{PY=}\NormalTok{\textasciitilde{}/cnc302/edge/.venv/bin/python}
+\KeywordTok{set} \ExtensionTok{{-}a} \KeywordTok{\&\&} \BuiltInTok{source}\NormalTok{ \textasciitilde{}/cnc302/edge/.env }\KeywordTok{\&\&} \KeywordTok{set} \ExtensionTok{+a}
+\BuiltInTok{echo} \StringTok{"төхөөрөмж=}\VariableTok{$DEVICE\_ID}\StringTok{"}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{{[}ЗК · Ubuntu-1{]}} ба \textbf{{[}ЗК · Ubuntu-2{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302 }\KeywordTok{\&\&} \BuiltInTok{source}\NormalTok{ .venv/bin/activate}
+\BuiltInTok{export} \VariableTok{DEV=}\NormalTok{pi3b{-}team}\OperatorTok{\textless{}}\ExtensionTok{NN}\OperatorTok{\textgreater{}}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{pi-ux434ux44dux44dux440-ux43eux440ux447ux438ux43d-ux431ux44dux43bux434ux44dux445-pi-x-ux434ux43eux43bux43eux43e-ux445ux43eux43dux43eux433}{%
+\subsection{2.1 Pi дээр орчин бэлдэх {[}Pi{]} (X долоо хоног)}\label{pi-ux434ux44dux44dux440-ux43eux440ux447ux438ux43d-ux431ux44dux43bux434ux44dux445-pi-x-ux434ux43eux43bux43eux43e-ux445ux43eux43dux43eux433}}
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ pull}
+\FunctionTok{mkdir}\NormalTok{ {-}p lab06/data lab06/models lab06/out}
+\VariableTok{$PY} \ExtensionTok{{-}m}\NormalTok{ pip install numpy ai{-}edge{-}litert}
+\VariableTok{$PY} \ExtensionTok{{-}c} \StringTok{"from ai\_edge\_litert.interpreter import Interpreter; print(\textquotesingle{}OK\textquotesingle{})"}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{OK}. (SETUP Б.8-д суулгасан бол \texttt{Requirement\ already\ satisfied}.)
+
+LiteRT бол TensorFlow Lite-ийн шинэ нэр; Python-ы interpreter багц нь \texttt{tflite-runtime}-аас \texttt{ai-edge-litert} болж солигдсон (\texttt{from\ ai\_\allowbreak{}edge\_\allowbreak{}litert.\allowbreak{}interpreter\ import\ Interpreter}). PyPI-д cp311 (Bookworm) ба cp313 (Trixie) \texttt{manylinux\_\allowbreak{}2\_\allowbreak{}27\_\allowbreak{}aarch64} wheel бий. \textbf{32-бит OS дээр суухгүй} (\texttt{uname\ -m} → \texttt{aarch64} байх ёстой). Хуучин \texttt{tflite-runtime}-ийн сүүлийн хувилбар 2.14 (2023) --- нөөц хувилбар болгон л ашигла; скриптүүд аль алиныг нь танина.
+
+\begin{quote}
+Албан ёсны баримт: \href{https://ai.google.dev/edge/litert/migration}{LiteRT --- Migrate (tflite-runtime → ai-edge-litert)}, \href{https://pypi.org/project/ai-edge-litert/}{pypi: ai-edge-litert}
+\end{quote}
+
+\hypertarget{ux4e9ux433ux4e9ux433ux434ux4e9ux43b-ux446ux443ux433ux43bux443ux443ux43bux430ux445-pi-x-ux434ux43eux43bux43eux43e-ux445ux43eux43dux43eux433}{%
+\subsection{2.2 Өгөгдөл цуглуулах {[}Pi{]} (X долоо хоног)}\label{ux4e9ux433ux4e9ux433ux434ux4e9ux43b-ux446ux443ux433ux43bux443ux443ux43bux430ux445-pi-x-ux434ux43eux43bux43eux43e-ux445ux43eux43dux43eux433}}
+
+Ирмэгийн агент нь \texttt{telemetry} суваг руу \texttt{proc\_\allowbreak{}temp\_\allowbreak{}c}, \texttt{vibration\_g}, \texttt{rpm} гурван талбар нийтэлдэг. Загвар яг эдгээр дээр сурна. Агентын \texttt{-\/-detector} нь \textbf{оролт \texttt{{[}1,\ 3{]}}} (энэ гурван утга, энэ дарааллаар), \textbf{гаралт нь 0..1 гажлын оноо} бүхий \texttt{.tflite} загвар хүлээдэг --- сургалтын аль ч зам энэ гэрээг хангах ёстой.
+
+\textbf{(а) Хэвийн өгөгдөл --- 5 минут.} Эхлээд агент:
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/edge }\KeywordTok{\&\&} \VariableTok{$PY} \ExtensionTok{agent/edge\_agent.py}\NormalTok{ {-}{-}interval 0.5 {-}{-}anomaly{-}rate 0.0 {-}{-}detector }\StringTok{\textquotesingle{}\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+Дараа нь цуглуулагч:
+
+\textbf{{[}Pi-2{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{$PY} \ExtensionTok{lab06/collect\_data.py}\NormalTok{ {-}{-}label normal {-}{-}seconds 300 {-}{-}device }\VariableTok{$DEVICE\_ID}
+\end{Highlighting}
+\end{Shaded}
+
+✓ 5 минутын дараа \texttt{lab06/\allowbreak{}data/\allowbreak{}normal-\ldots{}.\allowbreak{}csv} бичигдсэн гэж гарна. \textbf{{[}Pi-1{]}}-д \texttt{Ctrl\ +\ C}.
+
+\textbf{(б) Гажилтай өгөгдөл --- 2 минут.} Агентыг \texttt{-\/\allowbreak{}-anomaly-rate\ 1.\allowbreak{}0}-аар:
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{$PY} \ExtensionTok{agent/edge\_agent.py}\NormalTok{ {-}{-}interval 0.5 {-}{-}anomaly{-}rate 1.0 {-}{-}detector }\StringTok{\textquotesingle{}\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{{[}Pi-2{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{$PY} \ExtensionTok{lab06/collect\_data.py}\NormalTok{ {-}{-}label anomaly {-}{-}seconds 120 {-}{-}device }\VariableTok{$DEVICE\_ID}
+\FunctionTok{ls}\NormalTok{ {-}l lab06/data/}
+\FunctionTok{wc}\NormalTok{ {-}l lab06/data/*.csv}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{normal-*.csv} (\textasciitilde600 мөр) ба \texttt{anomaly-*.csv} (\textasciitilde240 мөр). \textbf{{[}Pi-1{]}}-д \texttt{Ctrl\ +\ C}, \texttt{cd\ \textasciitilde{}/cnc302}.
+
+✗ CSV хоосон (1 мөр = толгой) → \texttt{-\/-device} буруу: агент ажиллаж байх үед \texttt{mosquitto\_sub\ -h\ localhost\ -t\ \textquotesingle{}cnc302/\#\textquotesingle{}\ -v\ -C\ 3} → сэдвийн 5-р хэсэг таны \texttt{DEVICE\_ID} мөн эсэхийг шалга.
+
+\textbf{(в) Өгөгдлийг компьютер руу хуулах.} \texttt{lab06/data/} нь \texttt{.gitignore}-д тул \texttt{scp}-ээр:
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{mkdir}\NormalTok{ {-}p lab06/data lab06/models lab06/out}
+\FunctionTok{scp}\NormalTok{ {-}i \textasciitilde{}/.ssh/cnc302 }\StringTok{\textquotesingle{}cnc302@\textless{}PI\_IP\textgreater{}:cnc302/lab06/data/*.csv\textquotesingle{}}\NormalTok{ lab06/data/}
+\FunctionTok{ls}\NormalTok{ lab06/data/}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{ux441ux443ux440ux433ux430ux43bux442-ux437ux43a-ux437ux4e9ux4e9ux432ux440ux438ux439ux43d-ux43aux43eux43cux43fux44cux44eux442ux435ux440-ux434ux44dux44dux440-xi-ux434ux43eux43bux43eux43e-ux445ux43eux43dux43eux433}{%
+\subsection{2.3 Сургалт {[}ЗК{]} зөөврийн компьютер дээр (XI долоо хоног)}\label{ux441ux443ux440ux433ux430ux43bux442-ux437ux43a-ux437ux4e9ux4e9ux432ux440ux438ux439ux43d-ux43aux43eux43cux43fux44cux44eux442ux435ux440-ux434ux44dux44dux440-xi-ux434ux43eux43bux43eux43e-ux445ux43eux43dux43eux433}}
+
+Сургалт \textbf{үүлний давхаргад} явагдана. Pi 3B дээр сургах гэж бүү оролд.
+
+\textbf{А зам (үндсэн) --- Keras + LiteRT converter.} \texttt{lab06/\allowbreak{}train\_\allowbreak{}tiny\_\allowbreak{}model.\allowbreak{}py} нь CSV-г уншиж \texttt{Normalization\ →\ Dense(16)\ →\ Dense(8)\ →\ Dense(1,\ sigmoid)} загварыг сургаад LiteRT-ийн албан ёсны post-training quantization-оор хоёр файл гаргана.
+
+TensorFlow хэдэн зуун MB тул \textbf{тусдаа} venv-д суулгана (10--20 мин):
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3}\NormalTok{ {-}m venv \textasciitilde{}/tf}
+\ExtensionTok{\textasciitilde{}/tf/bin/pip}\NormalTok{ install {-}{-}upgrade pip}
+\ExtensionTok{\textasciitilde{}/tf/bin/pip}\NormalTok{ install tensorflow}
+\ExtensionTok{\textasciitilde{}/tf/bin/python}\NormalTok{ {-}c }\StringTok{"import tensorflow as tf; print(tf.\_\_version\_\_)"}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{2.x.x}. Дараа нь сурга:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302}
+\ExtensionTok{\textasciitilde{}/tf/bin/python}\NormalTok{ lab06/train\_tiny\_model.py {-}{-}data lab06/data {-}{-}out lab06/models}
+\FunctionTok{ls}\NormalTok{ {-}l lab06/models/}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{model\_\allowbreak{}float32.\allowbreak{}tflite} ба \texttt{model\_\allowbreak{}int8.\allowbreak{}tflite} үүсэж, float32 ба int8 validation нарийвчлал хэвлэгдэнэ --- \textbf{Хүснэгт 6.2-т бич}.
+
+Бүрэн бүхэл тоон (full integer) квантчлалын гол мөрүүд (скрипт дотор):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{converter.optimizations }\OperatorTok{=}\NormalTok{ [tf.lite.Optimize.DEFAULT]}
+\NormalTok{converter.representative\_dataset }\OperatorTok{=}\NormalTok{ representative\_dataset   }\CommentTok{\# \textasciitilde{}300 бодит дээж}
+\NormalTok{converter.target\_spec.supported\_ops }\OperatorTok{=}\NormalTok{ [tf.lite.OpsSet.TFLITE\_BUILTINS\_INT8]}
+\NormalTok{converter.inference\_input\_type }\OperatorTok{=}\NormalTok{ tf.int8}
+\NormalTok{converter.inference\_output\_type }\OperatorTok{=}\NormalTok{ tf.int8}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+Албан ёсны баримт: \href{https://ai.google.dev/edge/litert/conversion/tensorflow/quantization/post_training_quantization}{LiteRT --- Post-training quantization}, \href{https://ai.google.dev/edge/litert/conversion/tensorflow/quantization/post_training_integer_quant}{Post-training integer quantization}
+\end{quote}
+
+\textbf{Б зам (сонголтот) --- Edge Impulse Studio.} https://studio.edgeimpulse.com дээр CSV-г (\textbf{Data acquisition → Upload data}) байршуулж, EON Tuner, Model testing-ийг судалж болно. Гэхдээ:
+
+\begin{itemize}
+\tightlist
+\item
+  Edge Impulse-ийн албан ёсоор дэмждэг самбарын жагсаалтад Raspberry Pi \textbf{4} ба \textbf{5} байгаа, \textbf{Pi 3 байхгүй}. Linux CLI (\texttt{edge-impulse-linux}) нь Node.js \textbf{20+} ба 64-бит OS (\texttt{aarch64}) шаарддаг. Тиймээс \texttt{.eim} + \texttt{edge-impulse-linux-runner}-ийг Pi 3B дээр ажиллуулах нь \textbf{албан ёсны дэмжлэггүй} --- хийвэл өөрийн эрсдэлээр.
+\item
+  Агентад ашиглах бол impulse нь дээрх \texttt{{[}1,\ 3{]}} гэрээг хангах ёстой: TFLite экспортын оролтын хэлбэрийг \texttt{benchmark\_\allowbreak{}inference.\allowbreak{}py\ -\/\allowbreak{}-backend\ tflite} хэвлэдэг \texttt{оролт=(\ldots{})}-оор шалга. Хэрэв \texttt{(1,\ 3)} биш бол (жишээ нь Spectral Analysis блокийн шинж чанар хүлээж байвал) агент ачаалахгүй --- А замыг ашигла.
+\item
+  Studio-гийн \textbf{Model testing} нарийвчлалыг Хүснэгт 6.2-т бичиж болно.
+\end{itemize}
+
+\hypertarget{ux441ux4e9ux440ux4e9ux433-ux436ux438ux448ux44dux44dux43dux438ux439-ux437ux430ux433ux432ux430ux440-mobilenet-ux437ux43a-xi-ux434ux43eux43bux43eux43e-ux445ux43eux43dux43eux433}{%
+\subsection{2.4 Сөрөг жишээний загвар (MobileNet) {[}ЗК{]} (XI долоо хоног)}\label{ux441ux4e9ux440ux4e9ux433-ux436ux438ux448ux44dux44dux43dux438ux439-ux437ux430ux433ux432ux430ux440-mobilenet-ux437ux43a-xi-ux434ux43eux43bux43eux43e-ux445ux43eux43dux43eux433}}
+
+Өмнө нь хэрэглэж байсан \texttt{download.\allowbreak{}tensorflow.\allowbreak{}org/\allowbreak{}models/\allowbreak{}tflite\_\allowbreak{}11\_\allowbreak{}05\_\allowbreak{}08/\allowbreak{}mobilenet\_\allowbreak{}v1\_\allowbreak{}1.\allowbreak{}0\_\allowbreak{}224\_\allowbreak{}quant.\allowbreak{}tgz} холбоос \textbf{ажиллахаа больсон} (2026-09-д HTTP 403). Оронд нь Keras-ын албан ёсны \texttt{MobileNetV2}-ийг (224×224×3, ImageNet жин) ижил converter-ээр бүрэн int8 болгоно (ImageNet жинг анх удаа \textasciitilde14 MB татна):
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{\textasciitilde{}/tf/bin/python}\NormalTok{ lab06/train\_tiny\_model.py {-}{-}skip{-}tiny {-}{-}mobilenet {-}{-}out lab06/models}
+\FunctionTok{ls}\NormalTok{ {-}l lab06/models/}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{mobilenet\_\allowbreak{}224\_\allowbreak{}quant.\allowbreak{}tflite} нэмэгдэнэ (\textasciitilde3--4 MB).
+
+\begin{quote}
+Representative dataset нь санамсаргүй зураг тул энэ загварын \textbf{нарийвчлал утгагүй} --- бидэнд зөвхөн \textbf{саатал ба санах ой} хэрэгтэй. Албан ёсны баримт: \href{https://www.tensorflow.org/api_docs/python/tf/keras/applications/MobileNetV2}{tf.\allowbreak{}keras.\allowbreak{}applications.\allowbreak{}MobileNetV2}
+\end{quote}
+
+\hypertarget{ux437ux430ux433ux432ux430ux440ux443ux443ux434ux44bux433-pi-ux440ux443ux443-ux445ux443ux443ux43bux430ux445}{%
+\subsection{2.5 Загваруудыг Pi руу хуулах}\label{ux437ux430ux433ux432ux430ux440ux443ux443ux434ux44bux433-pi-ux440ux443ux443-ux445ux443ux443ux43bux430ux445}}
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{scp}\NormalTok{ {-}i \textasciitilde{}/.ssh/cnc302 lab06/models/*.tflite cnc302@}\OperatorTok{\textless{}}\NormalTok{PI\_IP}\OperatorTok{\textgreater{}}\NormalTok{:cnc302/lab06/models/}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{ux43aux43eux43cux43fux44cux44eux442ux435ux440-ux434ux44dux44dux440-litert-ux430ux43bux445ux430ux43c-5-ux434}{%
+\subsection{2.6 Компьютер дээр LiteRT (Алхам 5-д)}\label{ux43aux43eux43cux43fux44cux44eux442ux435ux440-ux434ux44dux44dux440-litert-ux430ux43bux445ux430ux43c-5-ux434}}
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{pip}\NormalTok{ install {-}r tools/requirements.txt ai{-}edge{-}litert}
+\ExtensionTok{python}\NormalTok{ {-}c }\StringTok{"from ai\_edge\_litert.interpreter import Interpreter; import numpy; print(\textquotesingle{}OK\textquotesingle{})"}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{OK}.
+
+\hypertarget{ux43bux430ux431ux434-ux438ux440ux44dux445ux44dux44dux441-ux4e9ux43cux43dux4e9ux445-ux448ux430ux43bux433ux430ux43bux442}{%
+\subsection{2.7 Лабд ирэхээс өмнөх шалгалт}\label{ux43bux430ux431ux434-ux438ux440ux44dux445ux44dux44dux441-ux4e9ux43cux43dux4e9ux445-ux448ux430ux43bux433ux430ux43bux442}}
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ls}\NormalTok{ {-}l lab06/models/}
+\VariableTok{$PY} \ExtensionTok{{-}c} \StringTok{"from ai\_edge\_litert.interpreter import Interpreter; print(\textquotesingle{}LiteRT OK\textquotesingle{})"}
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/edge }\KeywordTok{\&\&} \FunctionTok{make}\NormalTok{ check }\KeywordTok{\&\&} \FunctionTok{make}\NormalTok{ up }\KeywordTok{\&\&} \BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Гурван \texttt{.tflite} (\texttt{model\_float32}, \texttt{model\_int8}, \texttt{mobilenet\_\allowbreak{}224\_\allowbreak{}quant}), \texttt{LiteRT\ OK}, \texttt{make\ check} бүгд OK.
+
+\begin{quote}
+\textbf{Загвар бэлэн болоогүй бол} бүх алхмыг \texttt{-\/\allowbreak{}-backend\ synthetic}-ээр гүйцэтгэж болно. Аргачлал бүрэн хадгалагдана, гэхдээ дээд оноо \textbf{7} болно.
+\end{quote}
+
+\hypertarget{ux43eux43dux43eux43bux44bux43d-ux441ux430ux43dux443ux443ux43bux433ux430}{%
+\section{3. Онолын сануулга}\label{ux43eux43dux43eux43bux44bux43d-ux441ux430ux43dux443ux443ux43bux433ux430}}
+
+\hypertarget{ux44fux430ux433ux430ux430ux434-ux445ux443ux440ux434ux430ux441ux433ux443ux443ux440-ux431ux430ux439ux445ux433ux4afux439-ux432ux44d}{%
+\subsection{Яагаад хурдасгуур байхгүй вэ}\label{ux44fux430ux433ux430ux430ux434-ux445ux443ux440ux434ux430ux441ux433ux443ux443ux440-ux431ux430ux439ux445ux433ux4afux439-ux432ux44d}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Үзүүлэлт\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Pi 3B (албан ёсны үзүүлэлт)\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Үр дагавар\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Өргөтгөлийн шугам\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{PCIe холбогчгүй} (AI Kit нь Pi 5-ын PCIe 2.0-д зориулагдсан)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+AI Kit \textbf{боломжгүй}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+CPU\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Broadcom BCM2837, 4 цөм, 64-бит, 1.2 ГГц\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+бүх дүгнэлт эдгээр 4 цөм дээр\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+RAM\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+1 GB\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+загвар + буфер + бусад үйлчилгээ багтах ёстой\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Сүлжээ\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+100 Base Ethernet\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Алхам 7-гийн өгсөх урсгалын дээд хязгаар\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Тэжээл\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+micro USB, 2.5 A хүртэл\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+тэжээл сул бол хүчдэл дутаж throttling болно\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+Тиймээс энэ лабораторид Hailo-гийн мөр байх боловч зөвхөн \textbf{багшийн лавлагааны мөр} (тэнхимд Pi 5 + AI Kit байвал) --- өөрсдийн төмөр дээр ажиллуулах боломжгүй.
+
+\hypertarget{ux43aux432ux430ux43dux442ux447ux438ux43bux430ux43b}{%
+\subsection{Квантчилал}\label{ux43aux432ux430ux43dux442ux447ux438ux43bux430ux43b}}
+
+float32 жинг int8 болгоно. LiteRT-ийн баримтад бүрэн бүхэл тоон (full integer) квантчлалын ашгийг "\textasciitilde4 дахин бага, 3+ дахин хурдан" гэж заасан --- энэ нь ердийн том сүлжээнд хамаарах ерөнхий тоо. Үнэ нь нарийвчлалын бага зэргийн алдагдал; хэр их болохыг Хүснэгт 6.2-т өөрсдөө хэмжинэ. \textbf{Жижиг загварт} де/квантчилалын нэмэлт зардал ашгийг идэж, int8 нь float32-оос удаан гарч болно --- энэ нь алдаа биш, тайлбарлах ёстой ажиглалт.
+
+\hypertarget{ux445ux430ux43bux430ux430ux43bux442-warm-up-p99-throttling-ux445ux44dux43cux436ux438ux43bux442ux438ux439ux43d-ux433ux443ux440ux432ux430ux43d-ux43dux4e9ux445ux446ux4e9ux43b}{%
+\subsection{Халаалт (warm-up), p99, throttling --- хэмжилтийн гурван нөхцөл}\label{ux445ux430ux43bux430ux430ux43bux442-warm-up-p99-throttling-ux445ux44dux43cux436ux438ux43bux442ux438ux439ux43d-ux433ux443ux440ux432ux430ux43d-ux43dux4e9ux445ux446ux4e9ux43b}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Халаалт.} CPU-гийн давтамж сул үеийн доод утгаасаа 1.2 ГГц рүү өсөх, кэш дүүрэх хүртэл эхний дүгнэлтүүд удаан. Халаалтгүй p99 нь \textbf{загварын биш, эхлэлийн өртгийг} хэмжинэ. Скрипт доод тал нь 20 дүгнэлт + 2 секунд халаана; \texttt{-\/-cold} нь халаалтыг бүрэн алгасна (зөвхөн харьцуулалтад).
+\item
+  \textbf{p50 биш p99.} Бодит цагийн систем дунджаар биш, \textbf{хамгийн муу тохиолдлоор} төлөвлөгддөг. 100 Гц мэдрэгчид p99 \textless{} 10 мс байх ёстой --- скрипт төгсгөлд үүнийг өөрөө шалгаж хэвлэнэ.
+\item
+  \textbf{Throttling.} Цөмийн температур 80--85 °C-ийн хооронд байхад Arm цөмүүд аажмаар удаашруулагдаж, 85 °C-д Arm ба GPU хоёулаа удаашруулагдана. Хүчдэл дутах нь мөн адил. \texttt{vcgencmd\ get\_\allowbreak{}throttled} ажиллалтын \textbf{өмнө ба дараа} уншигдана: бит 0/1/2/3 = \emph{яг одоо} хүчдэл дутуу / давтамж хязгаарлагдсан / throttling / зөөлөн дулааны хязгаар; бит 16--19 = ачаалснаас хойш \emph{тохиолдсон}. (Зөөлөн хязгаар нь Pi 3B+-ийн онцлог.) Өөрчлөгдвөл скрипт чанга анхааруулж, гаралтын код \textbf{4} буцаана. Тэр тоог тайланд оруулж болохгүй.
+\end{enumerate}
+
+\begin{quote}
+Албан ёсны баримт: \href{https://www.raspberrypi.com/documentation/computers/os.html}{Raspberry Pi --- vcgencmd get\_\allowbreak{}throttled}, \href{https://www.raspberrypi.com/documentation/computers/raspberry-pi.html}{Frequency management and thermal control}
+\end{quote}
+
+\hypertarget{ux430ux43bux445ux43cux443ux443ux434}{%
+\section{4. Алхмууд}\label{ux430ux43bux445ux43cux443ux443ux434}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lllll@{}}
+\toprule
+Алхам & Хаана & Юу хийх & Мин & Хүснэгт\tabularnewline
+\midrule
+\endhead
+1 & {[}Pi{]} & Бэлэн байдал, халаалтын нөлөө & 25 & 6.1\tabularnewline
+2 & {[}Pi{]} & float32 ба int8 & 35 & 6.2\tabularnewline
+3 & {[}Pi{]}{[}ЗК{]} & Урсгалын тоо 1 / 2 / 4 & 35 & 6.3\tabularnewline
+4 & {[}Pi{]} & Зориудаар хэт хүнд загвар & 30 & 6.4\tabularnewline
+5 & {[}Pi{]}{[}ЗК{]} & Гурван төмрийн харьцуулалт & 25 & 6.5\tabularnewline
+6 & {[}Pi{]}{[}ЗК{]} & \textbf{Ирмэгийн шүүлт} & 60 & 6.6\tabularnewline
+7 & {[}ЗК{]} & Өгсөх урсгалын багтаамж & 20 & 6.7\tabularnewline
+8 & {[}ЗК{]}{[}Pi{]} & Дүн шинжилгээ ба Git & 10 & ---\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\begin{quote}
+⚠ Pi дээрх бүх хэмжилт \texttt{lab06/\allowbreak{}out/\allowbreak{}bench.\allowbreak{}csv}-д \textbf{нэмэгдэж} бичигдэнэ (\texttt{-\/-csv} файлыг дарж бичихгүй). Компьютер дээрх хэмжилт \texttt{lab06/\allowbreak{}out/\allowbreak{}bench-laptop.\allowbreak{}csv}-д. Алхам 8-д хоёрыг нийлүүлнэ.
+\end{quote}
+
+\hypertarget{ux430ux43bux445ux430ux43c-1-ux431ux44dux43bux44dux43d-ux431ux430ux439ux434ux430ux43b-ux431ux430-ux430ux440ux433ux430ux447ux43bux430ux43bux44bux433-ux431ux430ux442ux43bux430ux445-25-ux43cux438ux43d-pi}{%
+\subsection{Алхам 1 --- Бэлэн байдал ба аргачлалыг батлах (25 мин) {[}Pi{]}}\label{ux430ux43bux445ux430ux43c-1-ux431ux44dux43bux44dux43d-ux431ux430ux439ux434ux430ux43b-ux431ux430-ux430ux440ux433ux430ux447ux43bux430ux43bux44bux433-ux431ux430ux442ux43bux430ux445-25-ux43cux438ux43d-pi}}
+
+\textbf{1.1 Pi-г чөлөөлж, төлөвийг хэмжих.} Ирмэгийн агент ажиллаж байвал зогсоо (\texttt{Ctrl\ +\ C}):
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{pkill}\NormalTok{ {-}f vscode{-}server}
+\FunctionTok{bash}\NormalTok{ tools/measure\_stack.sh {-}{-}role edge }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ lab06/out/01{-}edge.txt}
+\ExtensionTok{vcgencmd}\NormalTok{ get\_throttled}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{throttled=0x0}. ✗ Өөр бол Pi-г 5 мин хөргөж, тэжээлийг шалга --- throttling-тай хэмжилт хүчингүй.
+
+\textbf{1.2 Загваргүйгээр аргачлалыг шалгах.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{$PY} \ExtensionTok{lab06/benchmark\_inference.py}\NormalTok{ {-}{-}backend synthetic {-}{-}runs 500 }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}threads}\NormalTok{ 2 {-}{-}device{-}label pi3b {-}{-}label synth{-}t2 {-}{-}csv lab06/out/bench.csv}
+\end{Highlighting}
+\end{Shaded}
+
+✓ p50, p99, max, σ, дүгнэлт/с хэвлэгдэж, \texttt{lab06/\allowbreak{}out/\allowbreak{}bench.\allowbreak{}csv} үүснэ.
+
+\textbf{1.3 Халаалтын нөлөөг тусад нь харах} (\texttt{-\/-cold} vs хэвийн):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{$PY} \ExtensionTok{lab06/benchmark\_inference.py}\NormalTok{ {-}{-}backend synthetic {-}{-}runs 200 {-}{-}cold }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}device{-}label}\NormalTok{ pi3b {-}{-}label synth{-}cold {-}{-}csv lab06/out/bench.csv}
+\VariableTok{$PY} \ExtensionTok{lab06/benchmark\_inference.py}\NormalTok{ {-}{-}backend synthetic {-}{-}runs 200 }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}device{-}label}\NormalTok{ pi3b {-}{-}label synth{-}warm {-}{-}csv lab06/out/bench.csv}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-6.1-ux445ux430ux43bux430ux430ux43bux442ux44bux43d-ux43dux4e9ux43bux4e9ux4e9-synthetic-200-ux434ux4afux433ux43dux44dux43bux442}{%
+\subsubsection{Хүснэгт 6.1 --- Халаалтын нөлөө (synthetic, 200 дүгнэлт)}\label{ux445ux4afux441ux43dux44dux433ux442-6.1-ux445ux430ux43bux430ux430ux43bux442ux44bux43d-ux43dux4e9ux43bux4e9ux4e9-synthetic-200-ux434ux4afux433ux43dux44dux43bux442}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llllll@{}}
+\toprule
+Шошго & p50 (мс) & p99 (мс) & \textbf{max (мс)} & σ (мс) & Халаалт хийсэн\tabularnewline
+\midrule
+\endhead
+\texttt{synth-cold} (\texttt{-\/-cold}) & & & & & 0\tabularnewline
+\texttt{synth-warm} & & & & &\tabularnewline
+\textbf{max-ийн ялгаа (дахин)} & & & & &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\begin{quote}
+Хэрэв \texttt{max} хоёр дахин ч ялгаагүй бол Pi тань аль хэдийн халсан байна. 5 минут амраагаад давт.
+\end{quote}
+
+\hypertarget{ux430ux43bux445ux430ux43c-2-float32-ux431ux430-int8-35-ux43cux438ux43d-pi}{%
+\subsection{Алхам 2 --- float32 ба int8 (35 мин) {[}Pi{]}}\label{ux430ux43bux445ux430ux43c-2-float32-ux431ux430-int8-35-ux43cux438ux43d-pi}}
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{$PY} \ExtensionTok{lab06/benchmark\_inference.py}\NormalTok{ {-}{-}backend tflite }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}model}\NormalTok{ lab06/models/model\_float32.tflite {-}{-}runs 300 {-}{-}threads 1 }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}device{-}label}\NormalTok{ pi3b {-}{-}label f32{-}t1 {-}{-}csv lab06/out/bench.csv}
+\FunctionTok{sleep}\NormalTok{ 30}
+\VariableTok{$PY} \ExtensionTok{lab06/benchmark\_inference.py}\NormalTok{ {-}{-}backend tflite }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}model}\NormalTok{ lab06/models/model\_int8.tflite {-}{-}runs 300 {-}{-}threads 1 }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}device{-}label}\NormalTok{ pi3b {-}{-}label int8{-}t1 {-}{-}csv lab06/out/bench.csv}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Хоёулаа \texttt{оролт=(1,\ 3)} ба хугацааны статистик хэвлэнэ. ✗ \texttt{TFLite\ орчин\ олдсонгүй} → §2.1; ✗ \texttt{No\ such\ file} → §2.5 (загвар Pi руу хуулагдаагүй).
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-6.2-ux437ux430ux433ux432ux430ux440ux44bux43d-ux43cux44dux434ux44dux44dux43bux44dux43b-ux431ux430-ux43aux432ux430ux43dux442ux447ux438ux43bux430ux43bux44bux43d-ux430ux448ux438ux433}{%
+\subsubsection{Хүснэгт 6.2 --- Загварын мэдээлэл ба квантчилалын ашиг}\label{ux445ux4afux441ux43dux44dux433ux442-6.2-ux437ux430ux433ux432ux430ux440ux44bux43d-ux43cux44dux434ux44dux44dux43bux44dux43b-ux431ux430-ux43aux432ux430ux43dux442ux447ux438ux43bux430ux43bux44bux43d-ux430ux448ux438ux433}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llll@{}}
+\toprule
+\begin{minipage}[b]{0.22\columnwidth}\raggedright
+Үзүүлэлт\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+float32\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+int8\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Харьцаа\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+Файлын хэмжээ (KiB, \texttt{model\_kib})\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+Загварын санах ой (\texttt{mem\_\allowbreak{}model\_\allowbreak{}mib})\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+p50 (мс)\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+\textbf{p99 (мс)}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+Чадвар (дүгнэлт/с)\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+Нарийвчлал (validation, \%: \texttt{train\_\allowbreak{}tiny\_\allowbreak{}model.\allowbreak{}py} эсвэл Studio-гийн Model testing)\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+Квантчилалын хурдны ашиг: ule{1.5cm}{0.4pt} × · Санах ойн ашиг: ule{1.5cm}{0.4pt} × · Нарийвчлалын алдагдал: ule{1.5cm}{0.4pt} \%
+
+\begin{quote}
+\textbf{int8 нь float32-оос хурдан БИШ гарвал} тайландаа шалтгааныг бич: 3 оролттой загварт де/квантчилалын зардал матрицын үржвэрээс их байж болно.
+\end{quote}
+
+\hypertarget{ux430ux43bux445ux430ux43c-3-ux443ux440ux441ux433ux430ux43bux44bux43d-ux442ux43eux43e-1-vs-2-vs-4-35-ux43cux438ux43d-piux437ux43a}{%
+\subsection{Алхам 3 --- Урсгалын тоо: 1 vs 2 vs 4 (35 мин) {[}Pi{]}{[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-3-ux443ux440ux441ux433ux430ux43bux44bux43d-ux442ux43eux43e-1-vs-2-vs-4-35-ux43cux438ux43d-piux437ux43a}}
+
+\textbf{3.1 Сул үед.} Блокийг \textbf{бүтнээр нь} буулга (≈ 3--4 мин, хооронд нь 60 сек хөргөнө --- эс тэгвээс throttling гажуулна):
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{for} \ExtensionTok{T}\NormalTok{ in 1 2 4}\KeywordTok{;} \KeywordTok{do}
+  \VariableTok{$PY} \ExtensionTok{lab06/benchmark\_inference.py}\NormalTok{ {-}{-}backend tflite }\KeywordTok{\textbackslash{}}
+      \ExtensionTok{{-}{-}model}\NormalTok{ lab06/models/model\_int8.tflite {-}{-}runs 300 {-}{-}threads }\VariableTok{$T} \KeywordTok{\textbackslash{}}
+      \ExtensionTok{{-}{-}device{-}label}\NormalTok{ pi3b {-}{-}label int8{-}t}\VariableTok{$T}\NormalTok{ {-}{-}csv lab06/out/bench.csv}
+  \FunctionTok{sleep}\NormalTok{ 60}
+\KeywordTok{done}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{int8-t1}, \texttt{int8-t2}, \texttt{int8-t4} гурван үр дүн.
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-6.3-ux443ux440ux441ux433ux430ux43bux44bux43d-ux442ux43eux43eux43dux44b-ux43dux4e9ux43bux4e9ux4e9-int8}{%
+\subsubsection{Хүснэгт 6.3 --- Урсгалын тооны нөлөө (int8)}\label{ux445ux4afux441ux43dux44dux433ux442-6.3-ux443ux440ux441ux433ux430ux43bux44bux43d-ux442ux43eux43eux43dux44b-ux43dux4e9ux43bux4e9ux4e9-int8}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lllllll@{}}
+\toprule
+\begin{minipage}[b]{0.12\columnwidth}\raggedright
+Урсгал\strut
+\end{minipage} & \begin{minipage}[b]{0.12\columnwidth}\raggedright
+p50 (мс)\strut
+\end{minipage} & \begin{minipage}[b]{0.12\columnwidth}\raggedright
+p99 (мс)\strut
+\end{minipage} & \begin{minipage}[b]{0.12\columnwidth}\raggedright
+Чадвар (дүгнэлт/с)\strut
+\end{minipage} & \begin{minipage}[b]{0.12\columnwidth}\raggedright
+\texttt{cpu\_efficiency} (цөм)\strut
+\end{minipage} & \begin{minipage}[b]{0.12\columnwidth}\raggedright
+Хурдны ашиг vs t1\strut
+\end{minipage} & \begin{minipage}[b]{0.12\columnwidth}\raggedright
+Темп. өсөлт (°C)\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.12\columnwidth}\raggedright
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+1.00×\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.12\columnwidth}\raggedright
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.12\columnwidth}\raggedright
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.12\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+4 урсгал 4× хурдан болов уу: ule{1.5cm}{0.4pt} · Хамгийн сайн урсгалын тоо: ule{1.5cm}{0.4pt}
+
+\texttt{cpu\_efficiency}, \texttt{temp\_\allowbreak{}delta\_\allowbreak{}c} нь \texttt{lab06/\allowbreak{}out/\allowbreak{}bench.\allowbreak{}csv}-ийн багана: \texttt{column\ -s,\ -t\ \textless{}\ lab06/out/bench.csv\ \textbar{}\ less\ -S}.
+
+\begin{quote}
+\textbf{Хүлээгдэх ажиглалт (таамаглал --- өөрөө батал):} жижиг загварт 4 урсгал 2-оос \textbf{хурдан биш}, бүр удаан гарч болно. Боломжит шалтгаанууд: (1) маш жижиг загварт урсгалуудыг зохицуулах зардал тооцооллоос их, (2) 4 цөм нэг санах ойг хуваалцана, (3) дөрвөн цөм зэрэг ачаалагдахад дулаан хурдан өсч throttling эхэлнэ. Аль нь давамгайлж байгааг \texttt{cpu\_efficiency} ба \texttt{temp\_\allowbreak{}delta\_\allowbreak{}c} баганаар тоогоор нотол.
+\end{quote}
+
+\textbf{3.2 Ачаалалтай үед.} Компьютерээс Pi-гийн брокер руу флот илгээнэ:
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ tools/sim\_device.py {-}{-}target edge {-}{-}host }\OperatorTok{\textless{}}\NormalTok{PI\_IP}\OperatorTok{\textgreater{}}\NormalTok{ {-}{-}devices 50 {-}{-}interval 1.0}
+\end{Highlighting}
+\end{Shaded}
+
+30 секундын дараа, флот ажиллаж байх \textbf{зуур}:
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{$PY} \ExtensionTok{lab06/benchmark\_inference.py}\NormalTok{ {-}{-}backend tflite }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}model}\NormalTok{ lab06/models/model\_int8.tflite {-}{-}runs 300 {-}{-}threads 2 }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}device{-}label}\NormalTok{ pi3b {-}{-}label int8{-}t2{-}loaded {-}{-}csv lab06/out/bench.csv}
+\end{Highlighting}
+\end{Shaded}
+
+Дараа нь \textbf{{[}ЗК · Ubuntu-1{]}}-д \texttt{Ctrl\ +\ C}.
+
+Чөлөөт (\texttt{int8-t2}) vs ачаалалтай (\texttt{int8-t2-loaded}) p99-ийн ялгаа: ule{1.5cm}{0.4pt} \%
+
+\hypertarget{ux430ux43bux445ux430ux43c-4-ux437ux43eux440ux438ux443ux434ux430ux430ux440-ux445ux44dux442-ux445ux4afux43dux434-ux437ux430ux433ux432ux430ux440-30-ux43cux438ux43d-pi}{%
+\subsection{Алхам 4 --- Зориудаар хэт хүнд загвар (30 мин) {[}Pi{]}}\label{ux430ux43bux445ux430ux43c-4-ux437ux43eux440ux438ux443ux434ux430ux430ux440-ux445ux44dux442-ux445ux4afux43dux434-ux437ux430ux433ux432ux430ux440-30-ux43cux438ux43d-pi}}
+
+Одоо \textbf{буруу загварыг} ажиллуулж, хэр буруу болохыг хэмжинэ. \texttt{-\/-runs}-ыг 30 болгож багасгана --- эс тэгвээс энэ алхам ганцаараа хагас цаг иднэ. Хэмжилт бүр \textbf{1--3 мин} --- дэлгэц хөдлөхгүй байсан ч \textbf{бүү тасал}.
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{free}\NormalTok{ {-}m}
+\VariableTok{$PY} \ExtensionTok{lab06/benchmark\_inference.py}\NormalTok{ {-}{-}backend tflite }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}model}\NormalTok{ lab06/models/mobilenet\_224\_quant.tflite {-}{-}runs 30 {-}{-}threads 2 }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}device{-}label}\NormalTok{ pi3b {-}{-}label mnet{-}t2 {-}{-}csv lab06/out/bench.csv}
+\FunctionTok{sleep}\NormalTok{ 60}
+\VariableTok{$PY} \ExtensionTok{lab06/benchmark\_inference.py}\NormalTok{ {-}{-}backend tflite }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}model}\NormalTok{ lab06/models/mobilenet\_224\_quant.tflite {-}{-}runs 30 {-}{-}threads 4 }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}device{-}label}\NormalTok{ pi3b {-}{-}label mnet{-}t4 {-}{-}csv lab06/out/bench.csv}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{оролт=\allowbreak{}(1,\ 224,\ 224,\ 3)} ба хэдэн зуун мс-ийн p50.
+
+✗ \texttt{Killed} (OOM) → \texttt{free\ -m}-ийн \texttt{available} 300 MiB-аас бага байна: \textbf{{[}Pi-1{]}} \texttt{cd\ \textasciitilde{}/cnc302/edge\ \&\&\ make\ down} (mosquitto-г түр зогсооно), дахин оролд, дараа нь \texttt{make\ up}.
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-6.4-ux436ux438ux436ux438ux433-ux433ux430ux436ux438ux43b-ux438ux43bux440ux4afux4afux43bux44dux433ux447-vs-ux437ux443ux440ux433ux430ux43d-ux437ux430ux433ux432ux430ux440}{%
+\subsubsection{Хүснэгт 6.4 --- Жижиг гажил илрүүлэгч vs зурган загвар}\label{ux445ux4afux441ux43dux44dux433ux442-6.4-ux436ux438ux436ux438ux433-ux433ux430ux436ux438ux43b-ux438ux43bux440ux4afux4afux43bux44dux433ux447-vs-ux437ux443ux440ux433ux430ux43d-ux437ux430ux433ux432ux430ux440}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lllll@{}}
+\toprule
+& int8 гажил илрүүлэгч & MobileNet 224 (t2) & MobileNet 224 (t4) & Харьцаа\tabularnewline
+\midrule
+\endhead
+Загварын хэмжээ (KiB) / оролтын хэлбэр & & & &\tabularnewline
+p50 (мс) & & & &\tabularnewline
+\textbf{p99 (мс)} & & & &\tabularnewline
+Санах ой (MiB) & & & &\tabularnewline
+Чадвар (дүгнэлт/с) & & & &\tabularnewline
+100 Гц мэдрэгчид нийцэх үү & & & &\tabularnewline
+Хамгийн их боломжит давтамж (Гц) & & & &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\textbf{Тооцоолол:} хэрэв нэг дүгнэлт \texttt{p99} мс авдаг бол секундэд хамгийн ихдээ \texttt{1000\ /\ p99} дүгнэлт хийнэ. MobileNet-ийн хувьд энэ тоо хэд вэ?
+
+\begin{quote}
+\textbf{Энэ бол хэмжилт, алдаа биш.} MobileNet Pi 3B дээр хэдэн зуун мс-ээс секунд хүртэл авна. Яг энэ тоо нь (а) яагаад ирмэгийн загвар \textbf{жижиг} байх ёстой, (б) яагаад \textbf{хурдасгуур гэж зүйл байдаг}, (в) яагаад зурган ажлыг үүлэн рүү илгээх нь ихэвчлэн зөв гэдгийг нэг дор тайлбарлана.
+\end{quote}
+
+\hypertarget{ux430ux43bux445ux430ux43c-5-ux445ux4e9ux43dux434ux43bux4e9ux43d-ux445ux430ux440ux44cux446ux443ux443ux43bux430ux43bux442-ux433ux443ux440ux432ux430ux43d-ux442ux4e9ux43cux4e9ux440-25-ux43cux438ux43d-piux437ux43a}{%
+\subsection{Алхам 5 --- Хөндлөн харьцуулалт: гурван төмөр (25 мин) {[}Pi{]}{[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-5-ux445ux4e9ux43dux434ux43bux4e9ux43d-ux445ux430ux440ux44cux446ux443ux443ux43bux430ux43bux442-ux433ux443ux440ux432ux430ux43d-ux442ux4e9ux43cux4e9ux440-25-ux43cux438ux43d-piux437ux43a}}
+
+Ижил \texttt{-\/-label}-тай хэмжилтийг \textbf{өөр төмөр} дээр авна. \texttt{-\/-device-label} нь ялгах багана.
+
+\textbf{5.1 Pi 3B дээр.}
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{$PY} \ExtensionTok{lab06/benchmark\_inference.py}\NormalTok{ {-}{-}backend synthetic {-}{-}runs 500 }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}device{-}label}\NormalTok{ pi3b {-}{-}label xdev {-}{-}csv lab06/out/bench.csv}
+\VariableTok{$PY} \ExtensionTok{lab06/benchmark\_inference.py}\NormalTok{ {-}{-}backend tflite {-}{-}model lab06/models/model\_int8.tflite {-}{-}runs 300 }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}device{-}label}\NormalTok{ pi3b {-}{-}label int8{-}xdev {-}{-}csv lab06/out/bench.csv}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{5.2 Зөөврийн компьютер дээр --- ЯГ ижил команд}, зөвхөн \texttt{-\/-device-label} ба CSV өөр (§2.6-д LiteRT суулгасан):
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ lab06/benchmark\_inference.py {-}{-}backend synthetic {-}{-}runs 500 }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}device{-}label}\NormalTok{ laptop{-}cpu {-}{-}label xdev {-}{-}csv lab06/out/bench{-}laptop.csv}
+\ExtensionTok{python}\NormalTok{ lab06/benchmark\_inference.py {-}{-}backend tflite {-}{-}model lab06/models/model\_int8.tflite {-}{-}runs 300 }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}device{-}label}\NormalTok{ laptop{-}cpu {-}{-}label int8{-}xdev {-}{-}csv lab06/out/bench{-}laptop.csv}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Хоёулаа үр дүн хэвлэнэ. ✗ \texttt{TFLite\ орчин\ олдсонгүй} → §2.6.
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-6.5-ux442ux4e9ux43cux440ux438ux439ux43d-ux445ux430ux440ux44cux446ux443ux443ux43bux430ux43bux442-ux438ux436ux438ux43b-ux437ux430ux433ux432ux430ux440-ux438ux436ux438ux43b---runs}{%
+\subsubsection{\texorpdfstring{Хүснэгт 6.5 --- Төмрийн харьцуулалт (ижил загвар, ижил \texttt{-\/-runs})}{Хүснэгт 6.5 --- Төмрийн харьцуулалт (ижил загвар, ижил -\/-runs)}}\label{ux445ux4afux441ux43dux44dux433ux442-6.5-ux442ux4e9ux43cux440ux438ux439ux43d-ux445ux430ux440ux44cux446ux443ux443ux43bux430ux43bux442-ux438ux436ux438ux43b-ux437ux430ux433ux432ux430ux440-ux438ux436ux438ux43b---runs}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llllll@{}}
+\toprule
+\begin{minipage}[b]{0.14\columnwidth}\raggedright
+Төмөр (\texttt{device\_label})\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+p50 (мс)\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+p99 (мс)\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+Чадвар (дүгнэлт/с)\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+Хурд vs Pi 3B\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+Эх сурвалж\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{pi3b} (4×A53 @1.2 ГГц)\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+1.00×\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+өөрсдийн хэмжилт\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{laptop-cpu}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+өөрсдийн хэмжилт\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{reference} (Pi 5 + AI Kit)\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\textbf{багшийн лавлагаа}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\begin{quote}
+Гурав дахь мөрийг \textbf{өөрсдөө хэмжихгүй} --- Pi 3B-д PCIe байхгүй. Багш тэнхимийн лавлагаа өгвөл \texttt{-\/\allowbreak{}-device-label\ reference} гэж нэг CSV-д нэмнэ. Өгөөгүй бол мөрийг хоосон үлдээж, тайланд «хэмжих боломжгүй, шалтгаан: PCIe байхгүй» гэж бич.
+\end{quote}
+
+\hypertarget{ux430ux43bux445ux430ux43c-6-ux433ux43eux43b-ux445ux44dux43cux436ux438ux43bux442-ux438ux440ux43cux44dux433ux438ux439ux43d-ux448ux4afux4afux43bux442-60-ux43cux438ux43d-piux437ux43a}{%
+\subsection{Алхам 6 --- ГОЛ ХЭМЖИЛТ: ирмэгийн шүүлт (60 мин) {[}Pi{]}{[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-6-ux433ux43eux43b-ux445ux44dux43cux436ux438ux43bux442-ux438ux440ux43cux44dux433ux438ux439ux43d-ux448ux4afux4afux43bux442-60-ux43cux438ux43d-piux437ux43a}}
+
+Энэ бол лабораторийн төлбөр. Дүгнэлтийг ирмэг дээр хийснээр \textbf{өгсөх урсгалаар юу явахгүй болохыг} хэмжинэ.
+
+\begin{figure}
+\centering
+\includegraphics{figures/fig-edge-ai.pdf}
+\caption{Зураг 6.1 --- Ирмэгийн шүүлт: бүх өгөгдлийг үүл рүү илгээх vs Pi 3B дээр TFLite-аар шүүж зөвхөн аномали ба үе үеийн хураангуйг илгээх}
+\end{figure}
+
+Ethernet интерфэйсийн байтын тоолуурыг ашиглана: \texttt{/\allowbreak{}sys/\allowbreak{}class/\allowbreak{}net/\allowbreak{}eth0/\allowbreak{}statistics/\allowbreak{}tx\_\allowbreak{}bytes} нь тухайн сүлжээний төхөөрөмжийн \textbf{илгээсэн нийт байт} (цөмийн баримт: яг юуг тоолох нь драйвераас хамаарна). Энэ нь \textbf{бүх} гарах урсгалыг --- SSH, \texttt{apt}, гүүрний MQTT --- тоолно. Тиймээс:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{{[}Pi-2{]}}-ийг \textbf{хаа} (\texttt{exit}), VS Code-ийн Pi холболтыг таслах --- зөвхөн \textbf{{[}Pi-1{]}} үлдэнэ.
+\item
+  Хэмжилтийн үед \textbf{{[}Pi-1{]}} цонхонд юу ч бүү бич.
+\item
+  Флот (Алхам 3.2) зогссон байх ёстой.
+\end{itemize}
+
+\textbf{6.0 Интерфэйсийн нэрийг шалгах.}
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ls}\NormalTok{ /sys/class/net/}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{eth0} байна. Wi-Fi-аар холбогдсон бол (\texttt{wlan0}) доорх командуудад \texttt{eth0}-ийг \texttt{wlan0}-оор соль --- гэхдээ Лаб 1-ийн дагуу кабель зөвлөмжтэй.
+
+\textbf{6.1 Үүлний талаас сонсож эхлэх.} Хоёр ажиллалтын турш:
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{mosquitto\_sub}\NormalTok{ {-}h localhost {-}t }\StringTok{"cnc302/shutis/mhts/lab/}\VariableTok{$DEV}\StringTok{/\#"}\NormalTok{ {-}v }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ /tmp/l6{-}nofilter.log}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{6.2 ШҮҮЛТГҮЙ --- бүх мессежийг үүл рүү} (600 мөчлөг × 0.5 сек = \textbf{5 мин}). Блокийг \textbf{бүтнээр нь} буулга:
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/edge}
+\VariableTok{TX0=$(}\FunctionTok{cat}\NormalTok{ /sys/class/net/eth0/statistics/tx\_bytes}\VariableTok{)}
+\VariableTok{$PY} \ExtensionTok{agent/edge\_agent.py}\NormalTok{ {-}{-}detector ../lab06/models/model\_int8.tflite }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}threads}\NormalTok{ 2 {-}{-}interval 0.5 {-}{-}anomaly{-}rate 0.05 {-}{-}count 600}
+\VariableTok{TX1=$(}\FunctionTok{cat}\NormalTok{ /sys/class/net/eth0/statistics/tx\_bytes}\VariableTok{)}
+\BuiltInTok{echo} \StringTok{"шүүлтгүй tx = }\VariableTok{$((}\NormalTok{TX1{-}TX0}\VariableTok{))}\StringTok{ байт"} \KeywordTok{|} \FunctionTok{tee}\NormalTok{ {-}a \textasciitilde{}/cnc302/lab06/out/06{-}filter.txt}
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Эхэнд \texttt{{[}detector{]}\ загвар\ ачаалагдлаа:\allowbreak{}\ \ldots{}model\_\allowbreak{}int8.\allowbreak{}tflite}; төгсгөлд \texttt{илгээсэн\ N,\ дарсан\ M,\ дүгнэлт\ дундаж\ X\ мс} ба \texttt{шүүлтгүй\ tx\ =\allowbreak{}\ \ldots{}\ байт}. Эдгээрийг бич.
+
+✗ \texttt{{[}detector{]}\ ачаалж\ чадсангүй\ \ldots{}\ босгын\ горимд\ шилжлээ} → загварын зам буруу (\texttt{ls\ .\allowbreak{}.\allowbreak{}/\allowbreak{}lab06/\allowbreak{}models/\allowbreak{}}).
+
+\textbf{{[}ЗК · Ubuntu-1{]}}-д \texttt{Ctrl\ +\ C}, дараа нь:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{wc}\NormalTok{ {-}l /tmp/l6{-}nofilter.log }\KeywordTok{\&\&} \FunctionTok{wc}\NormalTok{ {-}c /tmp/l6{-}nofilter.log}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{6.3 ШҮҮЛТТЭЙ --- зөвхөн гажил + үе үе хураангуй.} \textbf{{[}ЗК · Ubuntu-1{]}}-д сонсогчийг шинэ файлаар асаа:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{mosquitto\_sub}\NormalTok{ {-}h localhost {-}t }\StringTok{"cnc302/shutis/mhts/lab/}\VariableTok{$DEV}\StringTok{/\#"}\NormalTok{ {-}v }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ /tmp/l6{-}filter.log}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/edge}
+\VariableTok{TX0=$(}\FunctionTok{cat}\NormalTok{ /sys/class/net/eth0/statistics/tx\_bytes}\VariableTok{)}
+\VariableTok{$PY} \ExtensionTok{agent/edge\_agent.py}\NormalTok{ {-}{-}detector ../lab06/models/model\_int8.tflite }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}threads}\NormalTok{ 2 {-}{-}interval 0.5 {-}{-}anomaly{-}rate 0.05 {-}{-}count 600 }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}filter}\NormalTok{ {-}{-}health{-}every 15}
+\VariableTok{TX1=$(}\FunctionTok{cat}\NormalTok{ /sys/class/net/eth0/statistics/tx\_bytes}\VariableTok{)}
+\BuiltInTok{echo} \StringTok{"шүүлттэй tx = }\VariableTok{$((}\NormalTok{TX1{-}TX0}\VariableTok{))}\StringTok{ байт"} \KeywordTok{|} \FunctionTok{tee}\NormalTok{ {-}a \textasciitilde{}/cnc302/lab06/out/06{-}filter.txt}
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{{[}ЗК · Ubuntu-1{]}}-д \texttt{Ctrl\ +\ C}, дараа нь \texttt{wc\ -l\ /\allowbreak{}tmp/\allowbreak{}l6-filter.\allowbreak{}log\ \&\allowbreak{}\&\allowbreak{}\ wc\ -c\ /\allowbreak{}tmp/\allowbreak{}l6-filter.\allowbreak{}log}.
+
+✓ \texttt{дарсан} тоо 0-ээс их, \texttt{wc\ -l} нь 6.2-оос хамаагүй бага.
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-6.6-ux438ux440ux43cux44dux433ux438ux439ux43d-ux448ux4afux4afux43bux442ux438ux439ux43d-ux4afux440-ux430ux448ux438ux433-600-ux43cux4e9ux447ux43bux4e9ux433---interval-0.5}{%
+\subsubsection{\texorpdfstring{Хүснэгт 6.6 --- Ирмэгийн шүүлтийн үр ашиг (600 мөчлөг, \texttt{-\/\allowbreak{}-interval\ 0.\allowbreak{}5})}{Хүснэгт 6.6 --- Ирмэгийн шүүлтийн үр ашиг (600 мөчлөг, -\/-interval 0.5)}}\label{ux445ux4afux441ux43dux44dux433ux442-6.6-ux438ux440ux43cux44dux433ux438ux439ux43d-ux448ux4afux4afux43bux442ux438ux439ux43d-ux4afux440-ux430ux448ux438ux433-600-ux43cux4e9ux447ux43bux4e9ux433---interval-0.5}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llll@{}}
+\toprule
+Хэмжигдэхүүн & Шүүлтгүй & \texttt{-\/-filter}-тэй & Бууралт \%\tabularnewline
+\midrule
+\endhead
+Илгээсэн мессеж (агентын \texttt{илгээсэн}) & 600 & &\tabularnewline
+Дарагдсан мессеж (\texttt{дарсан}) & 0 & & ---\tabularnewline
+\texttt{eth0} tx\_bytes (байт) & & &\tabularnewline
+Үүлэнд хүрсэн мөр (\texttt{wc\ -l}) & & &\tabularnewline
+Байт/секунд (tx\_bytes / 300) & & &\tabularnewline
+Дүгнэлтийн дундаж саатал (мс) & & & ---\tabularnewline
+Pi-гийн CPU \% (ажиллах үед \textbf{шинэ} цонхонд \texttt{top}) & & &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\begin{quote}
+\textbf{Анхаар --- \texttt{-\/-filter} нь зөвхөн гажлыг илгээдэггүй.} \texttt{-\/\allowbreak{}-health-every\ 15} тутамд «би амьд байна» хураангуй явна. Үүнгүй бол үүл нь \textbf{чимээгүй} ирмэгийг \textbf{үхсэн} ирмэгээс ялгаж чадахгүй. Тайландаа энэ солилцоог тайлбарла: шүүлт хэдий чинээ хатуу байна, ирмэгийн ажиглагдах чанар төдий чинээ муу.
+\end{quote}
+
+\textbf{6.4 Босгын горимтой харьцуулах.} \texttt{-\/-detector\ \textquotesingle{}\textquotesingle{}} (хоосон) өгвөл агент энгийн босго ашиглана (0.6). 6.3-ыг яг ижлээр, зөвхөн \texttt{-\/-detector\ \textquotesingle{}\textquotesingle{}}-оор давтаж (\texttt{tee\ -a\ \ldots{}\ 06-filter.\allowbreak{}txt} мөрөнд «босго» гэж бич), шүүлтийн үр ашиг ML загвартай харьцуулахад ялгаатай эсэхийг хэмж.
+
+\begin{quote}
+⚠ \texttt{-\/-detector}-ийг \textbf{огт өгөхгүй} бол агент \texttt{.env}-ийн \texttt{MODEL\_PATH}-ийг ашиглана --- тиймээс босгын горимд заавал \texttt{-\/-detector\ \textquotesingle{}\textquotesingle{}}.
+\end{quote}
+
+\textbf{6.5 Тусдаа процесс.} Дүгнэлтийг агентаас \textbf{тусад нь} ажиллуулж, зөвхөн \texttt{anomaly} суваг руу нийтлэх хувилбар. Хоёр Pi цонх хэрэгтэй --- \textbf{{[}Pi-2{]}}-ийг дахин нээж §2.0-ын блокийг буулга:
+
+\textbf{{[}Pi-2{]}} --- агент, шүүлтгүй:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/edge }\KeywordTok{\&\&} \VariableTok{$PY} \ExtensionTok{agent/edge\_agent.py}\NormalTok{ {-}{-}detector }\StringTok{\textquotesingle{}\textquotesingle{}}\NormalTok{ {-}{-}interval 0.5 {-}{-}anomaly{-}rate 0.05 {-}{-}count 240}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{{[}Pi-1{]}} --- тусдаа дүгнэгч (2 мин):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{$PY} \ExtensionTok{lab06/anomaly\_publish.py}\NormalTok{ {-}{-}backend tflite {-}{-}model lab06/models/model\_int8.tflite }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}threads}\NormalTok{ 2 {-}{-}threshold 0.8 {-}{-}device }\VariableTok{$DEVICE\_ID}\NormalTok{ {-}{-}seconds 120}
+\end{Highlighting}
+\end{Shaded}
+
+Загварын оролт \texttt{{[}1,\ 3{]}} тул скрипт мессеж бүрийн \texttt{proc\_\allowbreak{}temp\_\allowbreak{}c,\ vibration\_\allowbreak{}g,\ rpm}-ийг шууд дүгнэнэ (ВЕКТОР горим). Аль архитектур нь дээр вэ --- агент дотор шүүх үү, тусдаа процесс уу? (Санамж: тусдаа процесс нь мессеж бүрийг брокероор \textbf{хоёр удаа} дамжуулна.)
+
+\hypertarget{ux430ux43bux445ux430ux43c-7-ux4e9ux433ux441ux4e9ux445-ux443ux440ux441ux433ux430ux43bux44bux43d-ux431ux430ux433ux442ux430ux430ux43cux436ux438ux439ux43d-ux442ux43eux43eux446ux43eux43e-20-ux43cux438ux43d-ux437ux43a}{%
+\subsection{Алхам 7 --- Өгсөх урсгалын багтаамжийн тооцоо (20 мин) {[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-7-ux4e9ux433ux441ux4e9ux445-ux443ux440ux441ux433ux430ux43bux44bux43d-ux431ux430ux433ux442ux430ux430ux43cux436ux438ux439ux43d-ux442ux43eux43eux446ux43eux43e-20-ux43cux438ux43d-ux437ux43a}}
+
+Лаб 4-т Pi-гийн 100 Base Ethernet өгсөх урсгал хэзээ ханахыг хэмжсэн (бодит дээд утгаа Лаб 4-өөс ав; доорх 90 Mbit нь жишээ). Одоо ирмэгийн шүүлт тэр хязгаарыг \textbf{хэдэн дахин} ухраасныг тооцно.
+
+Хүснэгт 6.6-гийн байт/секунд утгыг ашиглан нэг төхөөрөмжийн эзлэх зурвасыг гаргаад:
+
+\begin{verbatim}
+өгсөх урсгалын бодит багтаамж ≈ 90 Mbit/с = 11.25 MB/с
+дэмжих төхөөрөмжийн тоо = 11 250 000 / (байт/секунд нэг төхөөрөмжид)
+\end{verbatim}
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-6.7-ux4e9ux433ux441ux4e9ux445-ux443ux440ux441ux433ux430ux43b-ux445ux44dux434ux44dux43d-ux442ux4e9ux445ux4e9ux4e9ux440ux4e9ux43cux436-ux434ux430ux430ux445-ux432ux44d}{%
+\subsubsection{Хүснэгт 6.7 --- Өгсөх урсгал хэдэн төхөөрөмж даах вэ}\label{ux445ux4afux441ux43dux44dux433ux442-6.7-ux4e9ux433ux441ux4e9ux445-ux443ux440ux441ux433ux430ux43b-ux445ux44dux434ux44dux43d-ux442ux4e9ux445ux4e9ux4e9ux440ux4e9ux43cux436-ux434ux430ux430ux445-ux432ux44d}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llll@{}}
+\toprule
+& Шүүлтгүй & \texttt{-\/-filter}-тэй & Ашиг (дахин)\tabularnewline
+\midrule
+\endhead
+Байт/секунд нэг төхөөрөмжид (Хүснэгт 6.6) & & &\tabularnewline
+Онолын дээд хязгаар (төх., 90 Mbit) & & &\tabularnewline
+50\% нөөцтэй практик хязгаар (төх.) & & &\tabularnewline
+Өдрийн трафик 100 төхөөрөмжөөс (MiB) & & &\tabularnewline
+Сарын трафик 100 төхөөрөмжөөс (GiB) & & &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\begin{quote}
+\textbf{Санамж:} өгсөх урсгалын хязгаар практикт хэзээ ч эхэлж ханадаггүй --- Лаб 4-т RAM түрүүлж ханасан байх магадлалтай. Тайландаа \textbf{аль нөөц түрүүлж ханав} гэдгийг Лаб 4-ийн тоотой тулгаж хариул. Шүүлт нь тэр эрэмбийг өөрчлөв үү?
+\end{quote}
+
+\hypertarget{ux430ux43bux445ux430ux43c-8-ux434ux4afux43d-ux448ux438ux43dux436ux438ux43bux433ux44dux44d-ux431ux430-git-commit-10-ux43cux438ux43d-ux437ux43api}{%
+\subsection{Алхам 8 --- Дүн шинжилгээ ба Git commit (10 мин) {[}ЗК{]}{[}Pi{]}}\label{ux430ux43bux445ux430ux43c-8-ux434ux4afux43d-ux448ux438ux43dux436ux438ux43bux433ux44dux44d-ux431ux430-git-commit-10-ux43cux438ux43d-ux437ux43api}}
+
+\textbf{8.1 Pi-гийн хэмжилтийг компьютер руу хуулж, нэг CSV болгох.}
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{scp}\NormalTok{ {-}i \textasciitilde{}/.ssh/cnc302 }\StringTok{\textquotesingle{}cnc302@\textless{}PI\_IP\textgreater{}:cnc302/lab06/out/*\textquotesingle{}}\NormalTok{ lab06/out/}
+\FunctionTok{tail}\NormalTok{ {-}n +2 lab06/out/bench{-}laptop.csv }\OperatorTok{\textgreater{}\textgreater{}}\NormalTok{ lab06/out/bench.csv}
+\FunctionTok{wc}\NormalTok{ {-}l lab06/out/bench.csv}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Pi-гийн бүх мөр + компьютерийн 2 мөр.
+
+\begin{quote}
+⚠ \texttt{tail\ \ldots{}\ \textgreater{}\textgreater{}\ bench.\allowbreak{}csv}-ийг \textbf{нэг л удаа} ажиллуул --- давтвал компьютерийн мөрүүд давхардана.
+\end{quote}
+
+\textbf{8.2 Нэг харцаар.} Блокийг \textbf{бүтнээр нь} буулга:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ {-} }\OperatorTok{\textless{}\textless{}\textquotesingle{}EOF\textquotesingle{}}
+\NormalTok{import csv}
+\NormalTok{rows = list(csv.DictReader(open(\textquotesingle{}lab06/out/bench.csv\textquotesingle{})))}
+\NormalTok{w = max(len(r[\textquotesingle{}label\textquotesingle{}]) for r in rows)}
+\NormalTok{print(f"\{\textquotesingle{}label\textquotesingle{}:\textless{}\{w\}\} \{\textquotesingle{}төмөр\textquotesingle{}:\textgreater{}12\} \{\textquotesingle{}thr\textquotesingle{}:\textgreater{}4\} \{\textquotesingle{}p50\textquotesingle{}:\textgreater{}9\} \{\textquotesingle{}p99\textquotesingle{}:\textgreater{}9\} \{\textquotesingle{}инф/с\textquotesingle{}:\textgreater{}9\}")}
+\NormalTok{for r in rows:}
+\NormalTok{    print(f"\{r[\textquotesingle{}label\textquotesingle{}]:\textless{}\{w\}\} \{r[\textquotesingle{}device\_label\textquotesingle{}]:\textgreater{}12\} \{r[\textquotesingle{}threads\textquotesingle{}]:\textgreater{}4\} "}
+\NormalTok{          f"\{r[\textquotesingle{}lat\_p50\_ms\textquotesingle{}]:\textgreater{}9\} \{r[\textquotesingle{}lat\_p99\_ms\textquotesingle{}]:\textgreater{}9\} \{r[\textquotesingle{}throughput\_infer\_s\textquotesingle{}]:\textgreater{}9\}")}
+\OperatorTok{EOF}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{8.3 Тайлан, нэмэх, шалгах.} \texttt{lab06/out/} нь \texttt{.gitignore}-д --- \texttt{bench.csv}-г \textbf{зориуд} нэмнэ. Загвар, өгөгдөл \textbf{орохгүй}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cp}\NormalTok{ docs/report{-}template.md lab06/report.md}
+\ExtensionTok{code}\NormalTok{ lab06/report.md}
+\FunctionTok{git}\NormalTok{ add lab06/report.md}
+\FunctionTok{git}\NormalTok{ add {-}f lab06/out/bench.csv lab06/out/06{-}filter.txt}
+\FunctionTok{git}\NormalTok{ status {-}{-}short}
+\FunctionTok{git}\NormalTok{ ls{-}files }\KeywordTok{|} \FunctionTok{grep}\NormalTok{ {-}E }\StringTok{\textquotesingle{}\textbackslash{}.tflite$|\textbackslash{}.eim$|lab06/data/|\textbackslash{}.env$\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Сүүлийн команд \textbf{юу ч хэвлэхгүй}.
+
+\textbf{8.4 Commit ба push.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ commit {-}m }\StringTok{"Лаб 6: CPU дээрх ирмэгийн дүгнэлт, шүүлтийн үр ашиг"}
+\FunctionTok{git}\NormalTok{ tag lab06{-}done}
+\FunctionTok{git}\NormalTok{ push }\KeywordTok{\&\&} \FunctionTok{git}\NormalTok{ push {-}{-}tags}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{ux445ux44fux43dux430ux43bux442ux44bux43d-ux430ux441ux443ux443ux43bux442ux443ux443ux434}{%
+\section{5. Хяналтын асуултууд}\label{ux445ux44fux43dux430ux43bux442ux44bux43d-ux430ux441ux443ux443ux43bux442ux443ux443ux434}}
+
+Хариулт бүр \textbf{хүснэгтээс тоо иш татсан} байх ёстой.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Хүснэгт 6.1-д \texttt{-\/-cold} ба халаасан ажиллалтын \texttt{max} хэдэн дахин ялгаатай байв? Халаалтгүй тоог тайланд оруулбал ямар буруу дүгнэлтэд хүрэх байсан бэ?
+\item
+  Хүснэгт 6.2-т квантчилалын хурдны ашиг хэд байв? Санах ойн ашиг нь яагаад яг 4× биш вэ (загварын жингээс гадна юу санах ой иддэг вэ)?
+\item
+  Хүснэгт 6.3-д хамгийн сайн урсгалын тоо хэд байв? 4 урсгал 2-оос удаан бол \texttt{cpu\_efficiency} ба \texttt{temp\_\allowbreak{}delta\_\allowbreak{}c} баганын аль нь шалтгааныг илүү тодорхой заав? Хэрэв Pi-д идэвхтэй сэнс тавибал үр дүн өөрчлөгдөх үү?
+\item
+  Хүснэгт 6.4-т MobileNet-ийн p99 хэдэн мс байв? Тэр загварыг 25 Гц видеонд ашиглах гэвэл хэдэн Pi 3B хэрэгтэй болох вэ? Тэр тоо утга учиртай юу?
+\item
+  Хүснэгт 6.5-д зөөврийн компьютер Pi 3B-ээс хэдэн дахин хурдан байв? Энэ харьцаа нь "бүх дүгнэлтийг үүлэн дээр хий" гэсэн дүгнэлтэд хүргэх үү? Ямар нөхцөлд үгүй вэ (хоёр шалтгаан нэрлэ)?
+\item
+  Хүснэгт 6.6-д мессежийн бууралт ба байтын бууралт \textbf{ижил хувь} байв уу? Ялгаатай бол яагаад? (Санамж: \texttt{-\/-health-every} хураангуй ба гажлын мессежийн хэмжээ.)
+\item
+  Хүснэгт 6.7-гийн ашгийг Лаб 4-ийн багтаамжийн хязгаартай тулга. Ирмэгийн шүүлт нь \textbf{хязгаарлагч нөөцийг өөрчилсөн үү}, эсвэл зөвхөн нэг нөөцийг л ухрааж бусад нь хэвээр үлдсэн үү?
+\end{enumerate}
+
+\hypertarget{ux445ux4afux43bux44dux44dux43bux433ux44dux43d-ux4e9ux433ux4e9ux445-ux437ux4afux439ux43b}{%
+\section{6. Хүлээлгэн өгөх зүйл}\label{ux445ux4afux43bux44dux44dux43bux433ux44dux43d-ux4e9ux433ux4e9ux445-ux437ux4afux439ux43b}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+\#\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Зүйл\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Байрлал\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Тайлан (Хүснэгт 6.1--6.7 бөглөсөн)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{lab06/report.md} → PDF\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Бүх хэмжилтийн нэгдсэн CSV\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{lab06/\allowbreak{}out/\allowbreak{}bench.\allowbreak{}csv}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+3\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Edge Impulse төслийн холбоос эсвэл сургалтын кодын diff\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+тайлангийн хавсралт\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Шүүлттэй/шүүлтгүй агентын терминалын гаралт\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{lab06/out/*.log}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+5\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Git tag\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{lab06-done}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+СТОП: \texttt{.tflite}, \texttt{.eim}, \texttt{lab06/data/*.csv} Git-д \textbf{орохгүй}.
+
+\hypertarget{ux4afux43dux44dux43bux433ux44dux44dux43dux438ux439-ux448ux430ux43bux433ux443ux443ux440-10-ux43eux43dux43eux43e}{%
+\section{7. Үнэлгээний шалгуур (10 оноо)}\label{ux4afux43dux44dux43bux433ux44dux44dux43dux438ux439-ux448ux430ux43bux433ux443ux443ux440-10-ux43eux43dux43eux43e}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}ll@{}}
+\toprule
+Шалгуур & Оноо\tabularnewline
+\midrule
+\endhead
+Загвар Pi дээр ачаалагдаж, дүгнэлт ажиллаж байна (амьд үзүүлнэ) & 2\tabularnewline
+Хүснэгт 6.1--6.5 бүрэн, throttling өмнө/дараа шалгагдсан & 3\tabularnewline
+\textbf{Ирмэгийн шүүлтийн үр ашиг хэмжигдэж, өгсөх урсгалын тооцоо хийгдсэн} & 3\tabularnewline
+MobileNet-ийн хэмжилт хийгдэж, шалтгаан нь тайлбарлагдсан & 1\tabularnewline
+Git цэвэр, загвар/өгөгдөл ороогүй & 1\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\textbf{\texttt{-\/\allowbreak{}-backend\ synthetic}-ээр гүйцэтгэсэн бол} дээд тал нь 7 оноо.
+
+\hypertarget{ux442ux4afux433ux44dux44dux43cux44dux43b-ux430ux43bux434ux430ux430}{%
+\section{8. Түгээмэл алдаа}\label{ux442ux4afux433ux44dux44dux43cux44dux43b-ux430ux43bux434ux430ux430}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Шинж\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Шалтгаан\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Шийдэл\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{TFLite\ орчин\ олдсонгүй}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+сан суулгаагүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+{[}Pi{]} \texttt{\$PY\ -m\ pip\ install\ ai-edge-litert} (§2.1); {[}ЗК{]} §2.6\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{pip}: \texttt{No\ matching\ distribution\ found\ for\ ai-edge-litert}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+32-бит OS (\texttt{armv7l}) эсвэл дэмжигдээгүй Python\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{uname\ -m} → \texttt{aarch64} байх ёстой; 64-бит Raspberry Pi OS суулга\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Агент \texttt{{[}detector{]}\ ачаалж\ чадсангүй} / оролтын хэлбэр \texttt{(1,\ 3)} биш\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Edge Impulse-ийн DSP блоктой экспорт\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+А замаар (\texttt{train\_\allowbreak{}tiny\_\allowbreak{}model.\allowbreak{}py}) дахин гарга\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Скрипт гаралтын код 4 буцаав\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+ажиллалтын явцад throttling эхэлсэн\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+5 мин хөргөж, 5V/2.5A тэжээл шалгаад давт\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+int8 нь float32-оос удаан\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+загвар хэт жижиг, де/квантчилалын зардал давамгайлав\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+хэвийн --- тайлбарла, алдаа биш\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Саатал маш хэлбэлзэлтэй (σ өндөр)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Pi дээр өөр ачаалал байна\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{pkill\ -f\ vscode-server}, \texttt{docker\ compose\ ps}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Санах ойн тоо 0\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{/\allowbreak{}proc/\allowbreak{}self/\allowbreak{}status} уншигдахгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+контейнер дотор биш, Pi дээр шууд ажиллуул\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{-\/-detector} заасан ч босго ашиглаж байна\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+зам буруу эсвэл \texttt{.tflite} ачаалагдсангүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+агентын \texttt{{[}detector{]}} мөрийг унш\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{-\/-filter}-тэй ч мессеж багасахгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{-\/-anomaly-rate} хэт өндөр\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+0.02--0.05 болго\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{eth0} олдохгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Wi-Fi ашиглаж байна\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{ls\ /\allowbreak{}sys/\allowbreak{}class/\allowbreak{}net/\allowbreak{}}; кабельд шилжих (Лаб 1)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{mobilenet} ажиллуулахад OOM\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+224×224×3 буфер + загвар\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{-\/-runs} 30 болго, Docker-ыг зогсоо\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{No\ module\ named\ \textquotesingle{}paho\textquotesingle{}} / \texttt{\textquotesingle{}numpy\textquotesingle{}} (Pi)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{python3} гэж бичсэн\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{\$PY} (§2.0)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{collect\_data.py} CSV хоосон\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{-\/-device} нь агентын \texttt{DEVICE\_ID}-тай зөрсөн\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+§2.2 (в)-ийн ✗\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Компьютер дээр \texttt{lab06/data} хоосон тул сургалт унав\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Pi-гаас CSV хуулаагүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+§2.2 (в)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{pip\ install\ tensorflow} маш удаан / зай дутуу\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+TF \textasciitilde600 MB\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+WSL-д ≥ 3 GB сул зай; хурдан сүлжээ\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Босгын горим гэж бодсон ч \texttt{{[}detector{]}\ загвар\ ачаалагдлаа}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{-\/-detector} өгөөгүй тул \texttt{.env}-ийн \texttt{MODEL\_PATH} ашиглагдсан\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{-\/-detector\ \textquotesingle{}\textquotesingle{}} (Алхам 6.4)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{bench.csv}-д компьютерийн мөр давхардсан\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+8.1-ийн \texttt{tail\ \textgreater{}\textgreater{}}-ийг хоёр удаа ажиллуулсан\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+давхар мөрийг гараар устга\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux44dux445-ux441ux443ux440ux432ux430ux43bux436}{%
+\section{9. Эх сурвалж}\label{ux44dux445-ux441ux443ux440ux432ux430ux43bux436}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llll@{}}
+\toprule
+\begin{minipage}[b]{0.22\columnwidth}\raggedright
+\#\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Эх сурвалж\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Юуг баталгаажуулсан\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Хандсан\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://ai.google.dev/edge/litert/migration}{LiteRT --- Migrate to LiteRT}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{tflite-runtime} → \texttt{ai-edge-litert}, \texttt{from\ ai\_\allowbreak{}edge\_\allowbreak{}litert.\allowbreak{}interpreter\ import\ Interpreter}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://pypi.org/project/ai-edge-litert/}{pypi: ai-edge-litert}, \href{https://pypi.org/project/tflite-runtime/}{pypi: tflite-runtime}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+ai-edge-litert 2.2.0: cp311 \texttt{manylinux\_\allowbreak{}2\_\allowbreak{}27\_\allowbreak{}aarch64} wheel; tflite-runtime сүүлийн 2.14.0 (2023-10)\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+3\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://ai.google.dev/edge/litert/microcontrollers/python}{LiteRT for Python (tflite\_\allowbreak{}runtime)}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{Interpreter(model\_\allowbreak{}path=\allowbreak{}\ldots{})}, хуучин багцын платформ\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://ai.google.dev/edge/litert/conversion/tensorflow/quantization/post_training_quantization}{LiteRT --- Post-training quantization}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+full integer: \texttt{Optimize.DEFAULT}, \texttt{representative\_\allowbreak{}dataset}, \texttt{TFLITE\_\allowbreak{}BUILTINS\_\allowbreak{}INT8}, \texttt{inference\_\allowbreak{}input/\allowbreak{}output\_\allowbreak{}type}; "4x smaller, 3x+ speedup"\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+5\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://ai.google.dev/edge/litert/conversion/tensorflow/quantization/post_training_integer_quant}{LiteRT --- Post-training integer quantization}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{input\_\allowbreak{}details{[}"quantization"{]}} → (scale, zero\_point)-оор оролтыг квантчлах\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+6\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://www.tensorflow.org/api_docs/python/tf/keras/applications/MobileNetV2}{tf.\allowbreak{}keras.\allowbreak{}applications.\allowbreak{}MobileNetV2}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{input\_shape}, \texttt{weights=\textquotesingle{}imagenet\textquotesingle{}}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+7\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://pypi.org/project/onnxruntime/}{pypi: onnxruntime}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+1.30.0, Python ≥3.11, \texttt{manylinux\_\allowbreak{}2\_\allowbreak{}28\_\allowbreak{}aarch64} wheel\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+8\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.edgeimpulse.com/hardware}{Edge Impulse --- Supported hardware}, \href{https://docs.edgeimpulse.com/hardware/boards/raspberry-pi-4}{Raspberry Pi 4}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+албан ёсны жагсаалтад Pi 4/5 (Pi 3 байхгүй); Node.js 20+, \texttt{npm\ install\ edge-impulse-linux\ -g\ -\/\allowbreak{}-unsafe-perm}, 64-бит OS\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+9\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.edgeimpulse.com/tools/libraries/sdks/inference/linux/python}{Edge Impulse --- Linux Python SDK}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{pip3\ install\ edge\_\allowbreak{}impulse\_\allowbreak{}linux}, \texttt{ImpulseRunner}, \texttt{runner.init()}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+10\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://www.raspberrypi.com/products/raspberry-pi-3-model-b/}{Raspberry Pi 3 Model B (бүтээгдэхүүний хуудас)}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+BCM2837 4 цөм 1.2 ГГц 64-бит, 1 GB RAM, 100 Base Ethernet, 2.5 A\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+11\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://www.raspberrypi.com/products/ai-kit/}{Raspberry Pi AI Kit}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+Pi 5, M.2 HAT+ → PCIe 2.0\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+12\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://www.raspberrypi.com/documentation/computers/os.html}{Raspberry Pi --- Raspberry Pi OS (vcgencmd)}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{get\_throttled} битүүд, \texttt{measure\_temp}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+13\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://www.raspberrypi.com/documentation/computers/raspberry-pi.html}{Raspberry Pi --- Raspberry Pi hardware}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+80--85 °C аажмаар, 85 °C-д Arm+GPU throttle; зөөлөн хязгаар 3B+-д\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+14\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.kernel.org/admin-guide/abi-testing.html}{Linux kernel ABI --- sysfs-class-net-statistics}, \href{https://docs.kernel.org/networking/statistics.html}{Interface statistics}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{tx\_bytes} = илгээсэн байт (драйверээс хамаарна)\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup

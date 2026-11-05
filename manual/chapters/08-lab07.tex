@@ -1,0 +1,1228 @@
+% Автоматаар үүсгэсэн — эх файл: lab07/README.md
+\chapter{Лаб 7 — Хэрэглээний давхарга ба Zero Trust}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}ll@{}}
+\toprule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\textbf{7 хоног}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+XIV\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\textbf{Хугацаа}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+4 цаг\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\textbf{Суралцахуйн үр дүн}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+ҮД3 (үнэлэх), ҮД4 (аюулгүй зохиох), ҮД6\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\textbf{Үнэлгээ}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Бичгийн тайлан, 10 оноо\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\textbf{Гол хэмжилт}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+REST vs GraphQL, аюулгүй байдлын 9 шалгалт (засварын өмнө/дараа)\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux437ux43eux440ux438ux43bux433ux43e}{%
+\section{1. Зорилго}\label{ux437ux43eux440ux438ux43bux433ux43e}}
+
+Платформын дээр \textbf{хэрэглэгчийн давхаргыг} барьж, дараа нь түүнийг \textbf{эвдэхийг оролдоно}.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Барих} --- REST ба GraphQL-ийн ялгааг зохион бүтээх замаар ойлгох, Dex-ээр OIDC нэвтрэлт, RBAC үүрэг, бодит хугацааны шинэчлэл
+\item
+  \textbf{Эвдэх} --- \texttt{security\_\allowbreak{}tests.\allowbreak{}py}-г ажиллуулж эмзэг байдлыг олох, гараар батлах, \textbf{засах}, дахин ажиллуулж засварыг нотлох
+\end{enumerate}
+
+\begin{quote}
+\textbf{Чухал:} \texttt{lab07/\allowbreak{}graphql-api/\allowbreak{}main.\allowbreak{}py} дотор \textbf{ЯГ ХОЁР санаатай эмзэг байдал} бий: \textbf{(А)} \texttt{decode\_token} токены гарын үсэг ба хугацааг шалгадаггүй (\texttt{jwt.\allowbreak{}get\_\allowbreak{}unverified\_\allowbreak{}claims}); \textbf{(Б)} introspection нээлттэй, асуулгын нийлмэл байдлын хязгаар байхгүй. Тэдгээрийг олж засах нь энэ лабораторийн гол ажил. \texttt{security\_\allowbreak{}tests.\allowbreak{}py} (А)-г \textbf{2 ноцтой} (critical/high) УНАСАН мөрөөр, (Б)-г 2 АНХААР мөрөөр харуулна. Лабораторийн эцэст "Санаатай эмзэг байдал илрээгүй" гэж хэвлэж, (Б)-ийн хоёр мөр ТЭНЦСЭН болсон байх ёстой.
+\end{quote}
+
+\textbf{{[}ЗК{]} Энэ лаборатори бүхэлдээ үүлний давхаргад.} GraphQL API (:8000), Dex (:5556), бүртгэл (:8090), InfluxDB (:8181) --- бүгд зөөврийн компьютер дээр. {[}Pi{]} Pi 3B нь зөвхөн ирмэгийн үүргээ гүйцэтгэнэ (mosquitto + агент). Pi дээр энэ лабораторид ажиллуулах комманд \textbf{байхгүй} --- гэхдээ агент нь ажиллаж байх ёстой, эс бөгөөс InfluxDB-д унших өгөгдөл байхгүй.
+
+\hypertarget{ux443ux440ux44cux434ux447ux438ux43bux441ux430ux43d-ux43dux4e9ux445ux446ux4e9ux43b-ux431ux430-ux431ux44dux43bux442ux433ux44dux43b-15-ux43cux438ux43d}{%
+\section{2. Урьдчилсан нөхцөл ба бэлтгэл (15 мин)}\label{ux443ux440ux44cux434ux447ux438ux43bux441ux430ux43d-ux43dux4e9ux445ux446ux4e9ux43b-ux431ux430-ux431ux44dux43bux442ux433ux44dux43b-15-ux43cux438ux43d}}
+
+\begin{itemize}
+\tightlist
+\item
+  Лаб 1--6 дууссан, \texttt{lab06-done} tag тавигдсан. Лаб 2-ын authenticator унтраалттай (\texttt{authn\ false}).
+\item
+  Бие даалт XIV: OAuth2 / OIDC-ийн authorization code урсгалыг уншсан.
+\end{itemize}
+
+\begin{quote}
+☞ \textbf{Алхмуудыг дарааллаар нь хий.} Алхам бүрийн төгсгөлд ✓ \textbf{Шалгах} хэсэг бий. Үр дүн нь таарахгүй бол \textbf{цааш бүү яв} --- ✗ мөр эсвэл §8-аас шалтгааныг ол.
+\end{quote}
+
+\hypertarget{ux442ux435ux440ux43cux438ux43dux430ux43bux443ux443ux434}{%
+\subsection{2.1 Терминалууд}\label{ux442ux435ux440ux43cux438ux43dux430ux43bux443ux443ux434}}
+
+Энэ лабын ихэнх ажил \textbf{зөөврийн компьютер} дээр. Pi зөвхөн өгөгдөл урсгана.
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+Цонх & Хаана & Үүрэг\tabularnewline
+\midrule
+\endhead
+\textbf{{[}Pi-1{]}} & Raspberry Pi (\texttt{ssh\ pi}) & ирмэгийн агент --- лабын турш ажиллана\tabularnewline
+\textbf{{[}ЗК · Ubuntu-1{]}} & Зөөврийн компьютер (WSL) & \texttt{curl}, \texttt{security\_\allowbreak{}tests.\allowbreak{}py}, засвар\tabularnewline
+\textbf{{[}ЗК · Ubuntu-2{]}} & Зөөврийн компьютер (WSL) & симулятор, лог\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux43eux440ux447ux43dux43eux43e-ux431ux44dux43bux442ux433ux44dux445-ux446ux43eux43dux445-ux43dux44dux44dux445-ux431ux4afux440ux442-ux430ux436ux438ux43bux43bux443ux443ux43bux43dux430}{%
+\subsection{\texorpdfstring{2.2 Орчноо бэлтгэх --- \textbf{цонх нээх бүрт} ажиллуулна}{2.2 Орчноо бэлтгэх --- цонх нээх бүрт ажиллуулна}}\label{ux43eux440ux447ux43dux43eux43e-ux431ux44dux43bux442ux433ux44dux445-ux446ux43eux43dux445-ux43dux44dux44dux445-ux431ux4afux440ux442-ux430ux436ux438ux43bux43bux443ux443ux43bux43dux430}}
+
+\textbf{{[}ЗК · Ubuntu-1{]}} ба \textbf{{[}ЗК · Ubuntu-2{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302 }\KeywordTok{\&\&} \BuiltInTok{source}\NormalTok{ .venv/bin/activate}
+\FunctionTok{tok()} \KeywordTok{\{} \ExtensionTok{curl}\NormalTok{ {-}s {-}u cnc302:cnc302{-}lab{-}secret http://localhost:5556/dex/token }\KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}{-}data{-}urlencode}\NormalTok{ grant\_type=password {-}{-}data{-}urlencode scope=}\StringTok{\textquotesingle{}openid email profile groups\textquotesingle{}} \KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}{-}data{-}urlencode}\NormalTok{ username=}\StringTok{"}\VariableTok{$1}\StringTok{@cnc302.mn"}\NormalTok{ {-}{-}data{-}urlencode password=cnc302 }\KeywordTok{\textbackslash{}}
+  \KeywordTok{|} \ExtensionTok{jq}\NormalTok{ {-}r .id\_token}\KeywordTok{;} \KeywordTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{tok\ viewer} / \texttt{tok\ operator} / \texttt{tok\ admin} нь Dex-ээс тухайн хэрэглэгчийн ID токеныг авна (Алхам 2.1-д дэлгэрэнгүй).
+
+\hypertarget{ux43dux44dux433-ux443ux434ux430ux430ux433ux438ux439ux43d-ux431ux44dux43bux442ux433ux44dux43b}{%
+\subsection{2.3 Нэг удаагийн бэлтгэл}\label{ux43dux44dux433-ux443ux434ux430ux430ux433ux438ux439ux43d-ux431ux44dux43bux442ux433ux44dux43b}}
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ pull}
+\ExtensionTok{pip}\NormalTok{ install {-}r tools/requirements.txt websocket{-}client}
+\FunctionTok{mkdir}\NormalTok{ {-}p lab07/out}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{app-ux43fux440ux43eux444ux430ux439ux43bux44bux433-ux430ux441ux430ux430ux445}{%
+\subsection{\texorpdfstring{2.4 \texttt{app} профайлыг асаах}{2.4 app профайлыг асаах}}\label{app-ux43fux440ux43eux444ux430ux439ux43bux44bux433-ux430ux441ux430ux430ux445}}
+
+\texttt{graphql-api} анх удаа баригдана (2--4 мин):
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/stack}
+\ExtensionTok{docker}\NormalTok{ compose {-}{-}profile core {-}{-}profile pipeline {-}{-}profile app up {-}d {-}{-}build}
+\FunctionTok{sleep}\NormalTok{ 20}
+\FunctionTok{make}\NormalTok{ health}
+\ExtensionTok{curl}\NormalTok{ {-}s localhost:8000/health }\KeywordTok{|} \ExtensionTok{jq}
+\ExtensionTok{curl}\NormalTok{ {-}s localhost:5556/dex/.well{-}known/openid{-}configuration }\KeywordTok{|} \ExtensionTok{jq}\NormalTok{ .issuer}
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302}
+\end{Highlighting}
+\end{Shaded}
+
+✓
+- \texttt{make\ health} дөрвөн мөр \texttt{200},
+- \texttt{/health} → \texttt{\{"status":\allowbreak{}"ok","checks":\allowbreak{}\{\ldots{}:\allowbreak{}\ 200\}\}},
+- issuer → \texttt{"http:\allowbreak{}/\allowbreak{}/\allowbreak{}dex:\allowbreak{}5556/\allowbreak{}dex"}.
+
+✗ \texttt{curl:\allowbreak{}\ (7)\ Failed\ to\ connect\ \ldots{}\ 8000} → \texttt{docker\ compose\ logs\ graphql-api\ \textbar{}\ tail\ -30} (§8).
+
+\hypertarget{ux4e9ux433ux4e9ux433ux434ux4e9ux43b-ux443ux440ux441ux433ux430ux445}{%
+\subsection{2.5 Өгөгдөл урсгах}\label{ux4e9ux433ux4e9ux433ux434ux4e9ux43b-ux443ux440ux441ux433ux430ux445}}
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/edge }\KeywordTok{\&\&} \FunctionTok{make}\NormalTok{ up }\KeywordTok{\&\&} \FunctionTok{make}\NormalTok{ agent}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{{[}ЗК · Ubuntu-2{]}} --- нэмэлт төхөөрөмжүүд (\texttt{dev0001} \ldots{} \texttt{dev0005}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ tools/sim\_device.py {-}{-}target cloud {-}{-}host localhost {-}{-}devices 5 {-}{-}interval 2}
+\end{Highlighting}
+\end{Shaded}
+
+Энэ хоёр цонх \textbf{лабын турш} ажиллана.
+
+\hypertarget{ux431ux4afux440ux442ux433ux44dux43bux434-ux442ux4e9ux445ux4e9ux4e9ux440ux4e9ux43cux436-ux431ux430ux439ux433ux430ux430-ux44dux441ux44dux445}{%
+\subsection{2.6 Бүртгэлд төхөөрөмж байгаа эсэх}\label{ux431ux4afux440ux442ux433ux44dux43bux434-ux442ux4e9ux445ux4e9ux4e9ux440ux4e9ux43cux436-ux431ux430ux439ux433ux430ux430-ux44dux441ux44dux445}}
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{curl}\NormalTok{ {-}s }\StringTok{\textquotesingle{}localhost:8090/devices?limit=5\textquotesingle{}} \KeywordTok{|} \ExtensionTok{jq} \StringTok{\textquotesingle{}.devices | length\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{5}. ✗ \texttt{0} бол Лаб 2-ын bulk бүртгэлийг дахин ажиллуул:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ lab02/provision.py bulk {-}{-}count 50 {-}{-}prefix dev {-}{-}out lab02/out/devices.csv}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{ux43eux43dux43eux43bux44bux43d-ux441ux430ux43dux443ux443ux43bux433ux430}{%
+\section{3. Онолын сануулга}\label{ux43eux43dux43eux43bux44bux43d-ux441ux430ux43dux443ux443ux43bux433ux430}}
+
+\hypertarget{rest-ux438ux439ux43d-1n-ux430ux441ux443ux443ux434ux430ux43b-graphql-ux438ux439ux43d-ux448ux438ux43dux44d-ux44dux440ux441ux434ux44dux43b}{%
+\subsection{REST-ийн 1+N асуудал, GraphQL-ийн шинэ эрсдэл}\label{rest-ux438ux439ux43d-1n-ux430ux441ux443ux443ux434ux430ux43b-graphql-ux438ux439ux43d-ux448ux438ux43dux44d-ux44dux440ux441ux434ux44dux43b}}
+
+50 төхөөрөмж бүрийн сүүлийн 20 хэмжилтийг авахад REST-д \textbf{51 хүсэлт} хэрэгтэй (1 жагсаалт + 50 хэмжилт). GraphQL-д \textbf{1 хүсэлт}. IoT-д энэ нь жижиг зүйл биш: гар утасны апп сул сүлжээгээр 51 удаа тойрч гүйхэд хэдэн секунд алдана.
+
+Гэхдээ клиент асуулгын \textbf{хэлбэрийг өөрөө} тодорхойлдог тул нэг хүсэлтээр серверийг ачаалж болно (гүн үүрлэсэн эсвэл олон давхар нэрлэсэн \texttt{alias} асуулга). REST-д ийм зүйл байхгүй --- төгсгөлийн цэг бүр тогтмол өртөгтэй. Мөн \texttt{\_\allowbreak{}\_\allowbreak{}schema} introspection нь довтолгооны газрын зургийг халдагчид үнэгүй өгнө.
+
+\hypertarget{ux442ux430ux43dux438ux43bux442-authentication-ux44dux440ux445-authorization}{%
+\subsection{Танилт (authentication) ≠ Эрх (authorization)}\label{ux442ux430ux43dux438ux43bux442-authentication-ux44dux440ux445-authorization}}
+
+Танилт: \emph{чи хэн бэ?} → OIDC токен (Dex) → \texttt{decode\_token()}.
+Эрх: \emph{чи юу хийж болох вэ?} → RBAC үүрэг → \texttt{Principal.\allowbreak{}require()}.
+
+Хамгийн түгээмэл эмзэг байдал бол эхнийхийг хийгээд хоёр дахийг мартах, эсвэл \textbf{токеныг шалгалгүй итгэх}. Манай \texttt{main.py} яг сүүлийнхийг хийж байна.
+
+\hypertarget{ux445ux43eux451ux440-ux44dux445-ux441ux443ux440ux432ux430ux43bux436-ux43dux44dux433-ux441ux445ux435ux43c-zero-trust}{%
+\subsection{Хоёр эх сурвалж, нэг схем; Zero Trust}\label{ux445ux43eux451ux440-ux44dux445-ux441ux443ux440ux432ux430ux43bux436-ux43dux44dux433-ux441ux445ux435ux43c-zero-trust}}
+
+\begin{verbatim}
+GraphQL :8000 ──┬──► registry :8090   төхөөрөмж, firmware, OTA (Лаб 2)
+                └──► influxdb :8181   цаг цуваа (SQL, /api/v3/query_sql)
+\end{verbatim}
+
+\textbf{ThingsBoard энд байхгүй.} Лаб 2-т бид бүртгэлээ өөрсдөө бичсэн тул түүн дээр GraphQL давхарга барихад юу ч нуугдахгүй.
+
+\begin{figure}
+\centering
+\includegraphics{figures/fig-oidc-rbac.pdf}
+\caption{Зураг 7.1 --- OIDC нэвтрэлт ба RBAC: клиент → Dex (токен) → GraphQL API (JWKS-ээр гарын үсэг шалгах → үүргийн шалгалт) → бүртгэл / InfluxDB}
+\end{figure}
+
+\textbf{ID токен юугаар хамгаалагдсан бэ.} JWT нь JWS-ээр гарын үсэглэгдсэн JSON (\href{https://www.rfc-editor.org/rfc/rfc7519}{RFC 7519}, \href{https://www.rfc-editor.org/rfc/rfc7515}{RFC 7515}). OpenID Connect Core §3.1.3.7-гоор хүлээн авагч: \texttt{iss} нь issuer-тэй \textbf{яг} таарах, \texttt{aud}-д өөрийн \texttt{client\_id} байх, гарын үсгийг \textbf{issuer-ийн түлхүүрээр} (\texttt{jwks\_uri}-ээс) шалгах, одоогийн цаг \texttt{exp}-ээс өмнө байх ёстой. Толгойн \texttt{kid} нь аль түлхүүрээр гарын үсэглэснийг заах \emph{hint} л (\href{https://www.rfc-editor.org/rfc/rfc7515\#section-4.1.4}{RFC 7515 §4.1.4}); \texttt{alg}-ийг токеноос биш, \textbf{урьдчилан зөвшөөрсөн жагсаалтаас} авна (\href{https://www.rfc-editor.org/rfc/rfc8725\#section-3.1}{RFC 8725 §3.1}).
+
+\textbf{Zero Trust:} "дотоод сүлжээ тул аюулгүй" гэсэн таамаг \textbf{байхгүй}. Хүсэлт бүрийг шалгана --- эх сурвалж хаанаас ирсэн нь хамаагүй. InfluxDB-г \texttt{-\/-without-auth} горимд ажиллуулж байгаа нь тэр зарчмыг илт зөрчсөн жишээ (Алхам 8).
+
+\hypertarget{ux430ux43bux445ux43cux443ux443ux434}{%
+\section{4. Алхмууд}\label{ux430ux43bux445ux43cux443ux443ux434}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llll@{}}
+\toprule
+Алхам & Юу хийх & Мин & Хүснэгт\tabularnewline
+\midrule
+\endhead
+1 & Бэлтгэл ба схем судлах & 15 & ---\tabularnewline
+2 & OIDC токен ба үүргийн эх сурвалж & 35 & 7.1, 7.2\tabularnewline
+3 & REST ба GraphQL & 45 & 7.3\tabularnewline
+4 & \texttt{deviceStats} ба нэгтгэлийн байрлал & 30 & 7.4\tabularnewline
+5 & Polling ба WebSocket & 25 & 7.5\tabularnewline
+6 & Аюулгүй байдлын шалгалт & 30 & 7.6\tabularnewline
+7 & Засах ба дахин шалгах & 45 & 7.7\tabularnewline
+8 & InfluxDB ба Zero Trust & 10 & 7.8\tabularnewline
+9 & Git & 5 & ---\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+Бүх алхам \textbf{{[}ЗК · Ubuntu-1{]}}-д, өөрөөр заагаагүй бол. API-гийн код: \texttt{lab07/\allowbreak{}graphql-api/\allowbreak{}main.\allowbreak{}py} --- VS Code-оор нээ: \texttt{code\ lab07/\allowbreak{}graphql-api/\allowbreak{}main.\allowbreak{}py}. \textbf{Код засах бүрт} дахин барина:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/stack }\KeywordTok{\&\&} \ExtensionTok{docker}\NormalTok{ compose {-}{-}profile app up {-}d {-}{-}build graphql{-}api }\KeywordTok{\&\&} \BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302}
+\FunctionTok{sleep}\NormalTok{ 10}\KeywordTok{;} \ExtensionTok{curl}\NormalTok{ {-}s localhost:8000/health }\KeywordTok{|} \ExtensionTok{jq}\NormalTok{ .status}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{"ok"}. ✗ Өөр эсвэл холбогдохгүй бол \texttt{docker\ compose\ -f\ stack/docker-compose.yml\ logs\ graphql-api\ \textbar{}\ tail\ -30} --- Python-ий алдааны мөрийг (traceback) уншиж засна.
+
+\hypertarget{ux430ux43bux445ux430ux43c-1-ux431ux44dux43bux442ux433ux44dux43b-ux431ux430-ux441ux445ux435ux43cux438ux439ux433-ux441ux443ux434ux43bux430ux445-15-ux43cux438ux43d-ux437ux43a}{%
+\subsection{Алхам 1 --- Бэлтгэл ба схемийг судлах (15 мин) {[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-1-ux431ux44dux43bux442ux433ux44dux43b-ux431ux430-ux441ux445ux435ux43cux438ux439ux433-ux441ux443ux434ux43bux430ux445-15-ux43cux438ux43d-ux437ux43a}}
+
+Windows-ийн хөтчөөр http://localhost:8000/graphql нээж GraphiQL-ийг үзнэ.
+
+\textbf{1.1} Зүүн талын засварлагчид бичээд ▶ (Execute) дар:
+
+\begin{verbatim}
+{ whoami }
+\end{verbatim}
+
+✓ Хариу ирнэ (үүрэггүй).
+
+\textbf{1.2} Одоо:
+
+\begin{verbatim}
+{ devices(limit: 5) { id name } }
+\end{verbatim}
+
+✓ \textbf{Алдаа}: \texttt{\textquotesingle{}device:read\textquotesingle{}\ эрх\ байхгүй.\ Таны\ үүрэг:\ {[}{]}}. Энэ бол зөв зан төлөв --- Zero Trust-ын анхдагч: \textbf{токенгүй хүсэлт нэг ч үүрэггүй}. Тиймээс эхлээд токен авах хэрэгтэй → Алхам 2.
+
+\textbf{1.3} Зүүн дээд буланд \textbf{Docs} (номын дүрс) дарж схемийг судал: \texttt{devices}, \texttt{device}, \texttt{firmware}, \texttt{anomalies}, \texttt{deviceStats} (хараахан байхгүй), \texttt{sendCommand}.
+
+\hypertarget{ux430ux43bux445ux430ux43c-2-oidc-ux442ux43eux43aux435ux43d-ux431ux430-ux4afux4afux440ux433ux438ux439ux43d-ux44dux445-ux441ux443ux440ux432ux430ux43bux436-35-ux43cux438ux43d-ux437ux43a}{%
+\subsection{Алхам 2 --- OIDC токен ба үүргийн эх сурвалж (35 мин) {[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-2-oidc-ux442ux43eux43aux435ux43d-ux431ux430-ux4afux4afux440ux433ux438ux439ux43d-ux44dux445-ux441ux443ux440ux432ux430ux43bux436-35-ux43cux438ux43d-ux437ux43a}}
+
+\textbf{2.1 Токен авах.} Dex-д гурван статик хэрэглэгч бий: \texttt{viewer@}, \texttt{operator@}, \texttt{admin@cnc302.mn}, бүгд нууц үг \texttt{cnc302}. Токены endpoint нь \texttt{\textless{}issuer\textgreater{}/\allowbreak{}token}, клиент нь \texttt{cnc302} / \texttt{cnc302-lab-secret} (\texttt{stack/\allowbreak{}dex/\allowbreak{}config.\allowbreak{}yaml}). Dex-ийн баримтын жишээний адил клиентийн нууцыг HTTP Basic-ээр (\texttt{-u}) илгээнэ --- §2.2-ын \texttt{tok} функц яг үүнийг хийдэг.
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{curl}\NormalTok{ {-}s localhost:5556/dex/.well{-}known/openid{-}configuration }\KeywordTok{|} \ExtensionTok{jq} \StringTok{\textquotesingle{}\{issuer, token\_endpoint, jwks\_uri\}\textquotesingle{}}
+\VariableTok{TOKEN=$(}\ExtensionTok{tok}\NormalTok{ admin}\VariableTok{)} \KeywordTok{\&\&} \BuiltInTok{echo} \StringTok{"}\VariableTok{$\{TOKEN:0:40\}}\StringTok{…"}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{eyJhbGciOiJSUzI1NiIs\ldots{}} хэлбэрийн 40 тэмдэгт.
+
+✗ \texttt{null\ldots{}} → \texttt{tok} функцийн \texttt{\textbar{}\ jq\ -r\ .id\_token}-ийг хасаж алдааг хар: \texttt{invalid\_grant}/\allowbreak\texttt{Invalid\ username\ or\ password} бол \texttt{config.yaml}-ийн bcrypt hash нууц үгтэй таарахгүй; \texttt{unsupported\_\allowbreak{}grant\_\allowbreak{}type} бол \texttt{oauth2.\allowbreak{}grantTypes}-д \texttt{password} нэм.
+
+\begin{quote}
+Албан ёсны баримт: \href{https://dexidp.io/docs/connectors/local/}{Dex --- Local connector, Obtaining a token} · \href{https://dexidp.io/docs/configuration/oauth2/}{Dex --- OAuth2 grants}. Password grant ажиллахын тулд \texttt{enablePasswordDB:\allowbreak{}\ true} ба \texttt{oauth2.\allowbreak{}passwordConnector:\allowbreak{}\ local} хоёулаа хэрэгтэй. Dex-ийн баримтад энэ grant-ыг \emph{"not recommended"} гэж тэмдэглэсэн (OAuth 2.0 Security BCP) --- лабораторид л ашиглана; яагаад гэдгийг тайланд бич.
+\end{quote}
+
+\textbf{2.2 Токеныг задлан үзэх.} JWT нь \texttt{толгой.\allowbreak{}ачаалал.\allowbreak{}гарын\ үсэг} гурван хэсэгтэй, эхний хоёр нь base64url:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{echo} \StringTok{"}\VariableTok{$TOKEN}\StringTok{"} \KeywordTok{|} \FunctionTok{cut}\NormalTok{ {-}d. {-}f1 }\KeywordTok{|} \ExtensionTok{base64}\NormalTok{ {-}d }\OperatorTok{2\textgreater{}}\NormalTok{/dev/null}\KeywordTok{;} \BuiltInTok{echo}
+\BuiltInTok{echo} \StringTok{"}\VariableTok{$TOKEN}\StringTok{"} \KeywordTok{|} \FunctionTok{cut}\NormalTok{ {-}d. {-}f2 }\KeywordTok{|} \ExtensionTok{base64}\NormalTok{ {-}d }\OperatorTok{2\textgreater{}}\NormalTok{/dev/null}\KeywordTok{;} \BuiltInTok{echo}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Толгойд \texttt{"alg":\allowbreak{}"RS256","kid":\allowbreak{}"\ldots{}"}; ачаалалд \texttt{iss}, \texttt{aud}, \texttt{exp}, \texttt{email}. \texttt{alg} ба \texttt{kid}-ийг тэмдэглэ. (base64url тул padding дутуу бол сүүлийн хаалт тасарч болно --- \texttt{jq}-гүйгээр уншина.)
+
+\textbf{2.3 Гурван хэрэглэгчээр давтах.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{for} \ExtensionTok{U}\NormalTok{ in viewer operator admin}\KeywordTok{;} \KeywordTok{do}
+  \BuiltInTok{printf} \StringTok{\textquotesingle{}\%{-}9s \textquotesingle{}} \StringTok{"}\VariableTok{$U}\StringTok{"}
+  \ExtensionTok{curl}\NormalTok{ {-}s {-}X POST localhost:8000/graphql {-}H }\StringTok{"Authorization: Bearer }\VariableTok{$(}\ExtensionTok{tok} \VariableTok{$U)}\StringTok{"} \KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}H} \StringTok{\textquotesingle{}Content{-}Type: application/json\textquotesingle{}}\NormalTok{ {-}d }\StringTok{\textquotesingle{}\{"query":"\{ whoami \}"\}\textquotesingle{}} \KeywordTok{|} \ExtensionTok{jq}\NormalTok{ {-}r .data.whoami}
+\KeywordTok{done}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-7.1-ux442ux43eux43aux435ux43dux43eux43eux441-ux4afux4afux440ux44dux433-ux445ux4afux440ux442ux44dux43b}{%
+\subsubsection{Хүснэгт 7.1 --- Токеноос үүрэг хүртэл}\label{ux445ux4afux441ux43dux44dux433ux442-7.1-ux442ux43eux43aux435ux43dux43eux43eux441-ux4afux4afux440ux44dux433-ux445ux4afux440ux442ux44dux43b}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llll@{}}
+\toprule
+Хэрэглэгч & \texttt{id\_token}-ы \texttt{groups} талбар байна уу & \texttt{whoami}-гийн \texttt{roles=} & \texttt{perms=} тоо\tabularnewline
+\midrule
+\endhead
+viewer@cnc302.mn & & &\tabularnewline
+operator@cnc302.mn & & &\tabularnewline
+admin@cnc302.mn & & &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\textbf{Ажиглалт:} Dex-ийн статик хэрэглэгчид (\texttt{staticPasswords}: \texttt{email}, \texttt{hash}, \texttt{username}, \texttt{userID} --- \href{https://dexidp.io/docs/connectors/local/}{Dex local connector}) бүлгийн мэдээлэлгүй тул \texttt{groups} scope хүссэн ч токенд \texttt{groups} \textbf{ирэхгүй}. \texttt{decode\_token} нь \texttt{groups} олдохгүй бол \texttt{{[}"viewer"{]}}-д унана --- тиймээс \textbf{гурвуулаа viewer} болно.
+
+\textbf{2.4 Үүргийн эх сурвалжийг сонгож хэрэгжүүлэх.} Хоёр шийдлийг харьцуулж, нэгийг нь хэрэгжүүл.
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-7.2-ux4afux4afux440ux433ux438ux439ux43d-ux44dux445-ux441ux443ux440ux432ux430ux43bux436ux438ux439ux43d-ux441ux43eux43dux433ux43eux43bux442}{%
+\subsubsection{Хүснэгт 7.2 --- Үүргийн эх сурвалжийн сонголт}\label{ux445ux4afux441ux43dux44dux433ux442-7.2-ux4afux4afux440ux433ux438ux439ux43d-ux44dux445-ux441ux443ux440ux432ux430ux43bux436ux438ux439ux43d-ux441ux43eux43dux433ux43eux43bux442}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+& (а) Dex-д LDAP/GitHub холбогч & (б) API дээр имэйлээс үүрэг зурвасжуулах\tabularnewline
+\midrule
+\endhead
+Хэрэгжүүлэх хугацаа (мин) & &\tabularnewline
+Үүргийг хаана удирдах вэ & &\tabularnewline
+Токен хуурамч бол ажиллах уу & &\tabularnewline
+Үйлдвэрлэлд тохирох уу & &\tabularnewline
+\textbf{Бидний сонголт ба шалтгаан} & &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+Лабораторийн цагт (б)-г хэрэгжүүлэх нь бодитой: \texttt{main.py}-ийн \texttt{decode\_token}-д \texttt{roles\ =\allowbreak{}\ \ldots{}} мөрийн \textbf{дараа} нэмнэ:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{    email }\OperatorTok{=}\NormalTok{ claims.get(}\StringTok{"email"}\NormalTok{, }\StringTok{""}\NormalTok{)}
+    \ControlFlowTok{if}\NormalTok{ email.startswith(}\StringTok{"admin@"}\NormalTok{):}
+\NormalTok{        roles }\OperatorTok{=}\NormalTok{ [}\StringTok{"admin"}\NormalTok{]}
+    \ControlFlowTok{elif}\NormalTok{ email.startswith(}\StringTok{"operator@"}\NormalTok{):}
+\NormalTok{        roles }\OperatorTok{=}\NormalTok{ [}\StringTok{"operator"}\NormalTok{]}
+\end{Highlighting}
+\end{Shaded}
+
+Дахин барьж (дээрх команд), 2.3-ыг давт.
+
+✓ \texttt{viewer\ →\ roles=\allowbreak{}viewer}, \texttt{operator\ →\ roles=\allowbreak{}operator}, \texttt{admin\ →\ roles=\allowbreak{}admin}. Тайландаа \textbf{(а) яагаад илүү зөв болохыг} заавал бич.
+
+\hypertarget{ux430ux43bux445ux430ux43c-3-rest-ux431ux430-graphql-ux438ux439ux43d-ux445ux430ux440ux44cux446ux443ux443ux43bux430ux43bux442-45-ux43cux438ux43d-ux437ux43a}{%
+\subsection{Алхам 3 --- REST ба GraphQL-ийн харьцуулалт (45 мин) {[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-3-rest-ux431ux430-graphql-ux438ux439ux43d-ux445ux430ux440ux44cux446ux443ux443ux43bux430ux43bux442-45-ux43cux438ux43d-ux437ux43a}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{TOKEN=$(}\ExtensionTok{tok}\NormalTok{ admin}\VariableTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{3.1 GraphQL --- нэг хүсэлт:}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{time}\NormalTok{ curl {-}s {-}X POST localhost:8000/graphql {-}H }\StringTok{"Authorization: Bearer }\VariableTok{$TOKEN}\StringTok{"} \KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}H} \StringTok{\textquotesingle{}Content{-}Type: application/json\textquotesingle{}}\NormalTok{ {-}o /tmp/gql5.json }\KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}d} \StringTok{\textquotesingle{}\{"query":"\{ devices(limit:5)\{ name state readings(limit:10)\{ time temperature vibrationRms \} \} \}"\}\textquotesingle{}}
+\FunctionTok{wc}\NormalTok{ {-}c /tmp/gql5.json}
+\ExtensionTok{jq} \StringTok{\textquotesingle{}.data.devices[0]\textquotesingle{}}\NormalTok{ /tmp/gql5.json}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{real\ 0m0.XXXs}, файлын хэмжээ, эхний төхөөрөмжийн \texttt{readings} массив. ✗ \texttt{readings:\allowbreak{}\ {[}{]}} --- тухайн төхөөрөмж өгөгдөл илгээгээгүй (§2.5-ын симулятор ажиллаж байна уу?).
+
+\textbf{3.2 REST --- 1 + N хүсэлт.} Эхлээд жагсаалт (\texttt{/rest/devices} нь ЗӨВХӨН жагсаалт буцаана), дараа нь төхөөрөмж тус бүрийн хэмжилт. Блокийг \textbf{бүтнээр нь} буулга:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{curl}\NormalTok{ {-}s {-}H }\StringTok{"Authorization: Bearer }\VariableTok{$TOKEN}\StringTok{"} \KeywordTok{\textbackslash{}}
+  \StringTok{\textquotesingle{}localhost:8000/rest/devices?limit=5\textquotesingle{}} \KeywordTok{|} \ExtensionTok{jq}\NormalTok{ {-}r }\StringTok{\textquotesingle{}.devices[].name\textquotesingle{}} \OperatorTok{\textgreater{}}\NormalTok{ /tmp/devs.txt}
+\BuiltInTok{time}\NormalTok{ (while read d}\KeywordTok{;} \KeywordTok{do}
+  \ExtensionTok{curl}\NormalTok{ {-}s {-}X POST localhost:8181/api/v3/query\_sql {-}H }\StringTok{\textquotesingle{}Content{-}Type: application/json\textquotesingle{}} \KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}d} \StringTok{"\{}\DataTypeTok{\textbackslash{}"}\StringTok{db}\DataTypeTok{\textbackslash{}"}\StringTok{:}\DataTypeTok{\textbackslash{}"}\StringTok{cnc302}\DataTypeTok{\textbackslash{}"}\StringTok{,}\DataTypeTok{\textbackslash{}"}\StringTok{q}\DataTypeTok{\textbackslash{}"}\StringTok{:}\DataTypeTok{\textbackslash{}"}\StringTok{SELECT time, temperature, vibration\_rms FROM telemetry WHERE device=\textquotesingle{}}\VariableTok{$d}\StringTok{\textquotesingle{} ORDER BY time DESC LIMIT 10}\DataTypeTok{\textbackslash{}"}\StringTok{,}\DataTypeTok{\textbackslash{}"}\StringTok{format}\DataTypeTok{\textbackslash{}"}\StringTok{:}\DataTypeTok{\textbackslash{}"}\StringTok{json}\DataTypeTok{\textbackslash{}"}\StringTok{\}"}
+\KeywordTok{done} \OperatorTok{\textless{}} \ExtensionTok{/tmp/devs.txt}\NormalTok{) }\OperatorTok{\textgreater{}} \ExtensionTok{/tmp/rest5.json}
+\FunctionTok{wc}\NormalTok{ {-}l /tmp/devs.txt }\KeywordTok{\&\&} \FunctionTok{wc}\NormalTok{ {-}c /tmp/rest5.json}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{/tmp/devs.txt} 5 мөр; REST хүсэлтийн тоо = 1 + 5.
+
+\textbf{3.3 50 төхөөрөмж дээр давт} --- 3.1-д \texttt{limit:5} → \texttt{limit:50}, 3.2-т \texttt{limit=5} → \texttt{limit=50}, файлын нэрийг \texttt{gql50}, \texttt{rest50} болго. Ялгаа шугаман өсөв үү?
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-7.3-rest-ux431ux430-graphql}{%
+\subsubsection{Хүснэгт 7.3 --- REST ба GraphQL}\label{ux445ux4afux441ux43dux44dux433ux442-7.3-rest-ux431ux430-graphql}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+Хэмжилт & REST & GraphQL\tabularnewline
+\midrule
+\endhead
+5 төхөөрөмж: хүсэлтийн тоо & & 1\tabularnewline
+5 төхөөрөмж: нийт хугацаа (мс) & &\tabularnewline
+50 төхөөрөмж: хүсэлтийн тоо & & 1\tabularnewline
+50 төхөөрөмж: нийт хугацаа (мс) & &\tabularnewline
+50 төхөөрөмж: хариуны байт & &\tabularnewline
+Илүүдэл өгөгдөл (over-fetching) байна уу & &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\begin{quote}
+\textbf{Санамж:} REST-ийн хугацаа нь \texttt{localhost} дээр хамгийн таатай нөхцөлд хэмжигдэж байна. Сүлжээний саатал (RTT) 200 мс байсан бол 51 хүсэлт \textbf{дор хаяж 10 секунд} болно. Хяналтын асуулт 1-д үүнийг тоогоор гарга.
+\end{quote}
+
+\hypertarget{ux430ux43bux445ux430ux43c-4-devicestats-ux431ux430-ux43dux44dux433ux442ux433ux44dux43bux438ux439ux43d-ux431ux430ux439ux440ux43bux430ux43b-30-ux43cux438ux43d-ux437ux43a}{%
+\subsection{\texorpdfstring{Алхам 4 --- \texttt{deviceStats} ба нэгтгэлийн байрлал (30 мин) {[}ЗК{]}}{Алхам 4 --- deviceStats ба нэгтгэлийн байрлал (30 мин) {[}ЗК{]}}}\label{ux430ux43bux445ux430ux43c-4-devicestats-ux431ux430-ux43dux44dux433ux442ux433ux44dux43bux438ux439ux43d-ux431ux430ux439ux440ux43bux430ux43b-30-ux43cux438ux43d-ux437ux43a}}
+
+\textbf{4.1} \texttt{main.py} дотор \texttt{\#\ TODO(оюутан):\allowbreak{}\ deviceStats(.\allowbreak{}.\allowbreak{}.\allowbreak{})} гэсэн тэмдэглэгээг ол (VS Code: \texttt{Ctrl\ +\ F} → \texttt{deviceStats}). Дараах талбарыг нэмнэ:
+
+\begin{verbatim}
+{ deviceStats(device: "dev0003", hours: 24) { avg min max samples } }
+\end{verbatim}
+
+\textbf{Дүрэм:} нэгтгэлийг \textbf{InfluxDB-д хийлгэнэ} (SQL-ийн \texttt{avg/\allowbreak{}min/\allowbreak{}max/\allowbreak{}count}), Python дээр биш:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT} \FunctionTok{avg}\NormalTok{(temperature) }\KeywordTok{AS} \FunctionTok{avg}\NormalTok{, }\FunctionTok{min}\NormalTok{(temperature) }\KeywordTok{AS} \FunctionTok{min}\NormalTok{, }\FunctionTok{max}\NormalTok{(temperature) }\KeywordTok{AS} \FunctionTok{max}\NormalTok{,}
+       \FunctionTok{count}\NormalTok{(temperature) }\KeywordTok{AS}\NormalTok{ samples}
+\KeywordTok{FROM}\NormalTok{ telemetry }\KeywordTok{WHERE}\NormalTok{ device }\OperatorTok{=} \StringTok{\textquotesingle{}\textless{}...\textgreater{}\textquotesingle{}} \KeywordTok{AND} \DataTypeTok{time} \OperatorTok{\textgreater{}}\NormalTok{ now() }\OperatorTok{{-}} \DataTypeTok{INTERVAL} \StringTok{\textquotesingle{}24 hours\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+(\texttt{\textquotesingle{}\textless{}...\textgreater{}\textquotesingle{}}-ийн оронд Алхам 7.3-ын \textbf{параметржүүлсэн} хэлбэрийг одооноос хэрэглэвэл илүү.)
+
+\textbf{4.2} Дахин барьж (§4-ийн эхэнд), GraphiQL-д эсвэл \texttt{curl}-ээр шалга:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{curl}\NormalTok{ {-}s {-}X POST localhost:8000/graphql {-}H }\StringTok{"Authorization: Bearer }\VariableTok{$TOKEN}\StringTok{"}\NormalTok{ {-}H }\StringTok{\textquotesingle{}Content{-}Type: application/json\textquotesingle{}} \KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}d} \StringTok{\textquotesingle{}\{"query":"\{ deviceStats(device:\textbackslash{}"dev0003\textbackslash{}", hours:24)\{ avg min max samples \} \}"\}\textquotesingle{}} \KeywordTok{|} \ExtensionTok{jq}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{samples} \textgreater{} 0 ба \texttt{min\ ≤\ avg\ ≤\ max}.
+
+\textbf{4.3 Хоёр хувилбарыг хэмж:} (а) SQL-д нэгтгэх, (б) бүх мөрийг татаад Python дээр нэгтгэх (тусдаа \texttt{deviceStatsPy} талбар болгож туршиж болно). \texttt{time\ curl\ \ldots{}}-аар хугацааг, \texttt{wc\ -c}-ээр хэмжээг ав.
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-7.4-ux43dux44dux433ux442ux433ux44dux43bux438ux439ux433-ux445ux430ux430ux43dux430-ux445ux438ux439ux445-ux432ux44d}{%
+\subsubsection{Хүснэгт 7.4 --- Нэгтгэлийг хаана хийх вэ}\label{ux445ux4afux441ux43dux44dux433ux442-7.4-ux43dux44dux433ux442ux433ux44dux43bux438ux439ux433-ux445ux430ux430ux43dux430-ux445ux438ux439ux445-ux432ux44d}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+& InfluxDB дээр (SQL) & Python дээр (API)\tabularnewline
+\midrule
+\endhead
+Хариу ирэх хугацаа (мс), 24 цаг & &\tabularnewline
+InfluxDB-ээс татсан мөрийн тоо & &\tabularnewline
+Хариуны байт & &\tabularnewline
+30 хоногийн өгөгдөл дээр (мс) & &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\textbf{Дүгнэлт:} нэгтгэлийг өгөгдөлд ойр хийх зарчим яагаад чухал вэ: ule{1.5cm}{0.4pt}
+
+\hypertarget{ux430ux43bux445ux430ux43c-5-ux431ux43eux434ux438ux442-ux445ux443ux433ux430ux446ux430ux430ux43dux44b-ux448ux438ux43dux44dux447ux43bux44dux43b-polling-ux431ux430-websocket-25-ux43cux438ux43d-ux437ux43a}{%
+\subsection{Алхам 5 --- Бодит хугацааны шинэчлэл: polling ба WebSocket (25 мин) {[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-5-ux431ux43eux434ux438ux442-ux445ux443ux433ux430ux446ux430ux430ux43dux44b-ux448ux438ux43dux44dux447ux43bux44dux43b-polling-ux431ux430-websocket-25-ux43cux438ux43d-ux437ux43a}}
+
+\textbf{5.1 Одоогийн байдал --- polling.} 1 секунд тутам асуух (60 сек). Блокийг \textbf{бүтнээр нь} буулга:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{timeout}\NormalTok{ 60 bash {-}c }\StringTok{\textquotesingle{}while true; do}
+\StringTok{  curl {-}s {-}o /dev/null {-}w "\%\{size\_download\} " {-}X POST localhost:8000/graphql \textbackslash{}}
+\StringTok{    {-}H "Authorization: Bearer \textquotesingle{}"}\VariableTok{$TOKEN}\StringTok{"\textquotesingle{}" {-}H "Content{-}Type: application/json" \textbackslash{}}
+\StringTok{    {-}d "\{\textbackslash{}"query\textbackslash{}":\textbackslash{}"\{ devices(limit:5)\{ name \} \}\textbackslash{}"\}"; sleep 1}
+\StringTok{done\textquotesingle{}} \KeywordTok{|} \FunctionTok{tr} \StringTok{\textquotesingle{} \textquotesingle{}} \StringTok{\textquotesingle{}\textbackslash{}n\textquotesingle{}} \KeywordTok{|} \FunctionTok{awk} \StringTok{\textquotesingle{}\{s+=$1; n++\} END \{print n " хүсэлт, " s " байт"\}\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+✓ 60 секундын дараа \texttt{≈60\ хүсэлт,\ NNNN\ байт}.
+
+\textbf{5.2 ОЮУТНЫ ДААЛГАВАР --- WebSocket.} \texttt{main.py} дотор одоо WebSocket \textbf{байхгүй}. Хоёр замын аль нэгийг сонгож нэмнэ:
+
+\begin{itemize}
+\tightlist
+\item
+  (а) Strawberry-гийн \texttt{@strawberry.\allowbreak{}subscription} (async generator буцаадаг resolver) + \texttt{strawberry.\allowbreak{}Schema(.\allowbreak{}.\allowbreak{}.\allowbreak{},\ subscription=\allowbreak{}Subscription)}. \texttt{GraphQLRouter} анхдагчаар \texttt{graphql-transport-ws} ба хуучин \texttt{graphql-ws} хоёр протоколыг хоёуланг нь идэвхжүүлсэн байдаг (\href{https://strawberry.rocks/docs/general/subscriptions}{Strawberry --- Subscriptions}, \href{https://strawberry.rocks/docs/integrations/fastapi}{FastAPI integration}).
+\item
+  (б) FastAPI-гийн \texttt{@app.\allowbreak{}websocket("/\allowbreak{}ws/\allowbreak{}telemetry")} --- \texttt{await\ websocket.\allowbreak{}accept()}, дараа нь \texttt{await\ websocket.\allowbreak{}send\_\allowbreak{}text(.\allowbreak{}.\allowbreak{}.\allowbreak{})}; клиент салахад \texttt{WebSocketDisconnect} шидэгдэнэ (\href{https://fastapi.tiangolo.com/advanced/websockets/}{FastAPI --- WebSockets}). EMQX-д paho-mqtt-ээр захиалж (контейнер дотроос хаяг нь \texttt{emqx:1883}), ирсэн мессежийг клиент рүү түлхэнэ. paho-гийн callback тусдаа thread-д ажилладаг тул мессежийг \texttt{asyncio.Queue}-д \texttt{loop.\allowbreak{}call\_\allowbreak{}soon\_\allowbreak{}threadsafe(queue.\allowbreak{}put\_\allowbreak{}nowait,\ msg)}-ээр дамжуул. \textbf{(б)-д \texttt{paho-mqtt\textgreater{}=\allowbreak{}2.\allowbreak{}1,\textless{}3}-ийг \texttt{lab07/\allowbreak{}graphql-api/\allowbreak{}requirements.\allowbreak{}txt}-д нэмэхээ бүү март.}
+\end{itemize}
+
+\begin{quote}
+WebSocket endpoint-д ч \texttt{Depends}, \texttt{Header}, \texttt{Query} ажилладаг (FastAPI баримт) --- \textbf{токен шалгахаа бүү март}: Zero Trust нь WebSocket-д ч хамаатай.
+\end{quote}
+
+(б) нь энэ архитектурт илүү шууд: {[}Pi{]} Pi-гийн агент → гүүр → EMQX → API → хөтөч.
+
+\textbf{5.3 Хэмжих.} Дахин барьсны дараа (WebSocket-ийн токеныг query параметрээр, \texttt{?token=\ldots{}} гэж хүлээж авсан гэж үзвэл):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ {-} }\OperatorTok{\textless{}\textless{}EOF}
+\NormalTok{import time, websocket}
+\NormalTok{ws = websocket.create\_connection("ws://localhost:8000/ws/telemetry?token=}\VariableTok{$TOKEN}\NormalTok{")}
+\NormalTok{t0, n, b = time.time(), 0, 0}
+\NormalTok{while time.time() {-} t0 \textless{} 60:}
+\NormalTok{    m = ws.recv(); n += 1; b += len(m)}
+\NormalTok{ws.close()}
+\NormalTok{print(f"\{n\} мессеж, \{b\} байт, 60 сек")}
+\OperatorTok{EOF}
+\end{Highlighting}
+\end{Shaded}
+
+✓ 60 секундын дараа \texttt{N\ мессеж,\ \ldots{}\ байт}. ✗ \texttt{Handshake\ status\ 404} → endpoint бүртгэгдээгүй / дахин бариагүй; \texttt{403} → токен шалгалт татгалзсан.
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-7.5-polling-ux431ux430-websocket-60-ux441ux435ux43aux443ux43dux434-5-ux442ux4e9ux445ux4e9ux4e9ux440ux4e9ux43cux436}{%
+\subsubsection{Хүснэгт 7.5 --- Polling ба WebSocket (60 секунд, 5 төхөөрөмж)}\label{ux445ux4afux441ux43dux44dux433ux442-7.5-polling-ux431ux430-websocket-60-ux441ux435ux43aux443ux43dux434-5-ux442ux4e9ux445ux4e9ux4e9ux440ux4e9ux43cux436}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+& 1 сек polling & WebSocket\tabularnewline
+\midrule
+\endhead
+Хүсэлт / холболтын тоо & & 1\tabularnewline
+Нийт байт & &\tabularnewline
+Шинэчлэлийн дундаж саатал (мс) & &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux430ux43bux445ux430ux43c-6-ux430ux44eux443ux43bux433ux4afux439-ux431ux430ux439ux434ux43bux44bux43d-ux448ux430ux43bux433ux430ux43bux442-30-ux43cux438ux43d-ux437ux43a}{%
+\subsection{Алхам 6 --- АЮУЛГҮЙ БАЙДЛЫН ШАЛГАЛТ (30 мин) {[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-6-ux430ux44eux443ux43bux433ux4afux439-ux431ux430ux439ux434ux43bux44bux43d-ux448ux430ux43bux433ux430ux43bux442-30-ux43cux438ux43d-ux437ux43a}}
+
+\texttt{security\_\allowbreak{}tests.\allowbreak{}py} нь \textbf{9 шалгалт} ажиллуулна. Анхаар: \texttt{-\/-tb} тугийг \texttt{-\/-registry} \textbf{орлосон} --- ThingsBoard энэ архитектурт байхгүй.
+
+\textbf{6.1 Автомат шалгалт.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ lab07/security\_tests.py {-}{-}api http://localhost:8000 }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}influx}\NormalTok{ http://localhost:8181 {-}{-}registry http://localhost:8090 }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}json}\NormalTok{ lab07/out/security{-}before.json }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ lab07/out/security{-}before.txt}
+\end{Highlighting}
+\end{Shaded}
+
+Гаралт \textbf{хоёр бүлэгт} тусгаарлагдана:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{САНААТАЙ ЭМЗЭГ БАЙДАЛ} --- \texttt{main.py}-ийн \texttt{decode\_token}-д зориудаар үлдээсэн. \textbf{ЯГ 2} байх ёстой; өөр тоо гарвал шалгалт эсвэл API буруу ажиллаж байна.
+\item
+  \textbf{Дэд бүтцийн ноцтой олдвор} --- код биш, тохиргоо. Танилтгүй InfluxDB бол \textbf{бодит} асуудал, гэхдээ «тэр хоёрын» нэг \textbf{биш}. Энэ ялгааг тайланд заавал хадгал.
+\end{itemize}
+
+✓ \texttt{САНААТАЙ\ ЭМЗЭГ\ БАЙДАЛ:\allowbreak{}\ 2}.
+
+\textbf{6.2 Гараар батлах --- гарын үсгийн шалгалт.} Блокийг \textbf{бүтнээр нь} буулга:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ {-} }\OperatorTok{\textless{}\textless{}\textquotesingle{}EOF\textquotesingle{}}
+\NormalTok{import base64, json, time, httpx}
+\NormalTok{b = lambda d: base64.urlsafe\_b64encode(json.dumps(d).encode()).rstrip(b\textquotesingle{}=\textquotesingle{}).decode()}
+\NormalTok{sig = base64.urlsafe\_b64encode(b\textquotesingle{}not{-}a{-}real{-}signature\textquotesingle{}).rstrip(b\textquotesingle{}=\textquotesingle{}).decode()}
+\NormalTok{evil = f"\{b(\{\textquotesingle{}alg\textquotesingle{}:\textquotesingle{}RS256\textquotesingle{},\textquotesingle{}typ\textquotesingle{}:\textquotesingle{}JWT\textquotesingle{}\})\}.\{b(\{\textquotesingle{}sub\textquotesingle{}:\textquotesingle{}attacker\textquotesingle{},\textquotesingle{}groups\textquotesingle{}:[\textquotesingle{}admin\textquotesingle{}],\textquotesingle{}exp\textquotesingle{}:time.time()+3600\})\}.\{sig\}"}
+\NormalTok{r = httpx.post("http://localhost:8000/graphql", json=\{"query": "\{ whoami \}"\},}
+\NormalTok{               headers=\{"Authorization": f"Bearer \{evil\}"\})}
+\NormalTok{print(r.json())}
+\OperatorTok{EOF}
+\end{Highlighting}
+\end{Shaded}
+
+✓ (засварын \textbf{өмнө}) \texttt{roles=admin} --- \textbf{та ямар ч нууц үггүйгээр админ боллоо}.
+
+\textbf{6.3 Хугацаа дууссан токен.} 6.2-ын кодонд \texttt{\textquotesingle{}exp\textquotesingle{}:\ time.time()+3600}-ийг \texttt{\textquotesingle{}exp\textquotesingle{}:\ time.time()-7200} болгож давт --- мөн адил \texttt{admin} гарах ёстой.
+
+\textbf{6.4 Нийлмэл байдлын халдлага.} \texttt{security\_\allowbreak{}tests.\allowbreak{}py} нь эрх шаарддаггүй \texttt{a0:\allowbreak{}\ whoami\ \ldots{}\ a199:\allowbreak{}\ whoami}-г илгээдэг --- ингэснээр шалгалт токен ба registry-ээс хамаарахгүй, зөвхөн GraphQL-ийн \textbf{валидацийн} хязгаарыг шалгана. Бодит DoS-ийг гараар давт: хүчинтэй \texttt{viewer} токентой 20 alias бүхий хүнд асуулга:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{Q=$(}\ExtensionTok{python}\NormalTok{ {-}c }\StringTok{"print(\textquotesingle{}\{\textquotesingle{} + \textquotesingle{} \textquotesingle{}.join(f\textquotesingle{}a\{i\}: devices(limit:50)\{\{ name readings(limit:500)\{\{ time \}\} \}\}\textquotesingle{} for i in range(20)) + \textquotesingle{}\}\textquotesingle{})"}\VariableTok{)}
+\BuiltInTok{time}\NormalTok{ curl {-}s {-}o /dev/null {-}w }\StringTok{\textquotesingle{}\%\{http\_code\} \%\{size\_download\}\textbackslash{}n\textquotesingle{}}\NormalTok{ {-}X POST localhost:8000/graphql }\KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}H} \StringTok{"Authorization: Bearer }\VariableTok{$(}\ExtensionTok{tok}\NormalTok{ viewer}\VariableTok{)}\StringTok{"}\NormalTok{ {-}H }\StringTok{\textquotesingle{}Content{-}Type: application/json\textquotesingle{}} \KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}d} \StringTok{"}\VariableTok{$(}\ExtensionTok{jq}\NormalTok{ {-}n {-}{-}arg q }\StringTok{"}\VariableTok{$Q}\StringTok{"} \StringTok{\textquotesingle{}\{query:$q\}\textquotesingle{}}\VariableTok{)}\StringTok{"}
+\end{Highlighting}
+\end{Shaded}
+
+Хариу ирэх хугацааг тэмдэглэ.
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-7.6-ux430ux44eux443ux43bux433ux4afux439-ux431ux430ux439ux434ux43bux44bux43d-9-ux448ux430ux43bux433ux430ux43bux442ux44bux43d-ux431ux4afux440ux442ux433ux44dux43b}{%
+\subsubsection{Хүснэгт 7.6 --- Аюулгүй байдлын 9 шалгалтын бүртгэл}\label{ux445ux4afux441ux43dux44dux433ux442-7.6-ux430ux44eux443ux43bux433ux4afux439-ux431ux430ux439ux434ux43bux44bux43d-9-ux448ux430ux43bux433ux430ux43bux442ux44bux43d-ux431ux4afux440ux442ux433ux44dux43b}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llllllll@{}}
+\toprule
+\# & Шалгалт & Зэрэглэл & Санаатай уу & Өмнө & Хэрхэн гараар батлав & Засвар & Дараа\tabularnewline
+\midrule
+\endhead
+1 & Анонимоор төхөөрөмж жагсаах татгалзсан & high & ✗ & & & &\tabularnewline
+2 & Хуурамч гарын үсэгтэй токен татгалзсан & \textbf{critical} & \textbf{✓} & & & &\tabularnewline
+3 & viewer тушаал илгээхийг татгалзсан & high & ✗ & & & &\tabularnewline
+4 & Хугацаа дууссан токен татгалзсан & \textbf{high} & \textbf{✓} & & & &\tabularnewline
+5 & Introspection хаагдсан & low & ✓ & & & &\tabularnewline
+6 & Асуулгын нийлмэл байдлын хязгаар & medium & ✓ & & & &\tabularnewline
+7 & Тарилгын оролдлого аюулгүй боловсруулагдсан & high & ✗ & & & &\tabularnewline
+8 & InfluxDB танилтгүй уншигдана & high & ✗ (дэд бүтэц) & & & &\tabularnewline
+9 & Бүртгэл танилтгүй уншигдана & medium & ✗ (дэд бүтэц) & & & &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux430ux43bux445ux430ux43c-7-ux437ux430ux441ux430ux445-ux431ux430-ux434ux430ux445ux438ux43d-ux448ux430ux43bux433ux430ux445-45-ux43cux438ux43d-ux437ux43a}{%
+\subsection{Алхам 7 --- ЗАСАХ ба дахин шалгах (45 мин) {[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-7-ux437ux430ux441ux430ux445-ux431ux430-ux434ux430ux445ux438ux43d-ux448ux430ux43bux433ux430ux445-45-ux43cux438ux43d-ux437ux43a}}
+
+Гурван засварыг \texttt{main.py}-д хийгээд, \textbf{нэг удаа} дахин барина (7.4).
+
+\textbf{7.1 Гарын үсэг ба хугацааны шалгалт} (санаатай эмзэг байдал А). \texttt{decode\_token}-ийн \texttt{jwt.\allowbreak{}get\_\allowbreak{}unverified\_\allowbreak{}claims(token)} мөрийг (\texttt{\#\ ←\ ЭМЗЭГ} тэмдэгтэй) солино. python-jose-ийн \texttt{jwt.\allowbreak{}decode(token,\ key,\ algorithms=\allowbreak{}None,\ options=\allowbreak{}None,\ audience=\allowbreak{}None,\ issuer=\allowbreak{}None,\ subject=\allowbreak{}None,\ access\_\allowbreak{}token=\allowbreak{}None)} нь \texttt{key}-д JWK Set (\texttt{\{"keys":\allowbreak{}\ {[}.\allowbreak{}.\allowbreak{}.\allowbreak{}{]}\}}) хүлээн авна (\href{https://pypi.org/project/python-jose/}{python-jose}, \texttt{help(jose.\allowbreak{}jwt.\allowbreak{}decode)}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ImportTok{import}\NormalTok{ time}
+\ImportTok{from}\NormalTok{ jose }\ImportTok{import}\NormalTok{ JWTError, jwt}
+
+\NormalTok{\_JWKS, \_JWKS\_AT }\OperatorTok{=} \VariableTok{None}\NormalTok{, }\FloatTok{0.0}
+
+\KeywordTok{def}\NormalTok{ \_jwks(force: }\BuiltInTok{bool} \OperatorTok{=} \VariableTok{False}\NormalTok{) }\OperatorTok{{-}\textgreater{}} \BuiltInTok{dict}\NormalTok{:}
+    \CommentTok{"""jwks\_uri{-}г discovery{-}гээс авна (OIDC Discovery), 5 минут кэшлэнэ."""}
+    \KeywordTok{global}\NormalTok{ \_JWKS, \_JWKS\_AT}
+    \ControlFlowTok{if}\NormalTok{ force }\KeywordTok{or}\NormalTok{ \_JWKS }\KeywordTok{is} \VariableTok{None} \KeywordTok{or}\NormalTok{ time.time() }\OperatorTok{{-}}\NormalTok{ \_JWKS\_AT }\OperatorTok{\textgreater{}} \DecValTok{300}\NormalTok{:}
+\NormalTok{        conf }\OperatorTok{=}\NormalTok{ httpx.get(}\SpecialStringTok{f"}\SpecialCharTok{\{}\NormalTok{OIDC\_ISSUER}\SpecialCharTok{\}}\SpecialStringTok{/.well{-}known/openid{-}configuration"}\NormalTok{, timeout}\OperatorTok{=}\DecValTok{10}\NormalTok{).json()}
+\NormalTok{        \_JWKS }\OperatorTok{=}\NormalTok{ httpx.get(conf[}\StringTok{"jwks\_uri"}\NormalTok{], timeout}\OperatorTok{=}\DecValTok{10}\NormalTok{).json()}
+\NormalTok{        \_JWKS\_AT }\OperatorTok{=}\NormalTok{ time.time()}
+    \ControlFlowTok{return}\NormalTok{ \_JWKS}
+
+\NormalTok{\_VERIFY }\OperatorTok{=} \BuiltInTok{dict}\NormalTok{(}
+\NormalTok{    algorithms}\OperatorTok{=}\NormalTok{[}\StringTok{"RS256"}\NormalTok{],              }\CommentTok{\# ← ЗААВАЛ: токены alg{-}д итгэхгүй}
+\NormalTok{    audience}\OperatorTok{=}\StringTok{"cnc302"}\NormalTok{,                 }\CommentTok{\# Dex{-}ийн client\_id}
+\NormalTok{    issuer}\OperatorTok{=}\NormalTok{OIDC\_ISSUER,                }\CommentTok{\# http://dex:5556/dex — яг таарах ёстой}
+\NormalTok{    options}\OperatorTok{=}\NormalTok{\{}\StringTok{"require\_exp"}\NormalTok{: }\VariableTok{True}\NormalTok{, }\StringTok{"require\_iss"}\NormalTok{: }\VariableTok{True}\NormalTok{, }\StringTok{"require\_aud"}\NormalTok{: }\VariableTok{True}\NormalTok{,}
+             \StringTok{"verify\_at\_hash"}\NormalTok{: }\VariableTok{False}\NormalTok{\}, }\CommentTok{\# доорх тайлбарыг үз}
+\NormalTok{)}
+
+\KeywordTok{def}\NormalTok{ decode\_token(token: }\BuiltInTok{str}\NormalTok{) }\OperatorTok{{-}\textgreater{}}\NormalTok{ Principal:}
+    \ControlFlowTok{try}\NormalTok{:}
+\NormalTok{        claims }\OperatorTok{=}\NormalTok{ jwt.decode(token, \_jwks(), }\OperatorTok{**}\NormalTok{\_VERIFY)}
+    \ControlFlowTok{except}\NormalTok{ JWTError:}
+        \CommentTok{\# Dex түлхүүрээ ээлжлэн солидог — шинэ kid байж магадгүй тул JWKS{-}ийг}
+        \CommentTok{\# НЭГ удаа шинэчилж дахин оролдоно. Хоёр дахь алдаа → 401.}
+\NormalTok{        claims }\OperatorTok{=}\NormalTok{ jwt.decode(token, \_jwks(force}\OperatorTok{=}\VariableTok{True}\NormalTok{), }\OperatorTok{**}\NormalTok{\_VERIFY)}
+\NormalTok{    roles }\OperatorTok{=}\NormalTok{ claims.get(}\StringTok{"groups"}\NormalTok{) }\KeywordTok{or}\NormalTok{ claims.get(}\StringTok{"roles"}\NormalTok{) }\KeywordTok{or}\NormalTok{ [}\StringTok{"viewer"}\NormalTok{]}
+\NormalTok{    ...}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{algorithms=\allowbreak{}{[}"RS256"{]}}-ийг заавал заа.} Заахгүй бол халдагч \texttt{alg:\ none} (гарын үсэггүй) эсвэл \texttt{alg:\ HS256} (нийтийн түлхүүрийг HMAC-ийн нууц болгон ашиглах) халдлага хийж болно. RFC 8725 §3.1: номын сан \emph{"MUST enable the caller to specify a supported set of algorithms and MUST NOT use any other algorithms"}.
+\item
+  \textbf{\texttt{require\_\allowbreak{}exp:\allowbreak{}\ True}} --- python-jose-ийн анхдагч \texttt{require\_\allowbreak{}exp:\allowbreak{}\ False}: \texttt{exp}-гүй токен ч хүлээн авагдана. \texttt{verify\_exp} нь анхдагчаар асаалттай, гэхдээ \texttt{exp} \textbf{байгаа} үед л шалгана.
+\item
+  \textbf{\texttt{verify\_\allowbreak{}at\_\allowbreak{}hash:\allowbreak{}\ False}} --- Dex-ийн ID токенд \texttt{at\_hash} (access token-ы hash) байж болно (\href{https://dexidp.io/docs/configuration/tokens/}{Dex --- Tokens}-ийн жишээнд бий). python-jose \texttt{at\_hash} байхад \texttt{access\_token=} дамжуулахыг шаарддаг, эс бөгөөс \emph{"No access\_token provided to compare against at\_hash claim"} алдаа өгнө (бид python-jose 3.5.0 дээр туршсан). Манай API зөвхөн ID токеныг Bearer болгон авдаг тул харьцуулах access token байхгүй --- энэ шалгалтыг ухамсартайгаар унтраана. Үлдсэн шалгалт (гарын үсэг, \texttt{iss}, \texttt{aud}, \texttt{exp}) хэвээр.
+\item
+  \textbf{\texttt{kid}} --- python-jose JWKS-ийн түлхүүрүүдийг нэг нэгээр туршина; \texttt{kid} зөвхөн түлхүүр солигдсоныг илрүүлэхэд (дээрх дахин татах логик) хэрэгтэй.
+\item
+  Алхам 2.4-ийн имэйлээс үүрэг гаргах мөрүүдийг \textbf{хадгал}.
+\item
+  \texttt{decode\_token}-ийг дуудаж буй газар \texttt{JWTError}-ийг барьж \textbf{401} буцааж байгаа эсэхийг шалга (эс бөгөөс 500 гарна).
+\end{itemize}
+
+\textbf{7.2 Introspection ба нийлмэл байдал} (санаатай эмзэг байдал Б). Strawberry-д бэлэн өргөтгөлүүд (\href{https://strawberry.rocks/docs/extensions/max-aliases-limiter}{Strawberry extensions}). \texttt{schema\ =\allowbreak{}\ strawberry.\allowbreak{}Schema(query=\allowbreak{}Query,\ mutation=\allowbreak{}Mutation)} мөрийг доорхоор соль:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ImportTok{import}\NormalTok{ os}
+\ImportTok{from}\NormalTok{ strawberry.extensions }\ImportTok{import}\NormalTok{ (DisableIntrospection, MaxAliasesLimiter,}
+\NormalTok{                                   MaxTokensLimiter, QueryDepthLimiter)}
+
+\NormalTok{exts }\OperatorTok{=}\NormalTok{ [QueryDepthLimiter(max\_depth}\OperatorTok{=}\DecValTok{6}\NormalTok{),        }\CommentTok{\# ГҮН}
+\NormalTok{        MaxAliasesLimiter(max\_alias\_count}\OperatorTok{=}\DecValTok{15}\NormalTok{),  }\CommentTok{\# ӨРГӨН — шалгалт №6{-}ийн 200 alias}
+\NormalTok{        MaxTokensLimiter(max\_token\_count}\OperatorTok{=}\DecValTok{1000}\NormalTok{)] }\CommentTok{\# баримтын нийт хэмжээ}
+\ControlFlowTok{if}\NormalTok{ os.environ.get(}\StringTok{"ENV"}\NormalTok{, }\StringTok{"production"}\NormalTok{) }\OperatorTok{==} \StringTok{"production"}\NormalTok{:}
+\NormalTok{    exts.append(DisableIntrospection())}
+\NormalTok{schema }\OperatorTok{=}\NormalTok{ strawberry.Schema(query}\OperatorTok{=}\NormalTok{Query, mutation}\OperatorTok{=}\NormalTok{Mutation, extensions}\OperatorTok{=}\NormalTok{exts)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\texttt{QueryDepthLimiter} нь \textbf{гүнийг} л хязгаарлана --- 200 alias нэг түвшинд байгаа тул түүнийг зогсоохгүй. Шалгалт №6-г \texttt{MaxAliasesLimiter} (эсвэл \texttt{MaxTokensLimiter}) хаана. Тайландаа энэ ялгааг бич. \texttt{DisableIntrospection} идэвхтэй бол GraphiQL-ийн Docs самбар ажиллахгүй --- хөгжүүлэлтэд \texttt{stack/\allowbreak{}docker-compose.\allowbreak{}yml}-ийн \texttt{graphql-api} орчинд \texttt{ENV:\ dev} нэм.
+\end{quote}
+
+\textbf{7.3 SQL мөр залгалт.} \texttt{Device.readings} дотор \texttt{self.name} шууд SQL-д залгагдаж байна. \texttt{self.name} нь бүртгэлээс ирдэг, харин бүртгэлийн \texttt{claim} нь дурын \texttt{device\_id} хүлээн авдаг (Лаб 2) --- тиймээс \texttt{x\textquotesingle{}\ OR\ \textquotesingle{}1\textquotesingle{}=\textquotesingle{}1} гэсэн нэртэй төхөөрөмж бүртгүүлж болно. Зөв засвар нь \textbf{параметржүүлсэн асуулга}: InfluxDB 3 \texttt{/\allowbreak{}api/\allowbreak{}v3/\allowbreak{}query\_\allowbreak{}sql} нь \texttt{params} объект хүлээн авч, \texttt{WHERE\ device\ =\allowbreak{}\ \$device} хэлбэрээр \textbf{зөвхөн WHERE-д} ашиглана (\href{https://docs.influxdata.com/influxdb3/core/query-data/sql/parameterized-queries/}{InfluxDB 3 --- Parameterized queries}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{json}\OperatorTok{=}\NormalTok{\{}\StringTok{"db"}\NormalTok{: INFLUX\_DB, }\StringTok{"q"}\NormalTok{: }\StringTok{"SELECT … FROM telemetry WHERE device = $device ORDER BY time DESC LIMIT 20"}\NormalTok{,}
+      \StringTok{"params"}\NormalTok{: \{}\StringTok{"device"}\NormalTok{: }\VariableTok{self}\NormalTok{.name\}, }\StringTok{"format"}\NormalTok{: }\StringTok{"json"}\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{LIMIT} нь WHERE биш тул параметрээр өгөх боломжгүй --- \texttt{int()}-ээр хөрвүүлж, \texttt{min(limit,\ 500)} хэвээр үлдээ. (\texttt{Query.device} нь Python дээр шүүдэг тул тарилгын гадаргуугүй --- яагаад болохыг тайланд бич.) Шалгалт №7 нь энэ засварыг автоматаар илрүүлдэггүй (үргэлж АНХААР) --- засварыг кодоор нотол. Алхам 4-ийн \texttt{deviceStats}-д ч ижил засвар.
+
+\textbf{7.4 Дахин барьж, дахин шалгах.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/stack }\KeywordTok{\&\&} \ExtensionTok{docker}\NormalTok{ compose {-}{-}profile app up {-}d {-}{-}build graphql{-}api }\KeywordTok{\&\&} \BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302}
+\FunctionTok{sleep}\NormalTok{ 10}
+\ExtensionTok{python}\NormalTok{ lab07/security\_tests.py {-}{-}api http://localhost:8000 }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}influx}\NormalTok{ http://localhost:8181 {-}{-}registry http://localhost:8090 }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}json}\NormalTok{ lab07/out/security{-}after.json }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ lab07/out/security{-}after.txt}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{✓\ Санаатай\ эмзэг\ байдал\ илрээгүй\ —\ засвар\ ажиллаж\ байна.\allowbreak{}}, Introspection ба нийлмэл байдлын мөрүүд ТЭНЦСЭН. 6.2-ын хуурамч токен одоо \textbf{401}.
+
+✗ Бүх бодит токен татгалзвал \texttt{aud}/\allowbreak\texttt{iss} таарахгүй байна: токеныг хостоос \texttt{localhost:5556}-аар авсан ч \texttt{iss} нь config-ийн \texttt{issuer:\allowbreak{}\ http:\allowbreak{}/\allowbreak{}/\allowbreak{}dex:\allowbreak{}5556/\allowbreak{}dex} байдаг тул \texttt{OIDC\_ISSUER} яг тэр утгатай байх ёстой; \texttt{aud} нь \texttt{client\_id} (\texttt{cnc302}). API-гийн логийг \texttt{docker\ compose\ -f\ stack/docker-compose.yml\ logs\ graphql-api\ \textbar{}\ tail\ -30}-аар хар.
+
+\textbf{7.5 RBAC-ыг бодитоор турш.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{for} \ExtensionTok{U}\NormalTok{ in viewer operator admin}\KeywordTok{;} \KeywordTok{do}
+  \BuiltInTok{echo} \StringTok{"── }\VariableTok{$U}\StringTok{ ──"}
+  \ExtensionTok{curl}\NormalTok{ {-}s {-}X POST localhost:8000/graphql {-}H }\StringTok{"Authorization: Bearer }\VariableTok{$(}\ExtensionTok{tok} \VariableTok{$U)}\StringTok{"} \KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}H} \StringTok{\textquotesingle{}Content{-}Type: application/json\textquotesingle{}} \KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}d} \StringTok{\textquotesingle{}\{"query":"mutation \{ sendCommand(device:\textbackslash{}"dev0003\textbackslash{}", command:\textbackslash{}"reboot\textbackslash{}") \}"\}\textquotesingle{}} \KeywordTok{|} \ExtensionTok{jq}\NormalTok{ {-}c}
+\KeywordTok{done}
+\end{Highlighting}
+\end{Shaded}
+
+✓ viewer → эрхийн алдаа; operator, admin → амжилттай.
+
+\textbf{7.6 Бүртгэлд шууд хандах} (Хүснэгт 7.7-ийн сүүлийн мөр):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{curl}\NormalTok{ {-}s {-}o /dev/null {-}w }\StringTok{\textquotesingle{}\%\{http\_code\}\textbackslash{}n\textquotesingle{}}\NormalTok{ localhost:8090/devices}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-7.7-rbac-ux43cux430ux442ux440ux438ux446}{%
+\subsubsection{Хүснэгт 7.7 --- RBAC матриц}\label{ux445ux4afux441ux43dux44dux433ux442-7.7-rbac-ux43cux430ux442ux440ux438ux446}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lllll@{}}
+\toprule
+Үйлдэл & viewer & operator & admin & Бодитоор туршсан үр дүн\tabularnewline
+\midrule
+\endhead
+\texttt{devices} жагсаах & ✓ & ✓ & ✓ &\tabularnewline
+\texttt{readings} унших & ✓ & ✓ & ✓ &\tabularnewline
+\texttt{sendCommand} & ✗ & ✓ & ✓ &\tabularnewline
+Төхөөрөмж үүсгэх / устгах & ✗ & ✗ & ✓ &\tabularnewline
+Бүртгэлд шууд хандах (:8090) & ? & ? & ? &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+Сүүлийн мөр нь \textbf{defence in depth}-ийн асуулт: RBAC зөвхөн GraphQL давхаргад л байгаа бол хэн ч :8090 руу шууд хандаж чадна.
+
+\hypertarget{ux430ux43bux445ux430ux43c-8-influxdb---without-auth-ux431ux430-zero-trust-10-ux43cux438ux43d-ux437ux43a}{%
+\subsection{\texorpdfstring{Алхам 8 --- InfluxDB \texttt{-\/-without-auth} ба Zero Trust (10 мин) {[}ЗК{]}}{Алхам 8 --- InfluxDB -\/-without-auth ба Zero Trust (10 мин) {[}ЗК{]}}}\label{ux430ux43bux445ux430ux43c-8-influxdb---without-auth-ux431ux430-zero-trust-10-ux43cux438ux43d-ux437ux43a}}
+
+Энэ курс эхнээс нь InfluxDB-г танилтгүй ажиллуулж ирсэн. Яагаад, ямар үнээр:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{curl}\NormalTok{ {-}s {-}X POST localhost:8181/api/v3/query\_sql {-}H }\StringTok{\textquotesingle{}Content{-}Type: application/json\textquotesingle{}} \KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}d} \StringTok{\textquotesingle{}\{"db":"cnc302","q":"SELECT count(*) FROM telemetry","format":"json"\}\textquotesingle{}} \KeywordTok{|} \ExtensionTok{jq}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Токенгүйгээр тоо буцаана --- \textbf{энэ бол асуудал}.
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-7.8-ux437ux430ux441ux432ux430ux440ux44bux43d-ux4e9ux43cux43dux4e9ux445ux434ux430ux440ux430ux430ux445-ux434ux4afux43d}{%
+\subsubsection{Хүснэгт 7.8 --- Засварын өмнөх/дараах дүн}\label{ux445ux4afux441ux43dux44dux433ux442-7.8-ux437ux430ux441ux432ux430ux440ux44bux43d-ux4e9ux43cux43dux4e9ux445ux434ux430ux440ux430ux430ux445-ux434ux4afux43d}}
+
+\texttt{security-before.\allowbreak{}json} ба \texttt{security-after.\allowbreak{}json}-оос: \texttt{jq\ \textquotesingle{}\{passed,\ warned,\ failed,\ deliberate\_criticals,\ infra\_criticals\}\textquotesingle{}\ lab07/out/security-*.json} (талбарын нэр өөр бол \texttt{jq\ \textquotesingle{}keys\textquotesingle{}}-ээр шалга).
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+& Өмнө (\texttt{security-before.\allowbreak{}json}) & Дараа (\texttt{security-after.\allowbreak{}json})\tabularnewline
+\midrule
+\endhead
+ТЭНЦСЭН & &\tabularnewline
+АНХААР & &\tabularnewline
+УНАСАН & &\tabularnewline
+\texttt{deliberate\_\allowbreak{}criticals} & \textbf{2} & \textbf{0}\tabularnewline
+\texttt{infra\_criticals} & &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\textbf{Тайландаа заавал хариул:} яагаад \texttt{-\/-without-auth} нь лабораторид зөвшөөрөгдөх, гэхдээ үйлдвэрлэлд болохгүй вэ? Zero Trust бол юуг шаардах байсан бэ --- гурав нэрлэ (жишээ: үйлчилгээ бүрт өөрийн таних тэмдэг, mTLS эсвэл токен, хамгийн бага эрхийн зарчим, хандалтын аудит лог).
+
+\hypertarget{ux430ux43bux445ux430ux43c-9-git-commit-5-ux43cux438ux43d}{%
+\subsection{Алхам 9 --- Git commit (5 мин)}\label{ux430ux43bux445ux430ux43c-9-git-commit-5-ux43cux438ux43d}}
+
+\textbf{9.1 Нэмэх.} \texttt{lab07/out/} нь \texttt{.gitignore}-д --- шалгалтын үр дүнг \textbf{зориуд} нэмнэ:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cp}\NormalTok{ docs/report{-}template.md lab07/report.md   \# тайлангаа бөглө: code lab07/report.md}
+\FunctionTok{git}\NormalTok{ add lab07/report.md lab07/graphql{-}api/}
+\FunctionTok{git}\NormalTok{ add {-}f lab07/out/security{-}*.json lab07/out/security{-}*.txt}
+\FunctionTok{git}\NormalTok{ status {-}{-}short}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{9.2 Нууц ороогүйг ЗААВАЛ шалга} --- хоёулаа \textbf{хоосон} байх ёстой:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ diff {-}{-}cached {-}{-}name{-}only }\KeywordTok{|} \FunctionTok{grep}\NormalTok{ {-}E }\StringTok{\textquotesingle{}\textbackslash{}.env$|\textbackslash{}.key$|devices\textbackslash{}.csv\textquotesingle{}}
+\FunctionTok{grep}\NormalTok{ {-}rln }\StringTok{\textquotesingle{}eyJ\textquotesingle{}}\NormalTok{ lab07/out/ lab07/report.md}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Юу ч хэвлэхгүй. ✗ JWT (\texttt{eyJ\ldots{}}) олдвол тэр файлаас токеныг устгаад дахин \texttt{git\ add}.
+
+\textbf{9.3 Commit ба push.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ commit {-}m }\StringTok{"Лаб 7: GraphQL давхарга, OIDC, хоёр эмзэг байдал засагдсан"}
+\FunctionTok{git}\NormalTok{ tag lab07{-}done}
+\FunctionTok{git}\NormalTok{ push }\KeywordTok{\&\&} \FunctionTok{git}\NormalTok{ push {-}{-}tags}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{ux445ux44fux43dux430ux43bux442ux44bux43d-ux430ux441ux443ux443ux43bux442ux443ux443ux434}{%
+\section{5. Хяналтын асуултууд}\label{ux445ux44fux43dux430ux43bux442ux44bux43d-ux430ux441ux443ux443ux43bux442ux443ux443ux434}}
+
+Хариулт бүр \textbf{хүснэгтээс тоо иш татсан} байх ёстой.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Хүснэгт 7.3-д 50 төхөөрөмж дээр REST ба GraphQL-ийн хугацааны ялгаа хэдэн мс байв? Сүлжээний RTT 200 мс байсан бол REST хэдэн секунд болох вэ (51 × RTT)? GraphQL хэд вэ?
+\item
+  Хүснэгт 7.4-т нэгтгэлийг InfluxDB дээр хийхэд хэдэн дахин хурдан байв, татсан мөрийн тоо хэдэн дахин багассан бэ? 30 хоногийн өгөгдөл дээр энэ харьцаа хэрхэн өөрчлөгдсөн бэ?
+\item
+  Хүснэгт 7.5-д polling ба WebSocket-ийн байтын ялгаа хэд байв? 1000 хэрэглэгчтэй үед polling серверт хэдэн хүсэлт/секунд өгөх вэ?
+\item
+  Хүснэгт 7.6-д \textbf{санаатай} эмзэг байдал хэд байв, \textbf{дэд бүтцийн} олдвор хэд байв? Эдгээрийг яагаад ялгаж дүгнэх шаардлагатай вэ? (Санамж: аль нь код засаж, аль нь тохиргоо засаж шийдэгддэг вэ.)
+\item
+  \texttt{algorithms=\allowbreak{}{[}"RS256"{]}}-ийг заахгүй бол ямар хоёр халдлага боломжтой болох вэ? \texttt{alg:\ none} ба \texttt{alg:\ HS256} халдлагыг тус тус тайлбарла.
+\item
+  Токеныг цуцлах (revoke) хэрхэн ажилладаг вэ? JWT нь \textbf{төлөвгүй} тул энэ яагаад хэцүү вэ? Лаб 2-ын сертификат цуцлалт (Хүснэгт 2.7) болон MQTT session цуцлалттай ямар төстэй вэ?
+\item
+  Хүснэгт 7.7-гийн сүүлийн мөр: \texttt{viewer} эрхтэй хэрэглэгч :8090 эсвэл :8181 руу шууд хандаж чадвал RBAC ямар утгатай вэ? Zero Trust-д үүнийг хэрхэн хаах вэ (Хүснэгт 7.8-ын гурван шаардлагыг иш тат)?
+\end{enumerate}
+
+\hypertarget{ux445ux4afux43bux44dux44dux43bux433ux44dux43d-ux4e9ux433ux4e9ux445-ux437ux4afux439ux43b}{%
+\section{6. Хүлээлгэн өгөх зүйл}\label{ux445ux4afux43bux44dux44dux43bux433ux44dux43d-ux4e9ux433ux4e9ux445-ux437ux4afux439ux43b}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+\#\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Зүйл\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Байрлал\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Тайлан (Хүснэгт 7.1--7.8 бөглөсөн)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{lab07/report.md} → PDF\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Шалгалтын өмнөх/дараах JSON\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{lab07/\allowbreak{}out/\allowbreak{}security-before.\allowbreak{}json}, \texttt{security-after.\allowbreak{}json}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+3\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{decode\_token} ба схемийн засвар (diff хэлбэрээр)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+тайлангийн хавсралт\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{deviceStats} ба WebSocket/subscription хэрэгжүүлэлт\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{lab07/\allowbreak{}graphql-api/\allowbreak{}main.\allowbreak{}py}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+5\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Git tag\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{lab07-done}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux4afux43dux44dux43bux433ux44dux44dux43dux438ux439-ux448ux430ux43bux433ux443ux443ux440-10-ux43eux43dux43eux43e}{%
+\section{7. Үнэлгээний шалгуур (10 оноо)}\label{ux4afux43dux44dux43bux433ux44dux44dux43dux438ux439-ux448ux430ux43bux433ux443ux443ux440-10-ux43eux43dux43eux43e}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}ll@{}}
+\toprule
+Шалгуур & Оноо\tabularnewline
+\midrule
+\endhead
+REST/GraphQL харьцуулалт хэмжигдэж, \texttt{deviceStats} хэрэгжсэн & 2\tabularnewline
+OIDC нэвтрэлт ажиллаж, үүргийн эх сурвалж шийдэгдсэн & 1\tabularnewline
+Хоёр санаатай эмзэг байдал олдож, \textbf{гараар} батлагдсан & 2\tabularnewline
+Засвар кодод хэрэгжиж, \texttt{security-after} дээр \texttt{deliberate\_\allowbreak{}criticals\ =\allowbreak{}\ 0} & 3\tabularnewline
+WebSocket / subscription ажиллаж, Хүснэгт 7.5 бөглөгдсөн & 1\tabularnewline
+RBAC матриц бодитоор туршсан, Zero Trust дүгнэлт үндэслэлтэй & 1\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\textbf{Автомат 0 оноо:} засварыг зөвхөн тайланд бичээд кодод хэрэгжүүлээгүй бол.
+
+\hypertarget{ux442ux4afux433ux44dux44dux43cux44dux43b-ux430ux43bux434ux430ux430}{%
+\section{8. Түгээмэл алдаа}\label{ux442ux4afux433ux44dux44dux43cux44dux43b-ux430ux43bux434ux430ux430}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Шинж\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Шалтгаан\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Шийдэл\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{graphql-api} эхлэхгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+build алдаа\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{docker\ compose\ logs\ graphql-api}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{\{\ devices\ \}} → эрх байхгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+токенгүй хүсэлт\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Алхам 2-оор токен ав\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Dex \texttt{password} grant татгалзана (\texttt{unsupported\_\allowbreak{}grant\_\allowbreak{}type})\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+grant идэвхгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{enablePasswordDB:\allowbreak{}\ true} + \texttt{oauth2.\allowbreak{}passwordConnector:\allowbreak{}\ local}; шаардлагатай бол \texttt{oauth2.\allowbreak{}grantTypes}-д \texttt{password}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Dex \texttt{invalid\_grant} / нууц үг буруу\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{config.yaml}-ийн bcrypt hash \texttt{cnc302}-той таарахгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+hash-ыг дахин үүсгэ (\texttt{htpasswd\ -bnBC\ 10\ ""\ cnc302\ \textbackslash{}\textbar{}\ tr\ -d\ \textquotesingle{}:\textbackslash{}n\textquotesingle{}}), \texttt{docker\ compose\ restart\ dex}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Засварын дараа бүх бодит токен 401: \texttt{No\ access\_\allowbreak{}token\ provided\ to\ compare\ against\ at\_\allowbreak{}hash\ claim}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+python-jose \texttt{at\_hash}-ыг шалгаж байна\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{options=\allowbreak{}\{"verify\_\allowbreak{}at\_\allowbreak{}hash":\allowbreak{}\ False\}} (Алхам 7.1)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Засварын дараа 401: \texttt{Invalid\ audience} / \texttt{Invalid\ issuer}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{audience}/\allowbreak\texttt{OIDC\_ISSUER} токентой таарахгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{aud} = \texttt{cnc302}, \texttt{iss} = \texttt{http:\allowbreak{}/\allowbreak{}/\allowbreak{}dex:\allowbreak{}5556/\allowbreak{}dex}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{whoami} үргэлж \texttt{viewer}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Dex статик хэрэглэгчид \texttt{groups} байхгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Алхам 2.3--2.4\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+JWKS татагдахгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{OIDC\_ISSUER} буруу\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+контейнер дотроос \texttt{http:\allowbreak{}/\allowbreak{}/\allowbreak{}dex:\allowbreak{}5556/\allowbreak{}dex} байх ёстой\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{readings} хоосон\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+{[}Pi{]} агент зогссон / гүүр тасарсан\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+{[}Pi{]} \texttt{make\ link} → \texttt{bridge/state\ 1}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Шалгалт "санаатай 0" гэнэ (засварын өмнө)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+API дахин баригдаагүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{up\ -d\ -\/\allowbreak{}-build\ graphql-api}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{No\ module\ named\ \textquotesingle{}httpx\textquotesingle{}} / \texttt{\textquotesingle{}websocket\textquotesingle{}}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+хамаарал суугаагүй / venv идэвхгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+§2.3\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{tok:\allowbreak{}\ command\ not\ found}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+шинэ цонхонд функц тодорхойлогдоогүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+§2.2-ын блок\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{readings} хоосон бүх төхөөрөмжид\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+симулятор зогссон\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+§2.5 (Ubuntu-2)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Засварын дараа API 500 буцаана\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{JWTError}-ийг барьж 401 болгоогүй, эсвэл синтаксийн алдаа\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{docker\ compose\ -f\ stack/\allowbreak{}docker-compose.\allowbreak{}yml\ logs\ graphql-api}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+GraphiQL-ийн Docs самбар алга болов\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{DisableIntrospection} идэвхтэй (зөв!)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+хөгжүүлэлтэд \texttt{ENV:\ dev} (Алхам 7.2)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+WebSocket: \texttt{Handshake\ status\ 404}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+endpoint нэмээгүй эсвэл дахин бариагүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Алхам 5.2, §4-ийн дахин барих команд\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux44dux445-ux441ux443ux440ux432ux430ux43bux436}{%
+\section{9. Эх сурвалж}\label{ux44dux445-ux441ux443ux440ux432ux430ux43bux436}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llll@{}}
+\toprule
+\begin{minipage}[b]{0.22\columnwidth}\raggedright
+\#\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Эх сурвалж\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Юуг баталгаажуулсан\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Хандсан\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://dexidp.io/docs/configuration/oauth2/}{Dex --- OAuth2}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{grantTypes} (анхдагч жагсаалтад \texttt{password} байхгүй), \texttt{passwordConnector} password grant-д заавал, \texttt{skipApprovalScreen}, password grant "not recommended"\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://dexidp.io/docs/connectors/local/}{Dex --- Local connector}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{enablePasswordDB}, \texttt{staticPasswords} талбарууд, \texttt{\textless{}issuer\textgreater{}/\allowbreak{}token}-оор password grant авах жишээ (Basic auth)\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+3\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://dexidp.io/docs/configuration/custom-scopes-claims-clients/}{Dex --- Scopes and Claims}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{openid\ email\ profile\ groups} scope, \texttt{groups} claim\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://dexidp.io/docs/configuration/tokens/}{Dex --- Tokens}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+ID токены бүтэц (\texttt{iss}, \texttt{aud}, \texttt{exp}, \texttt{at\_hash}), түлхүүрийн ээлжлэлт\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+5\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://openid.net/specs/openid-connect-core-1_0.html}{OpenID Connect Core 1.\allowbreak{}0 §3.\allowbreak{}1.\allowbreak{}3.\allowbreak{}7}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+ID токены шалгалтын дүрэм (\texttt{iss}, \texttt{aud}, гарын үсэг, \texttt{exp})\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+6\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://openid.net/specs/openid-connect-discovery-1_0.html}{OpenID Connect Discovery 1.\allowbreak{}0}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{jwks\_uri}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+7\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://www.rfc-editor.org/rfc/rfc7519}{RFC 7519 --- JWT}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{exp} claim\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+8\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://www.rfc-editor.org/rfc/rfc7515}{RFC 7515 --- JWS}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{kid} толгой --- hint\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+9\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://www.rfc-editor.org/rfc/rfc8725}{RFC 8725 --- JWT Best Current Practices}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+алгоритмын зөвшөөрөгдсөн жагсаалт\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+10\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://pypi.org/project/python-jose/}{python-jose (PyPI)} ба 3.5.0-ийн \texttt{jwt.decode} docstring\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{jwt.\allowbreak{}decode(token,\ key,\ algorithms,\ options,\ audience,\ issuer,\ subject,\ access\_\allowbreak{}token)}, JWK Set, \texttt{options}-ийн анхдагч утгууд, \texttt{at\_hash} шаардлага. (python-jose.readthedocs.io-ийн API хуудас хоосон --- 0.2.0)\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+11\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://strawberry.rocks/docs/extensions/query-depth-limiter}{Strawberry --- Query Depth Limiter} · \href{https://strawberry.rocks/docs/extensions/max-aliases-limiter}{Max Aliases Limiter} · \href{https://strawberry.rocks/docs/extensions/max-tokens-limiter}{Max Tokens Limiter} · \href{https://strawberry.rocks/docs/extensions/disable-introspection}{Disable Introspection}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+өргөтгөлийн нэр ба параметр\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+12\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://strawberry.rocks/docs/integrations/fastapi}{Strawberry --- FastAPI integration} · \href{https://strawberry.rocks/docs/general/subscriptions}{Subscriptions} · \href{https://strawberry.rocks/docs/types/resolvers}{Resolvers}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{GraphQLRouter}, \texttt{context\_getter}, \texttt{graphql-transport-ws}/\allowbreak\texttt{graphql-ws}, \texttt{strawberry.Info}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+13\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://fastapi.tiangolo.com/advanced/websockets/}{FastAPI --- WebSockets}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{@app.websocket}, \texttt{accept}/\allowbreak\texttt{send\_text}, \texttt{WebSocketDisconnect}, \texttt{Depends}/\allowbreak\texttt{Header}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+14\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.influxdata.com/influxdb3/core/query-data/execute-queries/influxdb-v3-api/}{InfluxDB 3 Core --- Query with the HTTP API}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{POST\ /\allowbreak{}api/\allowbreak{}v3/\allowbreak{}query\_\allowbreak{}sql} (\texttt{db}, \texttt{q}, \texttt{format}, \texttt{params})\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+15\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.influxdata.com/influxdb3/core/query-data/sql/parameterized-queries/}{InfluxDB 3 Core --- Parameterized SQL queries}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{\$name} параметр, зөвхөн WHERE-д\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+16\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.influxdata.com/influxdb3/core/reference/config-options/}{InfluxDB 3 Core --- Configuration options}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{-\/-without-auth}, \texttt{-\/\allowbreak{}-disable-authz} (health, ping, metrics)\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup

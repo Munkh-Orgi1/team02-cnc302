@@ -1,0 +1,1796 @@
+% Автоматаар үүсгэсэн — эх файл: lab02/README.md
+\chapter{Лаб 2 — Төхөөрөмжийн бүрэн амьдралын мөчлөг ба OTA}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}ll@{}}
+\toprule
+\endhead
+\textbf{7 хоног} & V\tabularnewline
+\textbf{Хугацаа} & 4 цаг\tabularnewline
+\textbf{Суралцахуйн үр дүн} & ҮД4 (аюулгүй төхөөрөмж, өгөгдлийн удирдлага)\tabularnewline
+\textbf{Үнэлгээ} & Бичгийн тайлан, 10 оноо\tabularnewline
+\textbf{Гол хэмжилт} & Бүртгэлийн хурд, OTA-гийн хугацаа ба амжилтын хувь\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux437ux43eux440ux438ux43bux433ux43e}{%
+\section{1. Зорилго}\label{ux437ux43eux440ux438ux43bux433ux43e}}
+
+Төхөөрөмжийн амьдралын мөчлөгийн \textbf{дөрвөн үе шатыг} өөрсдөө хэрэгжүүлж, хэмжинэ:
+
+\begin{verbatim}
+бүртгэл (provisioning) → таних тэмдэг (identity) → OTA шинэчлэлт → хүчингүй болгох (revocation)
+\end{verbatim}
+
+Худалдааны платформууд (ThingsBoard, AWS IoT, Azure IoT Hub) эдгээрийг \textbf{хар хайрцаг} болгож нуудаг. Энэ лабораторид та \texttt{lab02/\allowbreak{}registry/\allowbreak{}app.\allowbreak{}py} (≈500 мөр) ба \texttt{lab02/\allowbreak{}ota\_\allowbreak{}agent.\allowbreak{}py} (≈270 мөр) хоёрыг \textbf{уншиж, ажиллуулж, эвдэж} протоколыг ил харна.
+
+\begin{quote}
+\textbf{Яагаад ThingsBoard биш вэ:} ThingsBoard-ын албан ёсны заавар хөгжүүлэлт/PoC-д хүртэл 4 GB RAM шаарддаг. Pi 3B-д нийт 1 GB (OS-д \textasciitilde925 MiB). Гэхдээ илүү чухал шалтгаан бий --- та энэ хичээлээр \emph{платформ ашиглагч} биш \emph{платформ зохиогч} болох ёстой. Лабораторийн эцэст сонголтот харьцуулалт хийнэ (§4, Алхам 8).
+\end{quote}
+
+\hypertarget{ux443ux440ux44cux434ux447ux438ux43bux441ux430ux43d-ux43dux4e9ux445ux446ux4e9ux43b-ux431ux430-ux431ux44dux43bux442ux433ux44dux43b-15-ux43cux438ux43d}{%
+\section{2. Урьдчилсан нөхцөл ба бэлтгэл (15 мин)}\label{ux443ux440ux44cux434ux447ux438ux43bux441ux430ux43d-ux43dux4e9ux445ux446ux4e9ux43b-ux431ux430-ux431ux44dux43bux442ux433ux44dux43b-15-ux43cux438ux43d}}
+
+\begin{itemize}
+\tightlist
+\item
+  Лаб 1 дууссан, \texttt{lab01-done} tag тавигдсан.
+\item
+  Бие даалт IV: X.509 сертификатын гинжин хэлхээ (CA → төхөөрөмж) уншсан.
+\end{itemize}
+
+\begin{quote}
+☞ \textbf{Алхмуудыг дарааллаар нь хий.} Алхам бүрийн төгсгөлд ✓ \textbf{Шалгах} хэсэг бий. Үр дүн нь таарахгүй бол \textbf{цааш бүү яв} --- ✗ мөр эсвэл §8-аас шалтгааныг ол. Лаб 2-ын алхмууд бие биеэсээ хамаардаг: Алхам 0-гүй бол Алхам 1, 7 ажиллахгүй; Алхам 3-гүй бол Алхам 4-ийн сертификат алга.
+\end{quote}
+
+\hypertarget{ux442ux435ux440ux43cux438ux43dux430ux43bux443ux443ux434}{%
+\subsection{2.1 Терминалууд}\label{ux442ux435ux440ux43cux438ux43dux430ux43bux443ux443ux434}}
+
+Лаб 1-ийн адил \textbf{нэрлэсэн} терминалуудыг нээнэ (Windows Terminal-ын таб дээр баруун товч → \textbf{Rename tab}):
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+Цонх & Хаана & Хэрхэн нээх\tabularnewline
+\midrule
+\endhead
+\textbf{{[}Pi-1{]}} & Raspberry Pi & PowerShell таб → \texttt{ssh\ pi}\tabularnewline
+\textbf{{[}Pi-2{]}} & Raspberry Pi & шинэ PowerShell таб → \texttt{ssh\ pi}\tabularnewline
+\textbf{{[}ЗК · Ubuntu-1{]}} & Зөөврийн компьютер (WSL) & Terminal-ын \texttt{▼} → \textbf{Ubuntu}\tabularnewline
+\textbf{{[}ЗК · Ubuntu-2{]}} & Зөөврийн компьютер (WSL) & дахин \texttt{▼} → \textbf{Ubuntu}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux4e9ux4e9ux440ux438ux439ux43d-ux443ux442ux433ux443ux443ux434}{%
+\subsection{2.2 Өөрийн утгууд}\label{ux4e9ux4e9ux440ux438ux439ux43d-ux443ux442ux433ux443ux443ux434}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Хувьсагч\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Утга\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Хаанаас\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{\textless{}NN\textgreater{}}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+багийн дугаар, жишээ \texttt{07}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+багш\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{\textless{}LAPTOP\_\allowbreak{}IP\textgreater{}}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+жишээ \texttt{192.168.1.100}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{{[}ЗК · PowerShell{]}} \texttt{ipconfig} → Wi-Fi/Ethernet-ийн IPv4\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{\textless{}PI\_\allowbreak{}IP\textgreater{}}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+жишээ \texttt{192.168.1.57}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{{[}Pi-1{]}} \texttt{hostname\ -I} → эхний хаяг\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+Энэ лабд таны Pi-гийн \textbf{төхөөрөмжийн нэр} нь \texttt{pi3b-team\textless{}NN\textgreater{}} (Pi-гийн \texttt{edge/.env}-ийн \texttt{DEVICE\_ID}). Командуудад үүнийг \texttt{\$DEV} хувьсагчаар бичсэн --- доорх 2.3-т нэг удаа тохируулна.
+
+\hypertarget{ux43eux440ux447ux43dux43eux43e-ux431ux44dux43bux442ux433ux44dux445-ux446ux43eux43dux445-ux43dux44dux44dux445-ux431ux4afux440ux442-ux430ux436ux438ux43bux43bux443ux443ux43bux43dux430}{%
+\subsection{\texorpdfstring{2.3 Орчноо бэлтгэх --- \textbf{цонх нээх бүрт} ажиллуулна}{2.3 Орчноо бэлтгэх --- цонх нээх бүрт ажиллуулна}}\label{ux43eux440ux447ux43dux43eux43e-ux431ux44dux43bux442ux433ux44dux445-ux446ux43eux43dux445-ux43dux44dux44dux445-ux431ux4afux440ux442-ux430ux436ux438ux43bux43bux443ux443ux43bux43dux430}}
+
+Доорх блокийг \textbf{Ubuntu цонх бүрт} (Ubuntu-1, Ubuntu-2) нээсний дараа нэг удаа буулга. \texttt{\textless{}NN\textgreater{}}-ийг өөрийн дугаараар соль:
+
+\textbf{{[}ЗК · Ubuntu-1{]}} ба \textbf{{[}ЗК · Ubuntu-2{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302 }\KeywordTok{\&\&} \BuiltInTok{source}\NormalTok{ .venv/bin/activate}
+\BuiltInTok{export} \VariableTok{DEV=}\NormalTok{pi3b{-}team}\OperatorTok{\textless{}}\ExtensionTok{NN}\OperatorTok{\textgreater{}}
+\BuiltInTok{export} \VariableTok{EMQX\_API\_KEY=$(}\FunctionTok{grep} \StringTok{\textquotesingle{}\^{}EMQX\_API\_KEY=\textquotesingle{}}\NormalTok{ stack/.env }\KeywordTok{|} \FunctionTok{cut}\NormalTok{ {-}d= {-}f2}\VariableTok{)}
+\BuiltInTok{export} \VariableTok{EMQX\_API\_SECRET=$(}\FunctionTok{grep} \StringTok{\textquotesingle{}\^{}EMQX\_API\_SECRET=\textquotesingle{}}\NormalTok{ stack/.env }\KeywordTok{|} \FunctionTok{cut}\NormalTok{ {-}d= {-}f2}\VariableTok{)}
+\BuiltInTok{echo} \StringTok{"DEV=}\VariableTok{$DEV}\StringTok{  API\_KEY=}\VariableTok{$\{EMQX\_API\_KEY:{-}}\NormalTok{\textless{}хоосон — Алхам 0{-}д бөглөнө\textgreater{}}\VariableTok{\}}\StringTok{"}
+\end{Highlighting}
+\end{Shaded}
+
+Доорх блокийг \textbf{Pi цонх бүрт} (Pi-1, Pi-2) нээсний дараа нэг удаа буулга:
+
+\textbf{{[}Pi-1{]}} ба \textbf{{[}Pi-2{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302}
+\VariableTok{PY=}\NormalTok{\textasciitilde{}/cnc302/edge/.venv/bin/python}
+\BuiltInTok{export} \VariableTok{CLOUD\_HOST=$(}\FunctionTok{grep} \StringTok{\textquotesingle{}\^{}CLOUD\_HOST=\textquotesingle{}}\NormalTok{ edge/.env }\KeywordTok{|} \FunctionTok{cut}\NormalTok{ {-}d= {-}f2}\VariableTok{)}
+\BuiltInTok{export} \VariableTok{DEV=$(}\FunctionTok{grep} \StringTok{\textquotesingle{}\^{}DEVICE\_ID=\textquotesingle{}}\NormalTok{ edge/.env }\KeywordTok{|} \FunctionTok{cut}\NormalTok{ {-}d= {-}f2}\VariableTok{)}
+\BuiltInTok{echo} \StringTok{"үүл=}\VariableTok{$CLOUD\_HOST}\StringTok{  төхөөрөмж=}\VariableTok{$DEV}\StringTok{"}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Pi дээр \texttt{үүл=\allowbreak{}192.\allowbreak{}168.\allowbreak{}1.\allowbreak{}100\ \ төхөөрөмж=\allowbreak{}pi3b-team07} (өөрийн утгаар). Ubuntu дээрх \texttt{DEV} нь Pi-гийнхтай \textbf{яг ижил} байх ёстой.
+
+\begin{quote}
+⚠ Pi дээр Python скриптийг \textbf{\texttt{python3}-аар биш, \texttt{\$PY}-аар} ажиллуулна: \texttt{paho-mqtt} зөвхөн ирмэгийн venv-д суусан.
+\end{quote}
+
+\hypertarget{ux448ux438ux43dux44d-ux445ux430ux43cux430ux430ux440ux430ux43b-ux441ux443ux443ux43bux433ux430ux445-ux43dux44dux433-ux443ux434ux430ux430}{%
+\subsection{2.4 Шинэ хамаарал суулгах (нэг удаа)}\label{ux448ux438ux43dux44d-ux445ux430ux43cux430ux430ux440ux430ux43b-ux441ux443ux443ux43bux433ux430ux445-ux43dux44dux433-ux443ux434ux430ux430}}
+
+\texttt{lab02/\allowbreak{}provision.\allowbreak{}py} нь \texttt{httpx} санг ашигладаг. Энэ хувилбарт \texttt{tools/\allowbreak{}requirements.\allowbreak{}txt}-д нэмэгдсэн тул дахин суулгана:
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ pull}
+\ExtensionTok{pip}\NormalTok{ install {-}r tools/requirements.txt}
+\ExtensionTok{python}\NormalTok{ {-}c }\StringTok{"import httpx, paho.mqtt; print(\textquotesingle{}OK\textquotesingle{})"}
+\FunctionTok{sudo}\NormalTok{ apt install {-}y jq openssl}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{OK}. ✗ \texttt{ModuleNotFoundError:\ No\ module\ named\ \textquotesingle{}httpx\textquotesingle{}} → venv идэвхгүй байна (\texttt{source\ .\allowbreak{}venv/\allowbreak{}bin/\allowbreak{}activate}).
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ pull}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{ux443ux440ux44cux434ux447ux438ux43bux441ux430ux43d-ux448ux430ux43bux433ux430ux43bux442}{%
+\subsection{2.5 Урьдчилсан шалгалт}\label{ux443ux440ux44cux434ux447ux438ux43bux441ux430ux43d-ux448ux430ux43bux433ux430ux43bux442}}
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/stack }\KeywordTok{\&\&} \FunctionTok{make}\NormalTok{ up }\KeywordTok{\&\&} \FunctionTok{make}\NormalTok{ health}
+\ExtensionTok{curl}\NormalTok{ {-}s localhost:8090/health }\KeywordTok{|} \ExtensionTok{jq}
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{make\ health} дөрвөн мөр \texttt{200}; бүртгэлийн үйлчилгээ \texttt{\{"ok":\allowbreak{}\ true,\ "devices":\allowbreak{}\ \ldots{},\ "mqtt":\allowbreak{}\ true\}} буцаана.
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/edge }\KeywordTok{\&\&} \FunctionTok{make}\NormalTok{ up}
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{{[}Pi-2{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/edge }\KeywordTok{\&\&} \FunctionTok{make}\NormalTok{ link}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{\ldots{}/\allowbreak{}bridge/\allowbreak{}state\ 1}. \texttt{Ctrl\ +\ C}-ээр зогсооно. ✗ \texttt{0} → \texttt{docs/\allowbreak{}troubleshooting.\allowbreak{}md} §1.
+
+\hypertarget{ux433ux430ux440ux430ux43bux442ux44bux43d-ux43bux43eux433}{%
+\subsection{2.6 Гаралтын лог}\label{ux433ux430ux440ux430ux43bux442ux44bux43d-ux43bux43eux433}}
+
+Лаб 2-ын гаралт \texttt{lab02/out/}-д хадгалагдана (Pi ба компьютер хоёуланд). Энэ хавтас \textbf{нууц үг агуулдаг} тул \texttt{.gitignore}-д байгаа --- тайланд хэрэгтэй \texttt{.log} файлуудыг л Алхам 9-д \texttt{-f}-ээр зориуд нэмнэ.
+
+\hypertarget{ux43eux43dux43eux43bux44bux43d-ux441ux430ux43dux443ux443ux43bux433ux430}{%
+\section{3. Онолын сануулга}\label{ux43eux43dux43eux43bux44bux43d-ux441ux430ux43dux443ux443ux43bux433ux430}}
+
+\hypertarget{bulk-vs-jit-ux445ux43eux451ux440-ux437ux430ux433ux432ux430ux440ux44bux43d-ux441ux43eux43bux438ux43bux446ux43eux43e}{%
+\subsection{Bulk vs JIT --- хоёр загварын солилцоо}\label{bulk-vs-jit-ux445ux43eux451ux440-ux437ux430ux433ux432ux430ux440ux44bux43d-ux441ux43eux43bux438ux43bux446ux43eux43e}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+\textbf{Bulk (бөөнөөр)}\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+\textbf{JIT (яг цагт нь)}\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Хэзээ бүртгэнэ\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+үйлдвэрээс гарахаас өмнө\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+төхөөрөмж анх залгагдахад\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Нэвтрэлт хаанаас\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+урьдчилан үүсгэж бүтээгдэхүүнд суулгана\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+төхөөрөмж өөрөө гуйна\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Давуу тал\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+хяналттай, аудит хийхэд амархан\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+ашиглагдаагүй бүртгэл үлдэхгүй\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Сул тал\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+10 000 бүртгэлээс 3 000 нь хэзээ ч ашиглагдахгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{хэн болохыг батлах} асуудал хурцаар тавигдана\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Хэзээ хэрэглэх\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+хаалттай флот, тодорхой тоо\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+нээлттэй тархалт, тодорхойгүй тоо\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+JIT-ийн гол эрсдэл: баталгаагүй бол \textbf{хэн ч} \texttt{device\_id} сонгоод флотод нэвтэрч болно. Шийдэл нь үйлдвэрт суусан X.509 сертификат --- үүнийг Алхам 3-т хийнэ.
+
+\hypertarget{ux442ux430ux43dux438ux445-ux442ux44dux43cux434ux433ux438ux439ux43d-ux433ux443ux440ux432ux430ux43d-ux442ux4afux432ux448ux438ux43d}{%
+\subsection{Таних тэмдгийн гурван түвшин}\label{ux442ux430ux43dux438ux445-ux442ux44dux43cux434ux433ux438ux439ux43d-ux433ux443ux440ux432ux430ux43d-ux442ux4afux432ux448ux438ux43d}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llll@{}}
+\toprule
+Түвшин & Механизм & Хулгайлагдвал & Хэрэглээ\tabularnewline
+\midrule
+\endhead
+1 & нэр/нууц үг & бүх флот эрсдэлд & зөвхөн лаборатори\tabularnewline
+2 & төхөөрөмж тус бүрийн токен & нэг төхөөрөмж & дунд зэрэг\tabularnewline
+3 & \textbf{X.509 + mTLS} & нэг төхөөрөмж, CRL-ээр хаана & үйлдвэрлэл\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ota-ux433ux438ux439ux43d-ux43fux440ux43eux442ux43eux43aux43eux43b-cnc302-ux445ux443ux432ux438ux43bux431ux430ux440}{%
+\subsection{OTA-гийн протокол --- CNC302 хувилбар}\label{ota-ux433ux438ux439ux43d-ux43fux440ux43eux442ux43eux43aux43eux43b-cnc302-ux445ux443ux432ux438ux43bux431ux430ux440}}
+
+\begin{verbatim}
+сервер → төхөөрөмж   .../ota/offer     {fw_id, version, size, sha256, chunk_size, chunks}
+төхөөрөмж → сервер   .../ota/request   {fw_id, chunk: N}
+сервер → төхөөрөмж   .../ota/chunk/N   <хоёртын 4 KiB>
+төхөөрөмж → сервер   .../ota/state     {state, progress, error}
+\end{verbatim}
+
+\begin{figure}
+\centering
+\includegraphics{figures/fig-ota-states.pdf}
+\caption{Зураг 2.1 --- OTA-гийн төлөвийн машин ба MQTT мессежийн дараалал (offer → request → chunk/N → state)}
+\end{figure}
+
+Төлөвийн дараалал:
+
+\begin{verbatim}
+DOWNLOADING → DOWNLOADED → VERIFIED → UPDATING → UPDATED
+                               ↓            ↓
+                            FAILED     ROLLED_BACK
+\end{verbatim}
+
+\textbf{Гурван зүйл заавал байх ёстой}, эс бөгөөс OTA нь тоосго үйлдвэрлэх машин болно:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Шалгах (checksum).} Татсан файл эвдэрсэн эсэхийг суулгахаас ӨМНӨ шалгана.
+\item
+  \textbf{Буцаах (rollback).} Шинэ хувилбар ачаалагдахгүй бол хуучинд буцна. Тиймээс A/B хуваалт эсвэл нөөц хуулбар хэрэгтэй.
+\item
+  \textbf{Canary.} 5 000 төхөөрөмжийг нэг дор шинэчилж эвдвэл засах арга байхгүй. Эхлээд 5--20\%-д, амжилттай бол бусдад.
+\end{enumerate}
+
+\hypertarget{ux430ux43bux445ux43cux443ux443ux434}{%
+\section{4. Алхмууд}\label{ux430ux43bux445ux43cux443ux443ux434}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lllll@{}}
+\toprule
+Алхам & Хаана & Юу хийх & Мин & Хүснэгт\tabularnewline
+\midrule
+\endhead
+0 & {[}ЗК{]} & EMQX API түлхүүр ба authenticator & 15 & ---\tabularnewline
+1 & {[}ЗК{]} & Bulk бүртгэл & 30 & 2.1\tabularnewline
+2 & {[}ЗК{]} & JIT бүртгэл ба эмзэг байдал & 20 & 2.2\tabularnewline
+3 & {[}ЗК{]}{[}Pi{]} & X.509 ба mTLS & 50 & 2.3\tabularnewline
+4 & {[}ЗК{]}{[}Pi{]} & OTA --- хэвийн зам & 35 & 2.4\tabularnewline
+5 & {[}ЗК{]}{[}Pi{]} & OTA --- эвдрэлийн гурван хувилбар & 40 & 2.5\tabularnewline
+6 & {[}ЗК{]} & Canary тараалт & 35 & 2.6\tabularnewline
+7 & {[}ЗК{]} & Хүчингүй болгох & 25 & 2.7\tabularnewline
+8 & {[}ЗК{]} & (сонголтот) ThingsBoard & 25 & 2.8\tabularnewline
+9 & {[}ЗК{]}{[}Pi{]} & Гаралт цуглуулж, Git & 15 & ---\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux430ux43bux445ux430ux43c-0-emqx-rest-api-ux442ux4afux43bux445ux4afux4afux440-ux431ux430-authenticator-15-ux43cux438ux43d-ux437ux43a}{%
+\subsection{Алхам 0 --- EMQX REST API түлхүүр ба authenticator (15 мин) {[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-0-emqx-rest-api-ux442ux4afux43bux445ux4afux4afux440-ux431ux430-authenticator-15-ux43cux438ux43d-ux437ux43a}}
+
+\texttt{registry} нь EMQX-ийн REST API-г (\texttt{/api/v5}) дуудаж төхөөрөмж бүрд MQTT нэвтрэлт үүсгэнэ. REST API нь \textbf{самбарын admin нууц үгийг хүлээн авдаггүй} (EMQX 5.0-оос хойш) --- зөвхөн API key / secret key-г HTTP Basic нэвтрэлтээр хүлээн авна.
+
+\textbf{0.1 API түлхүүр үүсгэх.} Windows-ийн хөтчөөр:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  http://localhost:18083 → нэвтэр (\texttt{admin} / \texttt{stack/.env}-ийн \texttt{EMQX\_\allowbreak{}DASHBOARD\_\allowbreak{}PASSWORD}).
+\item
+  Зүүн цэс \textbf{System → API Key} → \textbf{+ Create}.
+\item
+  \textbf{Name}: \texttt{cnc302-registry}, \textbf{Expire At} хоосон → \textbf{Confirm}.
+\item
+  Гарч ирсэн цонхноос \textbf{API Key} ба \textbf{Secret Key}-г \textbf{тэр дор нь} хуулж Notepad-д түр хадгал. Secret Key \textbf{дахин харагдахгүй}.
+\end{enumerate}
+
+\textbf{0.2 \texttt{.env}-д бичих.}
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/stack}
+\FunctionTok{nano}\NormalTok{ .env}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{EMQX\_\allowbreak{}API\_\allowbreak{}KEY=\allowbreak{}} ба \texttt{EMQX\_\allowbreak{}API\_\allowbreak{}SECRET=\allowbreak{}} мөрийн \texttt{=}-ийн ард хуулсан утгаа буулга (хоосон зай, хашилтгүй). \texttt{Ctrl\ +\ O} → \texttt{Enter} → \texttt{Ctrl\ +\ X}.
+
+\textbf{0.3 \texttt{registry}-г шинэ утгатай нь дахин үүсгэж, шалгах.}
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose {-}{-}profile core up {-}d registry}
+\BuiltInTok{export} \VariableTok{EMQX\_API\_KEY=$(}\FunctionTok{grep} \StringTok{\textquotesingle{}\^{}EMQX\_API\_KEY=\textquotesingle{}}\NormalTok{ .env }\KeywordTok{|} \FunctionTok{cut}\NormalTok{ {-}d= {-}f2}\VariableTok{)}
+\BuiltInTok{export} \VariableTok{EMQX\_API\_SECRET=$(}\FunctionTok{grep} \StringTok{\textquotesingle{}\^{}EMQX\_API\_SECRET=\textquotesingle{}}\NormalTok{ .env }\KeywordTok{|} \FunctionTok{cut}\NormalTok{ {-}d= {-}f2}\VariableTok{)}
+\ExtensionTok{curl}\NormalTok{ {-}s {-}u }\StringTok{"}\VariableTok{$EMQX\_API\_KEY}\StringTok{:}\VariableTok{$EMQX\_API\_SECRET}\StringTok{"}\NormalTok{ localhost:18083/api/v5/nodes }\KeywordTok{|} \ExtensionTok{jq} \StringTok{\textquotesingle{}.[0].version\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{"5.8.6"}. ✗ \texttt{null} эсвэл \texttt{401} → түлхүүр буруу хуулагдсан; 0.1-ээс шинээр үүсгэ.
+
+\begin{quote}
+☞ Ubuntu-2 цонхонд ч §2.3-ын блокийг \textbf{дахин} буулга --- тэгвэл тэнд ч түлхүүр бэлэн болно.
+\end{quote}
+
+\textbf{0.4 Built-in database authenticator-ыг идэвхгүй байдлаар үүсгэх.} Үүсгээгүй бол хэрэглэгч нэмэх дуудлага \texttt{404\ Authenticator\ not\ found} буцаана. Идэвхгүй (\texttt{"enable":\ false}) үед ч хэрэглэгч нэмэх боломжтой; харин EMQX нээлттэй хэвээр үлдэж, гүүр ба бусад клиент тасрахгүй. Алхам 7-д л идэвхжүүлнэ. Блокийг \textbf{бүтнээр нь} буулга:
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{curl}\NormalTok{ {-}s {-}u }\StringTok{"}\VariableTok{$EMQX\_API\_KEY}\StringTok{:}\VariableTok{$EMQX\_API\_SECRET}\StringTok{"}\NormalTok{ {-}X POST localhost:18083/api/v5/authentication }\KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}H} \StringTok{\textquotesingle{}content{-}type: application/json\textquotesingle{}} \KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}d} \StringTok{\textquotesingle{}\{"mechanism":"password\_based","backend":"built\_in\_database",}
+\StringTok{       "user\_id\_type":"username",}
+\StringTok{       "password\_hash\_algorithm":\{"name":"sha256","salt\_position":"suffix"\},}
+\StringTok{       "enable":false\}\textquotesingle{}} \KeywordTok{|} \ExtensionTok{jq} \StringTok{\textquotesingle{}.id, .enable\textquotesingle{}}
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{"password\_\allowbreak{}based:\allowbreak{}built\_\allowbreak{}in\_\allowbreak{}database"} ба \texttt{false}. ✗ \texttt{ALREADY\_EXISTS} --- өмнө нь үүсгэсэн, зүгээр.
+
+\begin{quote}
+⚠ EMQX-ийн баримтаар authenticator идэвхтэй үед нэвтрэлтийн мэдээлэл нь олдоогүй клиент (сүүлийн authenticator дээр) \textbf{татгалзагдана} --- нэр/нууц үггүй бүх клиент ч мөн адил. Иймээс authenticator-ыг зөвхөн Алхам 7-д богино хугацаанд асаана.
+
+Албан ёсны баримт: \href{https://docs.emqx.com/en/emqx/v5.8/guides/api.html}{EMQX REST API} · \href{https://docs.emqx.com/en/emqx/v5.8/guides/api-keys.html}{API Keys} · \href{https://docs.emqx.com/en/emqx/v5.8/guides/access-control/authn/authn.html}{Authentication} · \href{https://docs.emqx.com/en/emqx/v5.8/guides/access-control/authn/mnesia.html}{Built-in Database}
+\end{quote}
+
+\hypertarget{ux430ux43bux445ux430ux43c-1-bulk-ux431ux4afux440ux442ux433ux44dux43b-ux431ux430-ux445ux443ux440ux434ux43dux44b-ux445ux44dux43cux436ux438ux43bux442-30-ux43cux438ux43d-ux437ux43a}{%
+\subsection{Алхам 1 --- Bulk бүртгэл ба хурдны хэмжилт (30 мин) {[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-1-bulk-ux431ux4afux440ux442ux433ux44dux43b-ux431ux430-ux445ux443ux440ux434ux43dux44b-ux445ux44dux43cux436ux438ux43bux442-30-ux43cux438ux43d-ux437ux43a}}
+
+\textbf{1.1 Гурван хэмжээгээр бүртгэх.} Мөр бүрийг тус тусад нь ажиллуулж, \texttt{ХЭМЖИЛТ\ (тайланд\ бич)} мөрийг хүснэгтэд бич:
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/lab02}
+\ExtensionTok{python}\NormalTok{ provision.py bulk {-}{-}count 10               {-}{-}out out/devices.csv }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ out/01{-}bulk{-}10.log}
+\ExtensionTok{python}\NormalTok{ provision.py bulk {-}{-}count 100 {-}{-}prefix b100 {-}{-}out out/b100.csv   }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ out/01{-}bulk{-}100.log}
+\ExtensionTok{python}\NormalTok{ provision.py bulk {-}{-}count 500 {-}{-}prefix b500 {-}{-}out out/b500.csv   }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ out/01{-}bulk{-}500.log}
+\ExtensionTok{python}\NormalTok{ provision.py list {-}{-}limit 10}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Мөр бүр \texttt{✓\ N\ төхөөрөмж,\ X.\allowbreak{}XX\ сек\ (Y.\allowbreak{}Y\ мс/\allowbreak{}төхөөрөмж)} хэвлэнэ; \texttt{list} нь \texttt{dev0001\ \ldots{}}-ээс эхэлсэн жагсаалт өгнө.
+
+\textbf{1.2 EMQX-д хэрэглэгч үүссэн эсэхийг шалгах.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{head}\NormalTok{ {-}3 out/devices.csv}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Сүүлийн багана (\texttt{emqx}) нь \texttt{created}. ✗ \texttt{skipped} → Алхам 0.2--0.3 (API key хоосон); \texttt{error\ 404} → Алхам 0.4 хийгдээгүй.
+
+\textbf{1.3 Нууц файл Git-д орохгүйг батлах.} \texttt{out/devices.csv} нь нууц үг агуулна:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ check{-}ignore {-}v out/devices.csv}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{.\allowbreak{}gitignore:\allowbreak{}\ldots{}:\allowbreak{}lab02/\allowbreak{}out/\allowbreak{}*\ \ lab02/\allowbreak{}out/\allowbreak{}devices.\allowbreak{}csv} хэлбэрийн мөр буцаана. \textbf{Юу ч хэвлэхгүй бол} багшид хандана.
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-2.1-bulk-ux431ux4afux440ux442ux433ux44dux43bux438ux439ux43d-ux445ux443ux440ux434}{%
+\subsubsection{Хүснэгт 2.1 --- Bulk бүртгэлийн хурд}\label{ux445ux4afux441ux43dux44dux433ux442-2.1-bulk-ux431ux4afux440ux442ux433ux44dux43bux438ux439ux43d-ux445ux443ux440ux434}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llll@{}}
+\toprule
+Төхөөрөмжийн тоо & Нийт хугацаа (сек) & мс/төхөөрөмж & Тэмдэглэл\tabularnewline
+\midrule
+\endhead
+10 & & &\tabularnewline
+100 & & &\tabularnewline
+500 & & &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\begin{quote}
+Хугацаа \textbf{шугаман} өсөж байна уу? Үгүй бол хаана бөглөрч байна вэ? (Санамж: \texttt{app.py}-ийн \texttt{bulk()} бүх INSERT-ийг НЭГ transaction-д хийдэг, харин төхөөрөмж бүрд EMQX руу нэг HTTP дуудлага (\texttt{emqx\_\allowbreak{}add\_\allowbreak{}user}) явуулдаг.)
+
+\textbf{Нэмэлт туршилт:} \texttt{EMQX\_\allowbreak{}API\_\allowbreak{}KEY}-гүйгээр ажиллуулж харьцуул --- \texttt{stack/.env}-ийн утгыг түр хоосолж, \texttt{docker\ compose\ -\/\allowbreak{}-profile\ core\ up\ -d\ registry}, \texttt{python\ provision.\allowbreak{}py\ bulk\ -\/\allowbreak{}-count\ 100\ -\/\allowbreak{}-prefix\ nokey\ -\/\allowbreak{}-out\ out/\allowbreak{}nokey.\allowbreak{}csv}, дараа нь утгаа \textbf{буцааж} бичээд registry-г дахин үүсгэ.
+\end{quote}
+
+\hypertarget{ux430ux43bux445ux430ux43c-2-jit-ux431ux4afux440ux442ux433ux44dux43b-ux431ux430-ux442ux4afux4afux43dux438ux439-ux44dux43cux437ux44dux433-ux431ux430ux439ux434ux430ux43b-20-ux43cux438ux43d-ux437ux43a}{%
+\subsection{Алхам 2 --- JIT бүртгэл ба түүний эмзэг байдал (20 мин) {[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-2-jit-ux431ux4afux440ux442ux433ux44dux43b-ux431ux430-ux442ux4afux4afux43dux438ux439-ux44dux43cux437ux44dux433-ux431ux430ux439ux434ux430ux43b-20-ux43cux438ux43d-ux437ux43a}}
+
+\textbf{2.1 Өөрийн Pi-г JIT-ээр бүртгэх.} Хоёр дахь удаа юу болохыг ажигла:
+
+\textbf{{[}ЗК · Ubuntu-1{]}} (\texttt{\textasciitilde{}/cnc302/lab02})
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ provision.py jit {-}{-}device{-}id }\VariableTok{$DEV} \KeywordTok{|} \FunctionTok{tee}\NormalTok{ out/02{-}jit.log}
+\ExtensionTok{python}\NormalTok{ provision.py jit {-}{-}device{-}id }\VariableTok{$DEV} \KeywordTok{|} \FunctionTok{tee}\NormalTok{ {-}a out/02{-}jit.log}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Эхнийх нь \texttt{✓\ pi3b-team07\ \ нууц\ үг=\allowbreak{}\ldots{}\ \ (N\ мс)}. Хоёр дахь нь \textbf{ижил нууц үг} ба \texttt{тэмдэглэл:\allowbreak{}\ аль\ хэдийн\ бүртгэлтэй} буцаана. Энэ юу гэсэн үг вэ --- нэрийг нь мэдэх хэн ч нууц үгийг нь авч чадна гэсэн үг үү? Тайландаа бич.
+
+\textbf{2.2 Халдлагыг дуурайх.} Ямар ч нэр бичиж флотод нэвтэрч болохыг харуулна:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ provision.py jit {-}{-}device{-}id ямар{-}ч{-}нэр{-}бичиж{-}болно }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ {-}a out/02{-}jit.log}
+\ExtensionTok{python}\NormalTok{ provision.py list {-}{-}limit 20}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{ямар-ч-нэр-бичиж-болно} жагсаалтад \textbf{орсон} байна --- энэ бол эмзэг байдал.
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-2.2-bulk-vs-jit-ux445ux430ux440ux44cux446ux443ux443ux43bux430ux43bux442}{%
+\subsubsection{Хүснэгт 2.2 --- Bulk vs JIT харьцуулалт}\label{ux445ux4afux441ux43dux44dux433ux442-2.2-bulk-vs-jit-ux445ux430ux440ux44cux446ux443ux443ux43bux430ux43bux442}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llll@{}}
+\toprule
+Шалгуур & Bulk & JIT & Таны төслийн сонголт\tabularnewline
+\midrule
+\endhead
+Нэг төхөөрөмжийн хугацаа (мс) & & &\tabularnewline
+Урьдчилан хэдэн бүртгэл шаардлагатай & & &\tabularnewline
+Баталгаажуулалт байгаа юу & & &\tabularnewline
+Хүчингүй болгоход яах вэ & & &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux430ux43bux445ux430ux43c-3-x.509-ux442ux430ux43dux438ux445-ux442ux44dux43cux434ux44dux433-ux431ux430-mtls-50-ux43cux438ux43d-ux437ux43api}{%
+\subsection{Алхам 3 --- X.509 таних тэмдэг ба mTLS (50 мин) {[}ЗК{]}{[}Pi{]}}\label{ux430ux43bux445ux430ux43c-3-x.509-ux442ux430ux43dux438ux445-ux442ux44dux43cux434ux44dux433-ux431ux430-mtls-50-ux43cux438ux43d-ux437ux43api}}
+
+Өөрсдийн CA үүсгэж, төхөөрөмжид сертификат олгоно. Брокерийн (EMQX) сертификат нь \textbf{зөөврийн компьютерт} зориулагдана: клиент холбогдсон хаягаа сертификатын subjectAltName (SAN)-тай тулгадаг тул Pi-гаас холбогдох LAN IP (\texttt{\textless{}LAPTOP\_\allowbreak{}IP\textgreater{}}) SAN-д \textbf{заавал} орно.
+
+\textbf{3.1 CA, брокерийн ба төхөөрөмжийн сертификат үүсгэх.} \texttt{\textless{}LAPTOP\_\allowbreak{}IP\textgreater{}}-ийг өөрийн утгаар соль:
+
+\textbf{{[}ЗК · Ubuntu-1{]}} (\texttt{\textasciitilde{}/cnc302/lab02})
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{CLOUD\_HOST=}\OperatorTok{\textless{}}\ExtensionTok{LAPTOP\_IP}\OperatorTok{\textgreater{}}\NormalTok{ bash make\_certs.sh init}
+\FunctionTok{bash}\NormalTok{ make\_certs.sh device }\VariableTok{$DEV}
+\FunctionTok{bash}\NormalTok{ make\_certs.sh device dev0001}
+\FunctionTok{bash}\NormalTok{ make\_certs.sh list}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{init} нь \texttt{SAN:\allowbreak{}\ DNS:\allowbreak{}cnc302-cloud,\ DNS:\allowbreak{}localhost,\ DNS:\allowbreak{}emqx,\ IP:\allowbreak{}127.\allowbreak{}0.\allowbreak{}0.\allowbreak{}1,\ IP:\allowbreak{}\textless{}LAPTOP\_\allowbreak{}IP\textgreater{}} гэж хэвлэнэ. \texttt{list} нь \texttt{ca.crt}, \texttt{server.crt}, \texttt{\$DEV.crt}, \texttt{dev0001.crt}-ийг дуусах огноотой нь харуулна.
+
+✗ \texttt{⚠\ CLOUD\_\allowbreak{}HOST\ хоосон} → \texttt{CLOUD\_HOST=} хэсгийг мартсан: \texttt{CLOUD\_\allowbreak{}HOST=\allowbreak{}\textless{}LAPTOP\_\allowbreak{}IP\textgreater{}\ bash\ make\_\allowbreak{}certs.\allowbreak{}sh\ server}.
+
+\textbf{3.2 Гинжин хэлхээг батлах.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{openssl}\NormalTok{ verify {-}CAfile certs/ca.crt certs/server.crt certs/}\VariableTok{$DEV}\NormalTok{.crt}
+\ExtensionTok{openssl}\NormalTok{ x509 {-}in certs/server.crt {-}noout {-}ext subjectAltName}
+\ExtensionTok{openssl}\NormalTok{ x509 {-}in certs/}\VariableTok{$DEV}\NormalTok{.crt {-}noout {-}subject {-}dates {-}ext extendedKeyUsage}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Эхний команд хоёр мөр \texttt{:\ OK}; хоёр дахь нь \texttt{IP\ Address:\allowbreak{}\textless{}LAPTOP\_\allowbreak{}IP\textgreater{}} агуулна; гурав дахь нь \texttt{CN\ =\allowbreak{}\ pi3b-team07} ба \texttt{TLS\ Web\ Client\ Authentication}.
+
+\begin{quote}
+Албан ёсны баримт: \href{https://docs.openssl.org/3.0/man1/openssl-req/}{openssl-req} · \href{https://docs.openssl.org/3.0/man1/openssl-x509/}{openssl-x509} · \href{https://docs.openssl.org/3.0/man1/openssl-verify/}{openssl-verify} · \href{https://docs.openssl.org/3.0/man5/x509v3_config/}{x509v3\_\allowbreak{}config (subjectAltName, extendedKeyUsage)}
+\end{quote}
+
+\textbf{3.3 EMQX-д mTLS сонсогчийг асаах.} SSL сонсогч (8883) анхдагчаар \textbf{нэг талын} TLS: клиентийн сертификатыг шаарддаггүй. Хоёр талын (mTLS) болгохын тулд \texttt{ssl\_\allowbreak{}options.\allowbreak{}verify\ =\allowbreak{}\ verify\_\allowbreak{}peer} ба \texttt{ssl\_\allowbreak{}options.\allowbreak{}fail\_\allowbreak{}if\_\allowbreak{}no\_\allowbreak{}peer\_\allowbreak{}cert\ =\allowbreak{}\ true} хоёулаа хэрэгтэй. \texttt{stack/\allowbreak{}docker-compose.\allowbreak{}yml} эдгээрийг \texttt{EMQX\_\allowbreak{}LISTENERS\_\allowbreak{}\_\allowbreak{}SSL\_\allowbreak{}\_\allowbreak{}DEFAULT\_\allowbreak{}\_\allowbreak{}SSL\_\allowbreak{}OPTIONS\_\allowbreak{}\_\allowbreak{}\ldots{}} орчны хувьсагчаар (\texttt{.} → \texttt{\_\allowbreak{}\_\allowbreak{}}, угтвар \texttt{EMQX\_}) аль хэдийн тохируулсан; \texttt{EMQX\_\allowbreak{}TLS\_\allowbreak{}ENABLE} нь сонсогчийг асаана.
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/stack}
+\FunctionTok{cp}\NormalTok{ ../lab02/certs/}\DataTypeTok{\{ca.crt,server.crt,server.key\}}\NormalTok{ emqx/certs/}
+\FunctionTok{chmod}\NormalTok{ 644 emqx/certs/server.key}
+\FunctionTok{sed}\NormalTok{ {-}i }\StringTok{\textquotesingle{}s/\^{}EMQX\_TLS\_ENABLE=.*/EMQX\_TLS\_ENABLE=true/\textquotesingle{}}\NormalTok{ .env}
+\FunctionTok{grep} \StringTok{\textquotesingle{}\^{}EMQX\_TLS\_ENABLE\textquotesingle{}}\NormalTok{ .env}
+\ExtensionTok{docker}\NormalTok{ compose {-}{-}profile core up {-}d emqx}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{chmod\ 644} --- контейнер доторх \texttt{emqx} хэрэглэгч таны хувийн түлхүүрийг уншиж чадна (\textbf{зөвхөн лабораторид}; үйлдвэрлэлд файлын эзэмшигчийг тааруулна).
+\item
+  Орчны хувьсагч өөрчлөгдсөн тул \texttt{up\ -d\ emqx} контейнерийг \textbf{дахин үүсгэнэ} (≈30 сек).
+\end{itemize}
+
+\textbf{3.4 Сонсогч асаалттай, mTLS горимтой эсэхийг шалгах.} 30 секунд хүлээгээд:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose exec emqx emqx ctl listeners }\KeywordTok{|} \FunctionTok{grep}\NormalTok{ {-}A3 }\StringTok{\textquotesingle{}ssl:default\textquotesingle{}}
+\ExtensionTok{curl}\NormalTok{ {-}s {-}u }\StringTok{"}\VariableTok{$EMQX\_API\_KEY}\StringTok{:}\VariableTok{$EMQX\_API\_SECRET}\StringTok{"}\NormalTok{ localhost:18083/api/v5/listeners/ssl:default }\KeywordTok{\textbackslash{}}
+  \KeywordTok{|} \ExtensionTok{jq} \StringTok{\textquotesingle{}.ssl\_options | \{verify, fail\_if\_no\_peer\_cert\}\textquotesingle{}}
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/lab02}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{running\ :\ true} ба \texttt{\{"verify":\allowbreak{}"verify\_\allowbreak{}peer","fail\_\allowbreak{}if\_\allowbreak{}no\_\allowbreak{}peer\_\allowbreak{}cert":\allowbreak{}true\}}.
+
+✗ \texttt{running\ :\allowbreak{}\ false} эсвэл логт (\texttt{docker\ compose\ logs\ emqx\ \textbar{}\ tail\ -30}) \texttt{cert\_\allowbreak{}file\_\allowbreak{}not\_\allowbreak{}found} / \texttt{eacces} → 3.3-ын \texttt{cp} ба \texttt{chmod}-ыг шалга.
+
+\begin{quote}
+Албан ёсны баримт: \href{https://docs.emqx.com/en/emqx/v5.8/guides/network/emqx-mqtt-tls.html}{EMQX --- Enable SSL/\allowbreak{}TLS Connection} · \href{https://docs.emqx.com/en/emqx/v5.8/guides/configuration/configuration.html}{EMQX --- Configuration (environment variables)}
+\end{quote}
+
+\textbf{3.5 CA ба төхөөрөмжийн файлыг Pi руу хуулах.} Лаб 1-ийн Алхам 8.1-д SSH түлхүүрээ Ubuntu-д (\texttt{\textasciitilde{}/.ssh/cnc302}) хуулсан. \texttt{lab02/certs/} нь \texttt{.gitignore}-д байгаа тул Git-ээр \textbf{биш}, \texttt{scp}-ээр хуулна:
+
+\textbf{{[}ЗК · Ubuntu-1{]}} (\texttt{\textasciitilde{}/cnc302/lab02})
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{scp}\NormalTok{ {-}i \textasciitilde{}/.ssh/cnc302 certs/ca.crt certs/}\VariableTok{$DEV}\NormalTok{.crt certs/}\VariableTok{$DEV}\NormalTok{.key }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{cnc302@}\OperatorTok{\textless{}}\NormalTok{PI\_IP}\OperatorTok{\textgreater{}}\NormalTok{:cnc302/lab02/certs/}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Гурван файл \texttt{100\%} гэж хуулагдана.
+
+✗ \texttt{No\ such\ file\ or\ directory} (Pi талд) → Pi дээр \texttt{git\ pull} хийгээгүй эсвэл \texttt{\textasciitilde{}/cnc302/lab02/certs} алга: \textbf{{[}Pi-1{]}} \texttt{mkdir\ -p\ \textasciitilde{}/cnc302/lab02/certs}.
+
+\textbf{3.6 Сертификаттай холбогдох --- амжилттай байх ёстой.} \texttt{time} нь холбогдох хугацааг хэмжинэ (Хүснэгт 2.3-ын эхний мөр):
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/lab02}
+\BuiltInTok{time}\NormalTok{ mosquitto\_pub {-}h }\VariableTok{$CLOUD\_HOST}\NormalTok{ {-}p 8883 {-}d }\KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}{-}cafile}\NormalTok{ certs/ca.crt {-}{-}cert certs/}\VariableTok{$DEV}\NormalTok{.crt {-}{-}key certs/}\VariableTok{$DEV}\NormalTok{.key }\KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}t} \StringTok{"cnc302/shutis/mhts/lab/}\VariableTok{$DEV}\StringTok{/telemetry"}\NormalTok{ {-}m }\StringTok{\textquotesingle{}\{"tls":true\}\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{Client\ \ldots{}\ received\ CONNACK\ (0)} ба \texttt{real\ 0m0.XXXs}.
+
+✗ \texttt{host\ name\ verification\ failed} → SAN-д \texttt{CLOUD\_HOST} алга (3.1-ийн ✗). ✗ \texttt{certificate\ verify\ failed} + цагийн алдаа → \texttt{timedatectl\ status} (SETUP Б.6).
+
+Харьцуулахын тулд TLS-гүй 1883 порт руу:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{time}\NormalTok{ mosquitto\_pub {-}h }\VariableTok{$CLOUD\_HOST}\NormalTok{ {-}p 1883 {-}d {-}t }\StringTok{"cnc302/shutis/mhts/lab/}\VariableTok{$DEV}\StringTok{/telemetry"}\NormalTok{ {-}m }\StringTok{\textquotesingle{}\{"tls":false\}\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{3.7 Сертификатгүй холбогдох --- татгалзах ёстой.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{mosquitto\_pub}\NormalTok{ {-}h }\VariableTok{$CLOUD\_HOST}\NormalTok{ {-}p 8883 {-}d {-}{-}cafile certs/ca.crt }\KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}t} \StringTok{"cnc302/shutis/mhts/lab/}\VariableTok{$DEV}\StringTok{/telemetry"}\NormalTok{ {-}m }\StringTok{\textquotesingle{}\{"tls":false\}\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{OpenSSL\ Error{[}0{]}:\allowbreak{}\ \ldots{}\ certificate\ required} ба \texttt{Error:\allowbreak{}\ The\ connection\ was\ lost.\allowbreak{}} --- \textbf{татгалзсан нь зөв}. ✗ \texttt{CONNACK\ (0)} гарвал mTLS ажиллаагүй байна → 3.4.
+
+\textbf{3.8 Өөрөө гарын үсэг зурсан («хуурамч») сертификат --- татгалзах ёстой.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{openssl}\NormalTok{ req {-}x509 {-}newkey rsa:2048 {-}nodes {-}days 1 {-}subj /CN=}\VariableTok{$DEV} \KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}keyout}\NormalTok{ /tmp/rogue.key {-}out /tmp/rogue.crt}
+\ExtensionTok{mosquitto\_pub}\NormalTok{ {-}h }\VariableTok{$CLOUD\_HOST}\NormalTok{ {-}p 8883 {-}{-}cafile certs/ca.crt }\KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}{-}cert}\NormalTok{ /tmp/rogue.crt {-}{-}key /tmp/rogue.key {-}t test {-}m x}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Холболт тасарна (\texttt{unknown\ ca} эсвэл \texttt{connection\ was\ lost}). CN нь таны төхөөрөмжийнхтэй ижил ч \textbf{манай CA гарын үсэг зураагүй} тул EMQX хүлээж авахгүй.
+
+\begin{quote}
+Албан ёсны баримт: \href{https://mosquitto.org/man/mosquitto_pub-1.html}{mosquitto\_pub(1)} --- \texttt{-\/-cafile}, \texttt{-\/-cert}, \texttt{-\/-key}, \texttt{-d}. \texttt{-\/-insecure} (хостын нэр шалгахгүй) -ийг бүү хэрэглэ: SAN зөв бол шаардлагагүй.
+\end{quote}
+
+\textbf{3.9 mTLS-ийн саатал ба CPU-г хэмжих.} Pi-2 цонхонд CPU-г ажиглана:
+
+\textbf{{[}Pi-2{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{top}\NormalTok{ {-}d 1}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{\%CPU} баганад \texttt{python3} процессийн утгыг хэмжилт явах үед ажигла (\texttt{q}-ээр гарна).
+
+\textbf{{[}Pi-1{]}} (\texttt{\textasciitilde{}/cnc302/lab02})
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{$PY} \ExtensionTok{../tools/qos\_latency.py}\NormalTok{ {-}{-}host }\VariableTok{$CLOUD\_HOST}\NormalTok{ {-}{-}port 1883 {-}{-}path lan {-}{-}count 200 }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}csv}\NormalTok{ out/03{-}lat{-}1883.csv }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ out/03{-}lat{-}1883.log}
+\VariableTok{$PY} \ExtensionTok{../tools/qos\_latency.py}\NormalTok{ {-}{-}host }\VariableTok{$CLOUD\_HOST}\NormalTok{ {-}{-}port 8883 {-}{-}path lan {-}{-}count 200 }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}tls}\NormalTok{ {-}{-}ca certs/ca.crt {-}{-}cert certs/}\VariableTok{$DEV}\NormalTok{.crt {-}{-}key certs/}\VariableTok{$DEV}\NormalTok{.key }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}csv}\NormalTok{ out/03{-}lat{-}8883.csv }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ out/03{-}lat{-}8883.log}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Хоёулаа \texttt{Илгээв\ 200\ /\allowbreak{}\ Ирсэн\ 200} хүснэгт хэвлэнэ.
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-2.3-mtls-ux438ux439ux43d-ux4afux43dux44d}{%
+\subsubsection{Хүснэгт 2.3 --- mTLS-ийн үнэ}\label{ux445ux4afux441ux43dux44dux433ux442-2.3-mtls-ux438ux439ux43d-ux4afux43dux44d}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lllll@{}}
+\toprule
+Хэмжигдэхүүн & 1883 (TLS-гүй) & 8883 (mTLS) & Ялгаа & Хаанаас\tabularnewline
+\midrule
+\endhead
+Холбогдох хугацаа (мс) & & & & 3.6-гийн \texttt{real}\tabularnewline
+p50 саатал, QoS 1 (мс) & & & & 3.9\tabularnewline
+p99 саатал (мс) & & & & 3.9\tabularnewline
+Pi-гийн CPU \% нийтлэх үед & & & & 3.9-ийн \texttt{top}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\textbf{3.10 Pi-гийн CPU-д крипто өргөтгөл байгаа эсэх.} Armv8-ийн Cryptography Extension (AES/SHA-ийн техник хангамжийн заавар) нь Cortex-A53-д \emph{сонголттой} хэсэг; BCM2837 түүнийг агуулдаг эсэхийг Raspberry Pi-гийн баримт тодорхой заагаагүй. Тиймээс таамаглах биш, хэмжинэ:
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{grep}\NormalTok{ {-}m1 Features /proc/cpuinfo}
+\ExtensionTok{openssl}\NormalTok{ speed {-}seconds 3 {-}evp aes{-}128{-}gcm }\OperatorTok{2\textgreater{}}\NormalTok{/dev/null }\KeywordTok{|} \FunctionTok{tail}\NormalTok{ {-}2}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{openssl}\NormalTok{ speed {-}seconds 3 {-}evp aes{-}128{-}gcm }\OperatorTok{2\textgreater{}}\NormalTok{/dev/null }\KeywordTok{|} \FunctionTok{tail}\NormalTok{ {-}2}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{Features} мөрөнд \texttt{aes}, \texttt{sha1}, \texttt{sha2}, \texttt{pmull} байгаа эсэхийг, мөн хоёр машины \texttt{16384\ bytes} баганын утгыг тайландаа бич. \texttt{aes}/\allowbreak\texttt{sha2} алга бол TLS-ийн шифрлэлт бүхэлдээ програмаар хийгдэж, CPU-гийн зардал өндөр --- ирмэгийн төхөөрөмж сонгохдоо анхаарах бодит хүчин зүйл.
+
+\hypertarget{ux430ux43bux445ux430ux43c-4-ota-ux430ux437-ux436ux430ux440ux433ux430ux43bux442ux430ux439-ux437ux430ux43c-35-ux43cux438ux43d-ux437ux43api}{%
+\subsection{Алхам 4 --- OTA: аз жаргалтай зам (35 мин) {[}ЗК{]}{[}Pi{]}}\label{ux430ux43bux445ux430ux43c-4-ota-ux430ux437-ux436ux430ux440ux433ux430ux43bux442ux430ux439-ux437ux430ux43c-35-ux43cux438ux43d-ux437ux43api}}
+
+Firmware дүрс байршуулна (жинхэнэ биш, санамсаргүй өгөгдөл --- протокол л чухал).
+
+\begin{quote}
+\textbf{Дарааллыг санаарай:} \texttt{offer} мессеж retained \textbf{биш}. Тиймээс \textbf{(1)} Pi дээр агентыг эхлүүлж \texttt{санал\ хүлээж\ байна\ldots{}} гартал хүлээ → \textbf{(2)} дараа нь л компьютер дээр \texttt{offer} дууд. Урвуу дарааллаар хийвэл агент саналыг хэзээ ч авахгүй (180 сек хүлээгээд гарна).
+\end{quote}
+
+\textbf{4.1 Firmware байршуулж, \texttt{offer} функц тодорхойлох.}
+
+\textbf{{[}ЗК · Ubuntu-1{]}} (\texttt{\textasciitilde{}/cnc302/lab02})
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{head}\NormalTok{ {-}c 524288 /dev/urandom }\OperatorTok{\textgreater{}}\NormalTok{ /tmp/fw{-}1.2.0.bin}
+\VariableTok{FW=$(}\ExtensionTok{curl}\NormalTok{ {-}s {-}X POST }\StringTok{"localhost:8090/firmware?version=1.2.0"} \KeywordTok{\textbackslash{}}
+     \ExtensionTok{{-}F} \StringTok{"file=@/tmp/fw{-}1.2.0.bin"} \KeywordTok{|} \ExtensionTok{jq}\NormalTok{ {-}r .fw\_id}\VariableTok{)}
+\BuiltInTok{echo} \StringTok{"FW=}\VariableTok{$FW}\StringTok{"} \KeywordTok{|} \FunctionTok{tee}\NormalTok{ out/fw\_ids.txt}
+\FunctionTok{offer()} \KeywordTok{\{} \ExtensionTok{curl}\NormalTok{ {-}s {-}X POST localhost:8090/rollout {-}H }\StringTok{\textquotesingle{}content{-}type: application/json\textquotesingle{}} \KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}d} \StringTok{"\{}\DataTypeTok{\textbackslash{}"}\StringTok{fw\_id}\DataTypeTok{\textbackslash{}"}\StringTok{:}\DataTypeTok{\textbackslash{}"}\VariableTok{$1}\DataTypeTok{\textbackslash{}"}\StringTok{,}\DataTypeTok{\textbackslash{}"}\StringTok{canary\_percent}\DataTypeTok{\textbackslash{}"}\StringTok{:100,}\DataTypeTok{\textbackslash{}"}\StringTok{devices}\DataTypeTok{\textbackslash{}"}\StringTok{:[}\DataTypeTok{\textbackslash{}"}\VariableTok{$DEV}\DataTypeTok{\textbackslash{}"}\StringTok{]\}"} \KeywordTok{|} \ExtensionTok{jq}\NormalTok{ {-}c}\KeywordTok{;} \KeywordTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{FW=} нь 12 тэмдэгттэй hex (жишээ \texttt{FW=3fa9c0d1e2b4}). ✗ \texttt{FW=null} → \texttt{registry} асаагүй (\texttt{curl\ -s\ localhost:\allowbreak{}8090/\allowbreak{}health}).
+
+\begin{quote}
+⚠ \texttt{FW} ба \texttt{offer} нь \textbf{зөвхөн энэ цонхонд} хадгалагдана. Цонх хаагдвал: \texttt{source\ \textless{}(grep\ FW\ out/\allowbreak{}fw\_\allowbreak{}ids.\allowbreak{}txt)} гэж буцааж ачаалаад \texttt{offer} функцийг дахин буулга.
+\end{quote}
+
+\textbf{4.2 Зам А --- Pi → үүл шууд (LAN).}
+
+\textbf{{[}Pi-1{]}} (\texttt{\textasciitilde{}/cnc302/lab02})
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{$PY} \ExtensionTok{{-}u}\NormalTok{ ota\_agent.py {-}{-}host }\VariableTok{$CLOUD\_HOST}\NormalTok{ {-}{-}device }\VariableTok{$DEV}\NormalTok{ {-}{-}out out/fw {-}{-}once }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ out/04{-}ota{-}lan.log}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{төхөөрөмж\ pi3b-team07\ —\ санал\ хүлээж\ байна\ldots{}} гартал хүлээ. \textbf{Дараа нь:}
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{offer} \VariableTok{$FW}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Компьютер дээр \texttt{\{"rollout\_\allowbreak{}id":\allowbreak{}"\ldots{}","targets":\allowbreak{}1,"canary":\allowbreak{}1,\ldots{}\}}. Pi дээр:
+
+\begin{verbatim}
+санал: v1.2.0  524288 байт …
+  [DOWNLOADING] …
+  татаж дууслаа: 524288 байт, X.X сек, NNN KiB/сек
+  [DOWNLOADED] … [VERIFIED] … [UPDATING] …
+  ✓ ШИНЭЧЛЭГДЛЭЭ → v1.2.0
+\end{verbatim}
+
+\begin{quote}
+\texttt{-u} нь Python-ийн гаралтыг буферлэхгүй --- \texttt{tee}-тэй хамт лог шууд дэлгэцэнд гарна.
+\end{quote}
+
+\textbf{4.3 Зам Б --- Pi → гүүрээр.} Агент Pi-гийн \textbf{өөрийн mosquitto} руу холбогдоно; \texttt{ota/\#} сэдэв гүүрийн \texttt{in} дүрэмд бий тул санал ба хэсгүүд гүүрээр ирнэ:
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{$PY} \ExtensionTok{{-}u}\NormalTok{ ota\_agent.py {-}{-}host localhost {-}{-}device }\VariableTok{$DEV}\NormalTok{ {-}{-}out out/fw {-}{-}once }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ out/04{-}ota{-}bridge.log}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{санал\ хүлээж\ байна\ldots{}} гарсны дараа \textbf{{[}ЗК · Ubuntu-1{]}} \texttt{offer\ \$FW}.
+
+\textbf{4.4 Зам В (лавлагаа) --- loopback.} Компьютер дээр, EMQX руу шууд:
+
+\textbf{{[}ЗК · Ubuntu-2{]}} (§2.3-ын блок буулгасан, \texttt{\textasciitilde{}/cnc302/lab02})
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/lab02}
+\ExtensionTok{python}\NormalTok{ {-}u ota\_agent.py {-}{-}host localhost {-}{-}device }\VariableTok{$DEV}\NormalTok{ {-}{-}out /tmp/fw{-}loop {-}{-}once }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ out/04{-}ota{-}loop.log}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{санал\ хүлээж\ байна\ldots{}} гарсны дараа \textbf{{[}ЗК · Ubuntu-1{]}} \texttt{offer\ \$FW}.
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-2.4-ota-ux433ux438ux439ux43d-ux433ux4afux439ux446ux44dux442ux433ux44dux43b-512-kib-128-ux445ux44dux441ux44dux433}{%
+\subsubsection{Хүснэгт 2.4 --- OTA-гийн гүйцэтгэл (512 KiB, 128 хэсэг)}\label{ux445ux4afux441ux43dux44dux433ux442-2.4-ota-ux433ux438ux439ux43d-ux433ux4afux439ux446ux44dux442ux433ux44dux43b-512-kib-128-ux445ux44dux441ux44dux433}}
+
+Утгыг лог бүрийн \texttt{татаж\ дууслаа:\allowbreak{}\ \ldots{},\ X.\allowbreak{}X\ сек,\ NNN\ KiB/\allowbreak{}сек} мөрөөс ав. Хэсэг/сек = 128 / хугацаа.
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lllll@{}}
+\toprule
+Зам & Нийт хугацаа (сек) & KiB/сек & Хэсэг/сек & Тэмдэглэл\tabularnewline
+\midrule
+\endhead
+Pi → үүл шууд (LAN) & & & &\tabularnewline
+Pi → гүүрээр & & & &\tabularnewline
+(лавлагаа) loopback & & & &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\textbf{4.5 Хэмжээг өөрчилж давтах} (зам А --- LAN). Хоёр шинэ хувилбар байршуул:
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{head}\NormalTok{ {-}c 131072  /dev/urandom }\OperatorTok{\textgreater{}}\NormalTok{ /tmp/fw{-}1.2.1.bin}
+\FunctionTok{head}\NormalTok{ {-}c 2097152 /dev/urandom }\OperatorTok{\textgreater{}}\NormalTok{ /tmp/fw{-}1.2.2.bin}
+\VariableTok{FW128=$(}\ExtensionTok{curl}\NormalTok{ {-}s {-}X POST }\StringTok{"localhost:8090/firmware?version=1.2.1"}\NormalTok{ {-}F }\StringTok{"file=@/tmp/fw{-}1.2.1.bin"} \KeywordTok{|} \ExtensionTok{jq}\NormalTok{ {-}r .fw\_id}\VariableTok{)}
+\VariableTok{FW2M=$(}\ExtensionTok{curl}\NormalTok{ {-}s {-}X POST }\StringTok{"localhost:8090/firmware?version=1.2.2"}\NormalTok{ {-}F }\StringTok{"file=@/tmp/fw{-}1.2.2.bin"} \KeywordTok{|} \ExtensionTok{jq}\NormalTok{ {-}r .fw\_id}\VariableTok{)}
+\BuiltInTok{echo} \StringTok{"FW128=}\VariableTok{$FW128}\StringTok{"} \KeywordTok{|} \FunctionTok{tee}\NormalTok{ {-}a out/fw\_ids.txt}\KeywordTok{;} \BuiltInTok{echo} \StringTok{"FW2M=}\VariableTok{$FW2M}\StringTok{"} \KeywordTok{|} \FunctionTok{tee}\NormalTok{ {-}a out/fw\_ids.txt}
+\end{Highlighting}
+\end{Shaded}
+
+Тус бүрийн хувьд: \textbf{{[}Pi-1{]}} 4.2-ын агентыг (\texttt{\ldots{}\ \textbar{}\ tee\ out/04-ota-128k.log}, дараа нь \texttt{\ldots{}\ \textbar{}\ tee\ out/04-ota-2m.log}) эхлүүл → \textbf{{[}ЗК · Ubuntu-1{]}} \texttt{offer\ \$FW128} (дараа нь \texttt{offer\ \$FW2M}).
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llll@{}}
+\toprule
+Хэмжээ & Хэсэг & Хугацаа (сек) & KiB/сек\tabularnewline
+\midrule
+\endhead
+128 KiB & 32 & &\tabularnewline
+512 KiB & 128 & & (4.2-оос)\tabularnewline
+2 MiB & 512 & &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\begin{quote}
+\textbf{Асуулт:} хурд нь хэмжээтэй шугаман өсөж байна уу? Үгүй бол хязгаарлагч нь юу вэ --- 100 Mbit сүлжээ, microSD-гийн бичилт, эсвэл MQTT-ийн round-trip? (Санамж: 128 хэсэг × round-trip.)
+\end{quote}
+
+\textbf{4.6 Одоо суусан хувилбарыг тэмдэглэх} --- Алхам 5-д энэ нь «хуучин хувилбар» болно:
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{ out/fw/version.txt}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{1.2.2} (хамгийн сүүлд суулгасан). Энэ утгыг тэмдэглэ.
+
+\hypertarget{ux430ux43bux445ux430ux43c-5-ota-ux44dux432ux434ux440ux44dux43bux438ux439ux43d-ux433ux443ux440ux432ux430ux43d-ux445ux443ux432ux438ux43bux431ux430ux440-40-ux43cux438ux43d-ux437ux43api}{%
+\subsection{Алхам 5 --- OTA: эвдрэлийн гурван хувилбар (40 мин) {[}ЗК{]}{[}Pi{]}}\label{ux430ux43bux445ux430ux43c-5-ota-ux44dux432ux434ux440ux44dux43bux438ux439ux43d-ux433ux443ux440ux432ux430ux43d-ux445ux443ux432ux438ux43bux431ux430ux440-40-ux43cux438ux43d-ux437ux43api}}
+
+Rollback-ийг бодитоор харахын тулд \textbf{өөр агуулгатай} шинэ хувилбар (1.3.0) байршуулна --- эс бөгөөс \texttt{current.bin} ба \texttt{previous.bin} ижил файл тул юу ч батлахгүй.
+
+\textbf{5.1 Хувилбар 1.3.0-ыг байршуулах.}
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{head}\NormalTok{ {-}c 131072 /dev/urandom }\OperatorTok{\textgreater{}}\NormalTok{ /tmp/fw{-}1.3.0.bin}
+\VariableTok{FW2=$(}\ExtensionTok{curl}\NormalTok{ {-}s {-}X POST }\StringTok{"localhost:8090/firmware?version=1.3.0"} \KeywordTok{\textbackslash{}}
+      \ExtensionTok{{-}F} \StringTok{"file=@/tmp/fw{-}1.3.0.bin"} \KeywordTok{|} \ExtensionTok{jq}\NormalTok{ {-}r .fw\_id}\VariableTok{)}
+\BuiltInTok{echo} \StringTok{"FW2=}\VariableTok{$FW2}\StringTok{"} \KeywordTok{|} \FunctionTok{tee}\NormalTok{ {-}a out/fw\_ids.txt}
+\end{Highlighting}
+\end{Shaded}
+
+Хувилбар бүрт: \textbf{(1)} Pi дээр агентыг эхлүүл → \texttt{санал\ хүлээж\ байна\ldots{}} → \textbf{(2)} компьютер дээр \texttt{offer\ \$FW2}.
+
+\textbf{5.2 А. Шалгалт унах (checksum failure).}
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{$PY} \ExtensionTok{{-}u}\NormalTok{ ota\_agent.py {-}{-}host }\VariableTok{$CLOUD\_HOST}\NormalTok{ {-}{-}device }\VariableTok{$DEV}\NormalTok{ {-}{-}out out/fw {-}{-}once {-}{-}fail{-}verify }\KeywordTok{\textbackslash{}}
+  \KeywordTok{|} \FunctionTok{tee}\NormalTok{ out/05{-}fail{-}verify.log}
+\FunctionTok{cat}\NormalTok{ out/fw/version.txt}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{DOWNLOADED\ →\ FAILED} ба \texttt{✗\ ШАЛГАЛТ\ УНАЛАА\ —\ суулгахгүй.\allowbreak{}\ Хуучин\ хувилбар\ хэвээр.\allowbreak{}} \texttt{version.txt} нь 4.6-д тэмдэглэсэн утга (\texttt{1.2.2}) \textbf{хэвээр}.
+
+\textbf{5.3 Б. Суулгасны дараа ачаалагдахгүй (rollback).}
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{$PY} \ExtensionTok{{-}u}\NormalTok{ ota\_agent.py {-}{-}host }\VariableTok{$CLOUD\_HOST}\NormalTok{ {-}{-}device }\VariableTok{$DEV}\NormalTok{ {-}{-}out out/fw {-}{-}once {-}{-}fail{-}apply }\KeywordTok{\textbackslash{}}
+  \KeywordTok{|} \FunctionTok{tee}\NormalTok{ out/05{-}fail{-}apply.log}
+\ExtensionTok{sha256sum}\NormalTok{ out/fw/current.bin out/fw/previous.bin}
+\FunctionTok{cat}\NormalTok{ out/fw/version.txt}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{VERIFIED\ →\ UPDATING\ →\ ROLLED\_\allowbreak{}BACK}, \texttt{↩\ БУЦААЛАА\ —\ хуучин\ хувилбар\ сэргээгдлээ.\allowbreak{}} Хоёр \texttt{sha256sum} \textbf{ижил}, \texttt{version.txt} нь \texttt{1.2.2} хэвээр.
+
+\textbf{5.4 В. Сүлжээний алдагдал (20\% хэсэг алга).}
+
+\textbf{{[}Pi-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{$PY} \ExtensionTok{{-}u}\NormalTok{ ota\_agent.py {-}{-}host }\VariableTok{$CLOUD\_HOST}\NormalTok{ {-}{-}device }\VariableTok{$DEV}\NormalTok{ {-}{-}out out/fw {-}{-}once }\KeywordTok{\textbackslash{}}
+    \ExtensionTok{{-}{-}drop{-}rate}\NormalTok{ 0.2 {-}{-}retry{-}after 1.0 {-}{-}max{-}retries 8 }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ out/05{-}drop.log}
+\FunctionTok{grep}\NormalTok{ {-}c }\StringTok{\textquotesingle{}алдагдлаа\textquotesingle{}}\NormalTok{ out/05{-}drop.log}
+\FunctionTok{grep}\NormalTok{ {-}c }\StringTok{\textquotesingle{}дахин гуйж\textquotesingle{}}\NormalTok{ out/05{-}drop.log}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Эцэст нь \texttt{✓\ ШИНЭЧЛЭГДЛЭЭ\ →\ v1.\allowbreak{}3.\allowbreak{}0}. Хоёр \texttt{grep\ -c} нь алдагдсан хэсгийн тоо ба дахин гуйсан тоо.
+
+✗ \texttt{max-retries} хэтэрч FAILED болбол --- энэ ч бас \textbf{хэмжилт}; хүснэгтэд бич, \texttt{-\/\allowbreak{}-max-retries\ 20}-оор дахин оролдож болно.
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-2.5-ux44dux432ux434ux440ux44dux43bux438ux439ux43d-ux445ux430ux440ux438ux443-ux4afux439ux43bux434ux44dux43b}{%
+\subsubsection{Хүснэгт 2.5 --- Эвдрэлийн хариу үйлдэл}\label{ux445ux4afux441ux43dux44dux433ux442-2.5-ux44dux432ux434ux440ux44dux43bux438ux439ux43d-ux445ux430ux440ux438ux443-ux4afux439ux43bux434ux44dux43b}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llllll@{}}
+\toprule
+\begin{minipage}[b]{0.14\columnwidth}\raggedright
+Хувилбар\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+Эцсийн төлөв\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+Хугацаа (сек)\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+Алдагдсан хэсэг\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+Дахин гуйсан тоо\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+Хуучин хувилбар хадгалагдсан уу\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+Хэвийн (4.2)\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+UPDATED\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+0\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+0\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+---\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{-\/-fail-verify}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{-\/-fail-apply}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{-\/\allowbreak{}-drop-rate\ 0.\allowbreak{}2}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\begin{quote}
+\textbf{Хүлээгдэх ажиглалт:} 20\% алдагдалтай үед татах хугацаа \textbf{10--40 дахин} уртасна. Яагаад ийм их вэ? (Санамж: \texttt{-\/-retry-after} нь тогтмол хүлээлт; алдагдал бүрд бүтэн завсарлага зарцуулагдана.)
+\end{quote}
+
+\hypertarget{ux430ux43bux445ux430ux43c-6-canary-ux442ux430ux440ux430ux430ux43bux442-ux431ux430-ux431ux443ux446ux430ux430ux43bux442-35-ux43cux438ux43d-ux437ux43a}{%
+\subsection{Алхам 6 --- Canary тараалт ба буцаалт (35 мин) {[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-6-canary-ux442ux430ux440ux430ux430ux43bux442-ux431ux430-ux431ux443ux446ux430ux430ux43bux442-35-ux43cux438ux43d-ux437ux43a}}
+
+Виртуал флот (20 OTA агент) дээр компьютер дотор туршина.
+
+\textbf{6.1 20 виртуал төхөөрөмж бүртгэх.}
+
+\textbf{{[}ЗК · Ubuntu-1{]}} (\texttt{\textasciitilde{}/cnc302/lab02})
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ provision.py bulk {-}{-}count 20 {-}{-}prefix ota {-}{-}out out/ota.csv}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{✓\ 20\ төхөөрөмж}. Нэрс нь \texttt{ota0001} \ldots{} \texttt{ota0020}.
+
+\textbf{6.2 20 OTA агентыг ар талд асаах} (18 хэвийн, 2 эвдэрсэн). Блокийг \textbf{бүтнээр нь} буулга:
+
+\textbf{{[}ЗК · Ubuntu-2{]}} (\texttt{\textasciitilde{}/cnc302/lab02}, venv идэвхтэй)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{mkdir}\NormalTok{ {-}p out/fleet}
+\KeywordTok{for} \ExtensionTok{i}\NormalTok{ in }\VariableTok{$(}\FunctionTok{seq}\NormalTok{ {-}w 1 18}\VariableTok{)}\KeywordTok{;} \KeywordTok{do}
+  \ExtensionTok{python}\NormalTok{ {-}u ota\_agent.py {-}{-}host localhost {-}{-}device ota00}\VariableTok{$i}\NormalTok{ {-}{-}out out/f}\VariableTok{$i}\NormalTok{ {-}{-}once }\KeywordTok{\textbackslash{}}
+    \OperatorTok{\textgreater{}} \ExtensionTok{out/fleet/ota00}\VariableTok{$i}\ExtensionTok{.log} \OperatorTok{2\textgreater{}\&1} \KeywordTok{\&}
+\KeywordTok{done}
+\KeywordTok{for} \ExtensionTok{i}\NormalTok{ in 19 20}\KeywordTok{;} \KeywordTok{do}
+  \ExtensionTok{python}\NormalTok{ {-}u ota\_agent.py {-}{-}host localhost {-}{-}device ota00}\VariableTok{$i}\NormalTok{ {-}{-}out out/f}\VariableTok{$i}\NormalTok{ {-}{-}once {-}{-}fail{-}apply }\KeywordTok{\textbackslash{}}
+    \OperatorTok{\textgreater{}} \ExtensionTok{out/fleet/ota00}\VariableTok{$i}\ExtensionTok{.log} \OperatorTok{2\textgreater{}\&1} \KeywordTok{\&}
+\KeywordTok{done}
+\FunctionTok{sleep}\NormalTok{ 3}\KeywordTok{;} \BuiltInTok{jobs} \KeywordTok{|} \FunctionTok{wc}\NormalTok{ {-}l}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{20} --- 20 агент ажиллаж байна. Тэд \textbf{180 сек} санал хүлээгээд, ирэхгүй бол өөрөө гарна --- тиймээс 6.3--6.4-ийг \textbf{3 минутын дотор} хий.
+
+\textbf{6.3 Canary 20\% (жагсаалтын эхний 4 төхөөрөмж).} \texttt{devices}-ийг \textbf{заавал} өгнө --- эс бөгөөс хүчингүй болоогүй \textbf{бүх} төхөөрөмж (\texttt{dev*}, \texttt{b100*}, \texttt{b500*} \ldots) зорилт болно.
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{DEVS=$(}\FunctionTok{seq}\NormalTok{ {-}f }\StringTok{\textquotesingle{}"ota\%04g"\textquotesingle{}}\NormalTok{ 1 20 }\KeywordTok{|} \ExtensionTok{paste}\NormalTok{ {-}sd, {-}}\VariableTok{)}
+\VariableTok{RID=$(}\ExtensionTok{curl}\NormalTok{ {-}s {-}X POST localhost:8090/rollout {-}H }\StringTok{\textquotesingle{}content{-}type: application/json\textquotesingle{}} \KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}d} \StringTok{"\{}\DataTypeTok{\textbackslash{}"}\StringTok{fw\_id}\DataTypeTok{\textbackslash{}"}\StringTok{:}\DataTypeTok{\textbackslash{}"}\VariableTok{$FW}\DataTypeTok{\textbackslash{}"}\StringTok{,}\DataTypeTok{\textbackslash{}"}\StringTok{canary\_percent}\DataTypeTok{\textbackslash{}"}\StringTok{:20,}\DataTypeTok{\textbackslash{}"}\StringTok{devices}\DataTypeTok{\textbackslash{}"}\StringTok{:[}\VariableTok{$DEVS}\StringTok{]\}"} \KeywordTok{|} \ExtensionTok{jq}\NormalTok{ {-}r .rollout\_id}\VariableTok{)}
+\BuiltInTok{echo} \StringTok{"RID=}\VariableTok{$RID}\StringTok{"} \KeywordTok{|} \FunctionTok{tee}\NormalTok{ {-}a out/fw\_ids.txt}
+\FunctionTok{sleep}\NormalTok{ 10}
+\ExtensionTok{curl}\NormalTok{ {-}s localhost:8090/rollout/}\VariableTok{$RID} \KeywordTok{|} \ExtensionTok{jq} \StringTok{\textquotesingle{}.summary, .success\_rate\textquotesingle{}} \KeywordTok{|} \FunctionTok{tee}\NormalTok{ out/06{-}canary.json}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{summary} = \texttt{\{"UPDATED":\allowbreak{}\ 4,\ "pending":\allowbreak{}\ 16\}}, \texttt{success\_rate} = \texttt{20.0} --- энэ нь \textbf{бүх 20} зорилтын хувь (canary дотроо 4/4 = 100\%). Хэрэв \texttt{UPDATED} 4 хүрээгүй бол 10 сек хүлээгээд дахин шалга.
+
+\textbf{6.4 Бусдад тараах (promote).} Canary-гийн \textbf{бүх} төхөөрөмж UPDATED бол үлдсэн 16-д тараана:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{curl}\NormalTok{ {-}s {-}X POST localhost:8090/rollout/}\VariableTok{$RID}\NormalTok{/promote }\KeywordTok{|} \ExtensionTok{jq}
+\FunctionTok{sleep}\NormalTok{ 20}
+\ExtensionTok{curl}\NormalTok{ {-}s localhost:8090/rollout/}\VariableTok{$RID} \KeywordTok{|} \ExtensionTok{jq} \StringTok{\textquotesingle{}.summary, .success\_rate\textquotesingle{}} \KeywordTok{|} \FunctionTok{tee}\NormalTok{ out/06{-}full.json}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{\{"UPDATED":\allowbreak{}\ 18,\ "ROLLED\_\allowbreak{}BACK":\allowbreak{}\ 2\}}, \texttt{success\_rate} = \texttt{90.0}. ✗ \texttt{promote} → \texttt{409\ canary\ дуусаагүй} бол 10 сек хүлээгээд дахин promote.
+
+\textbf{{[}ЗК · Ubuntu-2{]}} --- бүх агент дууссан эсэх:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sleep}\NormalTok{ 5}\KeywordTok{;} \BuiltInTok{jobs}\KeywordTok{;} \FunctionTok{grep}\NormalTok{ {-}l }\StringTok{\textquotesingle{}БУЦААЛАА\textquotesingle{}}\NormalTok{ out/fleet/*.log}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{jobs} хоосон; \texttt{БУЦААЛАА} зөвхөн \texttt{ota0019.log}, \texttt{ota0020.log}-д.
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-2.6-canary-ux442ux430ux440ux430ux430ux43bux442}{%
+\subsubsection{Хүснэгт 2.6 --- Canary тараалт}\label{ux445ux4afux441ux43dux44dux433ux442-2.6-canary-ux442ux430ux440ux430ux430ux43bux442}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llllll@{}}
+\toprule
+Давалгаа & Төхөөрөмж & UPDATED & FAILED / ROLLED\_BACK & Амжилтын \% & Хугацаа\tabularnewline
+\midrule
+\endhead
+Canary (20\%) & 4 & & & &\tabularnewline
+Бүрэн (80\%) & 16 & & & &\tabularnewline
+\textbf{Нийт} & 20 & & & &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\textbf{6.5 Canary унах хувилбар.} Эвдэрсэн хоёр төхөөрөмжийг \textbf{canary-д} оруулна. 6.2-ын блокийг \textbf{{[}ЗК · Ubuntu-2{]}}-д дахин буулгаж 20 агентыг шинээр асаа, дараа нь:
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{DEVS2=}\StringTok{\textquotesingle{}"ota0019","ota0020",\textquotesingle{}}\VariableTok{$(}\FunctionTok{seq}\NormalTok{ {-}f }\StringTok{\textquotesingle{}"ota\%04g"\textquotesingle{}}\NormalTok{ 1 18 }\KeywordTok{|} \ExtensionTok{paste}\NormalTok{ {-}sd, {-}}\VariableTok{)}
+\VariableTok{RID2=$(}\ExtensionTok{curl}\NormalTok{ {-}s {-}X POST localhost:8090/rollout {-}H }\StringTok{\textquotesingle{}content{-}type: application/json\textquotesingle{}} \KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}d} \StringTok{"\{}\DataTypeTok{\textbackslash{}"}\StringTok{fw\_id}\DataTypeTok{\textbackslash{}"}\StringTok{:}\DataTypeTok{\textbackslash{}"}\VariableTok{$FW}\DataTypeTok{\textbackslash{}"}\StringTok{,}\DataTypeTok{\textbackslash{}"}\StringTok{canary\_percent}\DataTypeTok{\textbackslash{}"}\StringTok{:20,}\DataTypeTok{\textbackslash{}"}\StringTok{devices}\DataTypeTok{\textbackslash{}"}\StringTok{:[}\VariableTok{$DEVS2}\StringTok{]\}"} \KeywordTok{|} \ExtensionTok{jq}\NormalTok{ {-}r .rollout\_id}\VariableTok{)}
+\FunctionTok{sleep}\NormalTok{ 10}
+\ExtensionTok{curl}\NormalTok{ {-}s localhost:8090/rollout/}\VariableTok{$RID2} \KeywordTok{|} \ExtensionTok{jq} \StringTok{\textquotesingle{}.summary, .success\_rate\textquotesingle{}}
+\ExtensionTok{curl}\NormalTok{ {-}s {-}o /dev/null {-}w }\StringTok{\textquotesingle{}promote → HTTP \%\{http\_code\}\textbackslash{}n\textquotesingle{}}\NormalTok{ {-}X POST localhost:8090/rollout/}\VariableTok{$RID2}\NormalTok{/promote}
+\ExtensionTok{curl}\NormalTok{ {-}s localhost:8090/rollout/}\VariableTok{$RID2} \KeywordTok{|} \ExtensionTok{jq} \StringTok{\textquotesingle{}.rollout.state\textquotesingle{}}
+\ExtensionTok{curl}\NormalTok{ {-}s {-}o /dev/null {-}w }\StringTok{\textquotesingle{}дахин promote → HTTP \%\{http\_code\}\textbackslash{}n\textquotesingle{}}\NormalTok{ {-}X POST localhost:8090/rollout/}\VariableTok{$RID2}\NormalTok{/promote}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{promote\ →\ HTTP\ 409}, \texttt{state} = \texttt{"halted"}, дахин promote → \texttt{409}. \textbf{Үлдсэн 16 төхөөрөмж хэзээ ч шинэчлэгдээгүй} --- canary флотыг хамгаалав. Тайландаа бич.
+
+Үлдсэн агентуудыг зогсоох: \textbf{{[}ЗК · Ubuntu-2{]}} \texttt{kill\ \$(jobs\ -p)\ 2\textgreater{}/\allowbreak{}dev/\allowbreak{}null}.
+
+\hypertarget{ux430ux43bux445ux430ux43c-7-ux445ux4afux447ux438ux43dux433ux4afux439-ux431ux43eux43bux433ux43eux445-revocation-25-ux43cux438ux43d-ux437ux43a}{%
+\subsection{Алхам 7 --- Хүчингүй болгох (revocation) (25 мин) {[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-7-ux445ux4afux447ux438ux43dux433ux4afux439-ux431ux43eux43bux433ux43eux445-revocation-25-ux43cux438ux43d-ux437ux43a}}
+
+Хүчингүй болгохыг шалгахын тулд EMQX нэвтрэлт шаардах ёстой. Алхам 0-д үүсгэсэн authenticator-ыг \textbf{түр} идэвхжүүлнэ. Идэвхтэй үед нэр/нууц үггүй \textbf{бүх шинэ} холболт татгалзагдана (гүүр, OTA агент). Одоо холбогдсон байгаа клиентүүд тасрахгүй --- нэвтрэлтийг зөвхөн CONNECT үед шалгадаг.
+
+\begin{quote}
+⚠ Энэ алхмын төгсгөлд \texttt{authn\ false}-ийг \textbf{заавал} ажиллуулна. Мартвал Pi-гийн гүүр дахин холбогдохгүй болж дараагийн лабууд ажиллахгүй.
+\end{quote}
+
+\textbf{7.1 \texttt{authn} функц тодорхойлж, нэвтрэлтийг асаах.} Блокийг \textbf{бүтнээр нь} буулга:
+
+\textbf{{[}ЗК · Ubuntu-1{]}} (\texttt{\textasciitilde{}/cnc302/lab02})
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{AUTHN=}\NormalTok{localhost:18083/api/v5/authentication/password\_based\%3Abuilt\_in\_database}
+\FunctionTok{authn()} \KeywordTok{\{} \ExtensionTok{curl}\NormalTok{ {-}s {-}o /dev/null {-}w }\StringTok{"authn enable=}\VariableTok{$1}\StringTok{ → HTTP \%\{http\_code\}\textbackslash{}n"} \KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}u} \StringTok{"}\VariableTok{$EMQX\_API\_KEY}\StringTok{:}\VariableTok{$EMQX\_API\_SECRET}\StringTok{"}\NormalTok{ {-}X PUT }\StringTok{"}\VariableTok{$AUTHN}\StringTok{"}\NormalTok{ {-}H }\StringTok{\textquotesingle{}content{-}type: application/json\textquotesingle{}} \KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}d} \StringTok{"\{}\DataTypeTok{\textbackslash{}"}\StringTok{mechanism}\DataTypeTok{\textbackslash{}"}\StringTok{:}\DataTypeTok{\textbackslash{}"}\StringTok{password\_based}\DataTypeTok{\textbackslash{}"}\StringTok{,}\DataTypeTok{\textbackslash{}"}\StringTok{backend}\DataTypeTok{\textbackslash{}"}\StringTok{:}\DataTypeTok{\textbackslash{}"}\StringTok{built\_in\_database}\DataTypeTok{\textbackslash{}"}\StringTok{,}
+\StringTok{       }\DataTypeTok{\textbackslash{}"}\StringTok{user\_id\_type}\DataTypeTok{\textbackslash{}"}\StringTok{:}\DataTypeTok{\textbackslash{}"}\StringTok{username}\DataTypeTok{\textbackslash{}"}\StringTok{,}
+\StringTok{       }\DataTypeTok{\textbackslash{}"}\StringTok{password\_hash\_algorithm}\DataTypeTok{\textbackslash{}"}\StringTok{:\{}\DataTypeTok{\textbackslash{}"}\StringTok{name}\DataTypeTok{\textbackslash{}"}\StringTok{:}\DataTypeTok{\textbackslash{}"}\StringTok{sha256}\DataTypeTok{\textbackslash{}"}\StringTok{,}\DataTypeTok{\textbackslash{}"}\StringTok{salt\_position}\DataTypeTok{\textbackslash{}"}\StringTok{:}\DataTypeTok{\textbackslash{}"}\StringTok{suffix}\DataTypeTok{\textbackslash{}"}\StringTok{\},}
+\StringTok{       }\DataTypeTok{\textbackslash{}"}\StringTok{enable}\DataTypeTok{\textbackslash{}"}\StringTok{:}\VariableTok{$1}\StringTok{\}"}\KeywordTok{;} \KeywordTok{\}}
+\ExtensionTok{authn}\NormalTok{ true}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{authn\ enable=\allowbreak{}true\ →\ HTTP\ 200} (эсвэл \texttt{204}).
+
+\textbf{7.2 Нэвтрэлт ажиллаж байгааг шалгах.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{PW=$(}\FunctionTok{grep} \StringTok{\textquotesingle{}\^{}dev0001,\textquotesingle{}}\NormalTok{ out/devices.csv }\KeywordTok{|} \FunctionTok{cut}\NormalTok{ {-}d, {-}f3}\VariableTok{)}
+\ExtensionTok{mosquitto\_pub}\NormalTok{ {-}h localhost {-}u dev0001 {-}P }\StringTok{"}\VariableTok{$PW}\StringTok{"}\NormalTok{ {-}t }\StringTok{\textquotesingle{}cnc302/shutis/mhts/lab/dev0001/telemetry\textquotesingle{}}\NormalTok{ {-}m }\StringTok{\textquotesingle{}\{"test":1\}\textquotesingle{}} \KeywordTok{\textbackslash{}}
+  \KeywordTok{\&\&} \BuiltInTok{echo} \StringTok{"нэвтрэлт OK"}
+\ExtensionTok{mosquitto\_pub}\NormalTok{ {-}h localhost {-}t }\StringTok{\textquotesingle{}cnc302/shutis/mhts/lab/dev0001/telemetry\textquotesingle{}}\NormalTok{ {-}m x}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Эхнийх нь \texttt{нэвтрэлт\ OK}; хоёр дахь (нэргүй) нь \texttt{Connection\ error:\allowbreak{}\ Connection\ Refused:\allowbreak{}\ bad\ user\ name\ or\ password} (эсвэл \texttt{not\ authorised}).
+
+\textbf{7.3 «Хулгайлагдсан» төхөөрөмж холбогдсон хэвээр байна.} Ubuntu-2-т \texttt{PW}-г дахин уншиж холбогдоно:
+
+\textbf{{[}ЗК · Ubuntu-2{]}} (\texttt{\textasciitilde{}/cnc302/lab02})
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{PW=$(}\FunctionTok{grep} \StringTok{\textquotesingle{}\^{}dev0001,\textquotesingle{}}\NormalTok{ out/devices.csv }\KeywordTok{|} \FunctionTok{cut}\NormalTok{ {-}d, {-}f3}\VariableTok{)}
+\ExtensionTok{mosquitto\_sub}\NormalTok{ {-}h localhost {-}u dev0001 {-}P }\StringTok{"}\VariableTok{$PW}\StringTok{"}\NormalTok{ {-}i dev0001{-}live {-}t }\StringTok{\textquotesingle{}cnc302/shutis/mhts/lab/dev0001/\#\textquotesingle{}}\NormalTok{ {-}v}
+\end{Highlighting}
+\end{Shaded}
+
+Энэ цонх нээлттэй хүлээж байна.
+
+\textbf{7.4 Хүчингүй болгох.}
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ provision.py revoke {-}{-}device{-}id dev0001 }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ out/07{-}revoke.log}
+\ExtensionTok{python}\NormalTok{ provision.py list {-}{-}state revoked}
+\ExtensionTok{mosquitto\_pub}\NormalTok{ {-}h localhost {-}u dev0001 {-}P }\StringTok{"}\VariableTok{$PW}\StringTok{"}\NormalTok{ {-}t }\StringTok{\textquotesingle{}cnc302/shutis/mhts/lab/dev0001/telemetry\textquotesingle{}}\NormalTok{ {-}m x}
+\end{Highlighting}
+\end{Shaded}
+
+✓
+- \texttt{✓\ dev0001\ хүчингүй\ боллоо\ (EMQX\ хэрэглэгч:\allowbreak{}\ deleted)} ба \texttt{Хөөсөн\ идэвхтэй\ холболт:\ {[}\textquotesingle{}dev0001-live\textquotesingle{}{]}},
+- \textbf{{[}ЗК · Ubuntu-2{]}}-ын \texttt{mosquitto\_sub} \textbf{тасарсан} байна,
+- сүүлийн \texttt{mosquitto\_pub} → \texttt{Connection\ Refused:\allowbreak{}\ not\ authorised} (эсвэл \texttt{bad\ user\ name\ or\ password}).
+
+\texttt{registry} хүчингүй болгохдоо \textbf{гурван} зүйл хийнэ (\texttt{app.py} → \texttt{revoke()}): бүртгэлд \texttt{revoked} гэж тэмдэглэнэ → EMQX-ээс хэрэглэгчийг устгана (\texttt{DELETE\ /\allowbreak{}api/\allowbreak{}v5/\allowbreak{}authentication/\allowbreak{}\{id\}/users/\{user\_id\}}) → тухайн username-тэй клиентүүдийг хайж (\texttt{GET\ /\allowbreak{}api/\allowbreak{}v5/\allowbreak{}clients?\allowbreak{}username=\allowbreak{}}) хөөнө (\texttt{DELETE\ /\allowbreak{}api/\allowbreak{}v5/\allowbreak{}clients/\allowbreak{}\{clientid\}}).
+
+\textbf{7.5 Хөөх алхамгүй бол яах вэ?} \texttt{dev0002}-оор туршина:
+
+\textbf{{[}ЗК · Ubuntu-2{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{PW2=$(}\FunctionTok{grep} \StringTok{\textquotesingle{}\^{}dev0002,\textquotesingle{}}\NormalTok{ out/devices.csv }\KeywordTok{|} \FunctionTok{cut}\NormalTok{ {-}d, {-}f3}\VariableTok{)}
+\ExtensionTok{mosquitto\_sub}\NormalTok{ {-}h localhost {-}u dev0002 {-}P }\StringTok{"}\VariableTok{$PW2}\StringTok{"}\NormalTok{ {-}i dev0002{-}live {-}t }\StringTok{\textquotesingle{}cnc302/shutis/mhts/lab/dev0002/\#\textquotesingle{}}\NormalTok{ {-}v}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{{[}ЗК · Ubuntu-1{]}} --- хэрэглэгчийг \textbf{зөвхөн EMQX-ээс} устга (registry-г тойрно):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{curl}\NormalTok{ {-}s {-}o /dev/null {-}w }\StringTok{\textquotesingle{}\%\{http\_code\}\textbackslash{}n\textquotesingle{}}\NormalTok{ {-}u }\StringTok{"}\VariableTok{$EMQX\_API\_KEY}\StringTok{:}\VariableTok{$EMQX\_API\_SECRET}\StringTok{"}\NormalTok{ {-}X DELETE }\KeywordTok{\textbackslash{}}
+  \StringTok{"localhost:18083/api/v5/authentication/password\_based\%3Abuilt\_in\_database/users/dev0002"}
+\ExtensionTok{curl}\NormalTok{ {-}s {-}u }\StringTok{"}\VariableTok{$EMQX\_API\_KEY}\StringTok{:}\VariableTok{$EMQX\_API\_SECRET}\StringTok{"} \StringTok{"localhost:18083/api/v5/clients?username=dev0002"} \KeywordTok{\textbackslash{}}
+  \KeywordTok{|} \ExtensionTok{jq} \StringTok{\textquotesingle{}[.data[].clientid]\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{204}, дараа нь \texttt{{[}"dev0002-live"{]}} --- \textbf{нэвтрэлт устсан ч холбогдсон хэвээр!} Ubuntu-2-ын \texttt{mosquitto\_sub} тасраагүй.
+
+Одоо бүрэн хүчингүй болго:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ provision.py revoke {-}{-}device{-}id dev0002 }\KeywordTok{|} \FunctionTok{tee}\NormalTok{ {-}a out/07{-}revoke.log}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Ubuntu-2-ын \texttt{mosquitto\_sub} одоо л тасарна.
+
+\textbf{7.6 Authenticator-ыг унтраах --- ЗААВАЛ.}
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{authn}\NormalTok{ false}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{authn\ enable=\allowbreak{}false\ →\ HTTP\ 200} (эсвэл \texttt{204}). Шалгах: \textbf{{[}Pi-2{]}} \texttt{cd\ \textasciitilde{}/cnc302/edge\ \&\&\ make\ link} → хэдэн секундын дотор \texttt{bridge/state\ 1} (\texttt{Ctrl\ +\ C}).
+
+\begin{quote}
+Албан ёсны баримт: \href{https://docs.emqx.com/en/emqx/v5.8/guides/access-control/authn/authn.html}{EMQX --- Authentication (chain, ignore/\allowbreak{}deny)} · \href{https://docs.emqx.com/en/emqx/v5.8/guides/access-control/authn/user_management.html}{Manage user data via HTTP API} · \href{https://docs.emqx.com/en/emqx/v5.8/guides/dashboard/connections.html}{Dashboard --- Clients (Kick Out)}. \texttt{DELETE\ /\allowbreak{}api/\allowbreak{}v5/\allowbreak{}clients/\allowbreak{}\{clientid\}} («Kick out client by client ID») нь EMQX-ийн Swagger баримтад (\texttt{http:\allowbreak{}/\allowbreak{}/\allowbreak{}localhost:\allowbreak{}18083/\allowbreak{}api-docs}) бий.
+\end{quote}
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-2.7-ux445ux4afux447ux438ux43dux433ux4afux439-ux431ux43eux43bux433ux43eux445}{%
+\subsubsection{Хүснэгт 2.7 --- Хүчингүй болгох}\label{ux445ux4afux441ux43dux44dux433ux442-2.7-ux445ux4afux447ux438ux43dux433ux4afux439-ux431ux43eux43bux433ux43eux445}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}ll@{}}
+\toprule
+Асуулт & Хариу\tabularnewline
+\midrule
+\endhead
+Шинэ холболт татгалзаж байна уу &\tabularnewline
+Одоо байгаа session тасарсан уу (7.4 ба 7.5-ыг харьцуул) &\tabularnewline
+Хэдэн секундын дараа тасарсан &\tabularnewline
+X.509 бол CRL/OCSP хэрэгтэй юу &\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux430ux43bux445ux430ux43c-8-ux441ux43eux43dux433ux43eux43bux442ux43eux442-thingsboard-ux442ux430ux439-ux445ux430ux440ux44cux446ux443ux443ux43bux430ux445-25-ux43cux438ux43d-ux437ux43a}{%
+\subsection{Алхам 8 --- Сонголтот: ThingsBoard-тай харьцуулах (25 мин) {[}ЗК{]}}\label{ux430ux43bux445ux430ux43c-8-ux441ux43eux43dux433ux43eux43bux442ux43eux442-thingsboard-ux442ux430ux439-ux445ux430ux440ux44cux446ux443ux443ux43bux430ux445-25-ux43cux438ux43d-ux437ux43a}}
+
+\begin{quote}
+Зөвхөн компьютерт \textbf{≥ 16 GB RAM} байвал. 8 GB-тай бол \textbf{алгас}. ThingsBoard-ын албан ёсны заавар хөгжүүлэлт/PoC-д 1 цөм, \textbf{4 GB RAM}-ыг доод шаардлага гэж заасан.
+\end{quote}
+
+\textbf{8.1 Асаах ба хэмжих.}
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302/stack}
+\BuiltInTok{time}\NormalTok{ docker compose {-}f docker{-}compose.yml {-}f docker{-}compose.tb.yml }\KeywordTok{\textbackslash{}}
+  \ExtensionTok{{-}{-}profile}\NormalTok{ core {-}{-}profile tb up {-}d}
+\FunctionTok{sleep}\NormalTok{ 180}
+\ExtensionTok{docker}\NormalTok{ stats {-}{-}no{-}stream cnc302{-}thingsboard}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{8.2 Нэвтрэх.} http://localhost:8080 --- анхдагч нэвтрэлт: \textbf{System Administrator} \texttt{sysadmin@thingsboard.\allowbreak{}org} / \texttt{sysadmin}. Системийн админ төхөөрөмж үүсгэдэггүй --- түрээслэгч (tenant) удирддаг. Демо өгөгдөлтэй суусан бол \texttt{tenant@thingsboard.\allowbreak{}org} / \texttt{tenant}-аар нэвтэр; эс бөгөөс sysadmin-аар \textbf{Tenants → +} шинэ tenant ба tenant admin үүсгэ. Дараа нь tenant admin-аар \textbf{Entities → Devices → + Add device}.
+
+\begin{quote}
+Албан ёсны баримт: \href{https://thingsboard.io/docs/installation/docker/}{ThingsBoard --- Installing using Docker}
+\end{quote}
+
+\hypertarget{ux445ux4afux441ux43dux44dux433ux442-2.8-ux4e9ux4e9ux440ux441ux434ux438ux439ux43d-ux431ux4afux440ux442ux433ux44dux43b-vs-thingsboard}{%
+\subsubsection{Хүснэгт 2.8 --- Өөрсдийн бүртгэл vs ThingsBoard}\label{ux445ux4afux441ux43dux44dux433ux442-2.8-ux4e9ux4e9ux440ux441ux434ux438ux439ux43d-ux431ux4afux440ux442ux433ux44dux43b-vs-thingsboard}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Шалгуур\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+\texttt{registry} (бидний)\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+ThingsBoard\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+RAM (MiB)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Эхлэх хугацаа (сек)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Кодын мөрийн тоо\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textasciitilde500 (\texttt{wc\ -l\ .\allowbreak{}.\allowbreak{}/\allowbreak{}lab02/\allowbreak{}registry/\allowbreak{}app.\allowbreak{}py})\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+(GitHub сангаас тооцоол)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Pi 3B дээр ажиллах уу\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Rule engine, UI, олон түрээслэгч\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+✗\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+✓\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Протокол ил харагдах уу\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+✓\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+✗\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\textbf{8.3 Заавал зогсоох} (санах ой суллана):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{docker}\NormalTok{ compose {-}f docker{-}compose.yml {-}f docker{-}compose.tb.yml {-}{-}profile tb stop thingsboard}
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{ux430ux43bux445ux430ux43c-9-ux433ux430ux440ux430ux43bux442-ux446ux443ux433ux43bux443ux443ux43bux436-git-commit-15-ux43cux438ux43d-ux437ux43api}{%
+\subsection{Алхам 9 --- Гаралт цуглуулж, Git commit (15 мин) {[}ЗК{]}{[}Pi{]}}\label{ux430ux43bux445ux430ux43c-9-ux433ux430ux440ux430ux43bux442-ux446ux443ux433ux43bux443ux443ux43bux436-git-commit-15-ux43cux438ux43d-ux437ux43api}}
+
+\textbf{9.1 Pi дээрх логийг компьютер руу хуулах.}
+
+\textbf{{[}ЗК · Ubuntu-1{]}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ \textasciitilde{}/cnc302}
+\FunctionTok{scp}\NormalTok{ {-}i \textasciitilde{}/.ssh/cnc302 }\StringTok{\textquotesingle{}cnc302@\textless{}PI\_IP\textgreater{}:cnc302/lab02/out/*.log\textquotesingle{}} \StringTok{\textquotesingle{}cnc302@\textless{}PI\_IP\textgreater{}:cnc302/lab02/out/*.csv\textquotesingle{}}\NormalTok{ lab02/out/}
+\FunctionTok{ls}\NormalTok{ lab02/out/*.log}
+\end{Highlighting}
+\end{Shaded}
+
+✓ \texttt{03-lat-*.log}, \texttt{04-ota-*.log}, \texttt{05-*.log} (Pi) ба \texttt{01-bulk-*.log}, \texttt{02-jit.log}, \texttt{07-revoke.log} (компьютер) нэг хавтаст.
+
+\textbf{9.2 Тайлан.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cp}\NormalTok{ docs/report{-}template.md lab02/report.md}
+\ExtensionTok{code}\NormalTok{ lab02/report.md}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{9.3 Зөвхөн лог ба тайланг нэмэх.} \texttt{lab02/out/} нь нууц агуулдаг тул \textbf{бүхэлд нь бүү нэм} --- \texttt{.log}-уудыг л \texttt{-f}-ээр:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ add lab02/report.md}
+\FunctionTok{git}\NormalTok{ add {-}f lab02/out/*.log lab02/out/0*.json}
+\FunctionTok{git}\NormalTok{ status {-}{-}short}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{9.4 Нууц файл ороогүйг шалгах --- commit-оос ӨМНӨ.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ diff {-}{-}cached {-}{-}name{-}only }\KeywordTok{|} \FunctionTok{grep}\NormalTok{ {-}E }\StringTok{\textquotesingle{}\textbackslash{}.crt$|\textbackslash{}.key$|\textbackslash{}.csv$|\textbackslash{}.env$|fw\_ids\textquotesingle{}}
+\FunctionTok{git}\NormalTok{ ls{-}files }\KeywordTok{|} \FunctionTok{grep}\NormalTok{ {-}E }\StringTok{\textquotesingle{}\textbackslash{}.crt$|\textbackslash{}.key$|devices\textbackslash{}.csv|\textbackslash{}.env$\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+✓ Хоёр команд \textbf{юу ч хэвлэхгүй}. Ямар нэг файл гарвал: \texttt{git\ restore\ -\/\allowbreak{}-staged\ \textless{}файл\textgreater{}}.
+
+\textbf{9.5 Commit ба push.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{git}\NormalTok{ commit {-}m }\StringTok{"Лаб 2: бүртгэл, mTLS, OTA, canary тараалт"}
+\FunctionTok{git}\NormalTok{ tag lab02{-}done}
+\FunctionTok{git}\NormalTok{ push }\KeywordTok{\&\&} \FunctionTok{git}\NormalTok{ push {-}{-}tags}
+\end{Highlighting}
+\end{Shaded}
+
+✓ GitHub-ын \textbf{Tags} хэсэгт \texttt{lab02-done}.
+
+\hypertarget{ux445ux44fux43dux430ux43bux442ux44bux43d-ux430ux441ux443ux443ux43bux442ux443ux443ux434}{%
+\section{5. Хяналтын асуултууд}\label{ux445ux44fux43dux430ux43bux442ux44bux43d-ux430ux441ux443ux443ux43bux442ux443ux443ux434}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Хүснэгт 2.1-д bulk бүртгэл шугаман өсөв үү? Хэрэв 100 000 төхөөрөмж бүртгэх бол одоогийн хэрэгжүүлэлт хэр хугацаа шаардах вэ? Хэрхэн хурдасгах вэ (хоёр арга)?
+\item
+  JIT бүртгэлийн эмзэг байдлыг \textbf{X.509-ээр} хэрхэн хаах вэ? Төхөөрөмж дээр хувийн түлхүүр яаж аюулгүй хадгалагдах вэ (Pi 3B-д TPM/Secure Element байхгүй --- энэ юу гэсэн үг вэ)?
+\item
+  Хүснэгт 2.3-д mTLS-ийн саатлын нэмэгдэл хэдэн хувь байв? Таны Pi-гийн \texttt{/proc/cpuinfo}-д \texttt{aes}/\allowbreak\texttt{sha2} байсан уу, \texttt{openssl\ speed} Pi ба компьютер дээр хэд дахин ялгаатай гарав? 1 000 төхөөрөмжтэй флотод энэ ямар үр дагавартай вэ?
+\item
+  Хүснэгт 2.4-т OTA-гийн хурд файлын хэмжээтэй шугаман өсөв үү? Хэрэв хязгаарлагч нь round-trip бол \texttt{chunk\_size}-ыг 4 KiB-аас 64 KiB болговол юу өөрчлөгдөх вэ? Ямар эрсдэл нэмэгдэх вэ?
+\item
+  \texttt{-\/-fail-apply} тохиолдолд манай агент \texttt{previous.bin}-ээс сэргээв. Жинхэнэ төхөөрөмжид (жишээ нь ESP32) энэ хэрхэн хийгддэг вэ? A/B хуваалт хэдэн \% илүү флеш шаарддаг вэ?
+\item
+  Canary 20\% нь 5 000 төхөөрөмжийн флотод 1 000 төхөөрөмж болно. Энэ хэт олон уу? Canary-гийн хэмжээг юугаар тодорхойлох вэ?
+\item
+  Алхам 7-д зөвхөн хэрэглэгчийг устгахад \textbf{одоо байгаа} холболт тасраагүй. Энэ ямар халдлагын боломж олгох вэ? \texttt{registry} хөөх алхмыг нэмсэн ч ямар цоорхой үлдэх вэ (жишээ нь X.509-ээр холбогдсон төхөөрөмж)? MQTT 5.0-ийн ямар боломж (\texttt{Session\ Expiry\ Interval}, сервер талаас илгээх \texttt{DISCONNECT}) үүнд тусалж болох вэ?
+\end{enumerate}
+
+\hypertarget{ux445ux4afux43bux44dux44dux43bux433ux44dux43d-ux4e9ux433ux4e9ux445-ux437ux4afux439ux43b}{%
+\section{6. Хүлээлгэн өгөх зүйл}\label{ux445ux4afux43bux44dux44dux43bux433ux44dux43d-ux4e9ux433ux4e9ux445-ux437ux4afux439ux43b}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+\# & Зүйл & Байрлал\tabularnewline
+\midrule
+\endhead
+1 & Тайлан (Хүснэгт 2.1--2.7, сонголтоор 2.8) & \texttt{lab02/report.md} → PDF\tabularnewline
+2 & OTA-гийн дөрвөн хувилбарын лог & \texttt{lab02/out/*.log}\tabularnewline
+3 & Багийн таних тэмдгийн стратеги (½ хуудас) & тайлангийн хавсралт\tabularnewline
+4 & Git tag & \texttt{lab02-done}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+СТОП: Сертификат, түлхүүр, \texttt{devices.csv} \textbf{Git-д орохгүй}.
+
+\hypertarget{ux4afux43dux44dux43bux433ux44dux44dux43dux438ux439-ux448ux430ux43bux433ux443ux443ux440-10-ux43eux43dux43eux43e}{%
+\section{7. Үнэлгээний шалгуур (10 оноо)}\label{ux4afux43dux44dux43bux433ux44dux44dux43dux438ux439-ux448ux430ux43bux433ux443ux443ux440-10-ux43eux43dux43eux43e}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}ll@{}}
+\toprule
+Шалгуур & Оноо\tabularnewline
+\midrule
+\endhead
+Bulk + JIT + mTLS ажиллаж байна (амьд үзүүлнэ) & 3\tabularnewline
+OTA-гийн 4 хувилбар бүгд хэмжигдсэн, Хүснэгт 2.4--2.5 бүрэн & 3\tabularnewline
+Canary + rollback ажилласан, тоогоор баримтжуулсан & 2\tabularnewline
+Таних тэмдгийн стратеги үндэслэлтэй & 1\tabularnewline
+Git цэвэр, нууц файл ороогүй & 1\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux442ux4afux433ux44dux44dux43cux44dux43b-ux430ux43bux434ux430ux430}{%
+\section{8. Түгээмэл алдаа}\label{ux442ux4afux433ux44dux44dux43cux44dux43b-ux430ux43bux434ux430ux430}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Шинж\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Шалтгаан\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Шийдэл\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{ModuleNotFoundError:\ No\ module\ named\ \textquotesingle{}httpx\textquotesingle{}}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{tools/\allowbreak{}requirements.\allowbreak{}txt} шинэчлэгдсэнийг суулгаагүй / venv идэвхгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+§2.4\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{ModuleNotFoundError:\ No\ module\ named\ \textquotesingle{}paho\textquotesingle{}} (Pi)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{python3} гэж бичсэн\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{\$PY} (§2.3)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{✗\ бүртгэлийн\ үйлчилгээнд\ хүрэхгүй\ байна}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{registry} асаагүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+{[}ЗК{]} \texttt{cd\ \textasciitilde{}/cnc302/stack\ \&\&\ make\ up}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{devices.csv}-д \texttt{emqx\ =\ skipped}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{EMQX\_\allowbreak{}API\_\allowbreak{}KEY} хоосон\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Алхам 0.1--0.3\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{devices.csv}-д \texttt{emqx\ =\allowbreak{}\ error\ 404}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+authenticator үүсгээгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Алхам 0.4\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{curl\ \ldots{}\ /\allowbreak{}nodes} → \texttt{null} / 401\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+API key/secret буруу хуулагдсан\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Алхам 0.1-ээс шинээр үүсгэ\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+EMQX 8883 \texttt{running:\ false}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{server.key} уншигдахгүй эсвэл файл хуулагдаагүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Алхам 3.3 (\texttt{cp}, \texttt{chmod\ 644}), \texttt{docker\ compose\ logs\ emqx}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+mTLS: \texttt{host\ name\ verification\ failed}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+серверийн сертификатын SAN-д \texttt{\textless{}LAPTOP\_\allowbreak{}IP\textgreater{}} алга, эсвэл IP өөрчлөгдсөн\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{CLOUD\_\allowbreak{}HOST=\allowbreak{}\textless{}LAPTOP\_\allowbreak{}IP\textgreater{}\ bash\ make\_\allowbreak{}certs.\allowbreak{}sh\ server} → Алхам 3.3-ыг дахин\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+mTLS: \texttt{certificate\ verify\ failed} зөв сертификаттай ч\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Pi-гийн цаг буруу\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+{[}Pi{]} \texttt{timedatectl\ status} (SETUP Б.6)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Сертификатгүй клиент 8883-т холбогдчихлоо\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{verify\_peer} / \texttt{fail\_\allowbreak{}if\_\allowbreak{}no\_\allowbreak{}peer\_\allowbreak{}cert} тохируулаагүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Алхам 3.4\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{openssl\ verify} → error 10\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+сертификат хугацаа дууссан\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{bash\ make\_\allowbreak{}certs.\allowbreak{}sh\ device\ \textless{}нэр\textgreater{}} дахин\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+OTA: агент 180 сек хүлээгээд гарна\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{offer}-ийг агентаас ӨМНӨ дуудсан (offer retained биш)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+агентыг эхлүүлж \texttt{санал\ хүлээж\ байна\ldots{}} гартал хүлээгээд \texttt{offer}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+OTA: \texttt{offer:\allowbreak{}\ command\ not\ found} / \texttt{FW} хоосон\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Ubuntu цонх солигдсон\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Алхам 4.1-ийн ⚠\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+OTA: гүүрээр санал ирэхгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+гүүр тасарсан / \texttt{SITE} зөрсөн\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{make\ link}; troubleshooting §2\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+OTA хэт удаан (\textgreater5 мин)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+throttling эсвэл Wi-Fi\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{vcgencmd\ get\_\allowbreak{}throttled}, кабель\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Лог \texttt{tee}-д хоцорч гарна\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Python гаралтаа буферлэсэн\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{python\ -u} / \texttt{\$PY\ -u}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Canary: агентууд санал авахгүй гарсан\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+6.2-оос хойш 3 минут өнгөрсөн\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+6.2-ыг дахин асаагаад шууд 6.3\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{promote} → HTTP 409 \texttt{canary\ дуусаагүй}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+canary-гийн бүх төхөөрөмж UPDATED болоогүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+10 сек хүлээгээд дахин\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{promote} → HTTP 409 \texttt{canary-д\ N\ алдаа}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+canary-д алдаа гарсан\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\textbf{зөв ажиллаж байна} --- 6.5\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Алхам 7-ийн дараа гүүр/агент холбогдохгүй\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+authenticator идэвхтэй хэвээр\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+{[}ЗК{]} \texttt{authn\ false} (Алхам 7.6)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{scp}: \texttt{UNPROTECTED\ PRIVATE\ KEY\ FILE}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+түлхүүрийг \texttt{/mnt/c/...}-ээс шууд ашигласан\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Лаб 1 Алхам 8.1 --- \texttt{\textasciitilde{}/.ssh/}-д хуулж \texttt{chmod\ 600}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
+
+\hypertarget{ux44dux445-ux441ux443ux440ux432ux430ux43bux436}{%
+\section{9. Эх сурвалж}\label{ux44dux445-ux441ux443ux440ux432ux430ux43bux436}}
+
+\begingroup\scriptsize\begin{longtable}[]{@{}llll@{}}
+\toprule
+\begin{minipage}[b]{0.22\columnwidth}\raggedright
+\#\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Эх сурвалж\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Юуг баталгаажуулсан\strut
+\end{minipage} & \begin{minipage}[b]{0.22\columnwidth}\raggedright
+Хандсан\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.emqx.com/en/emqx/v5.8/guides/api.html}{EMQX 5.\allowbreak{}8 --- REST API}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+суурь зам \texttt{/api/v5}, API key/secret-ээр HTTP Basic, самбарын нэвтрэлт REST-д ажиллахгүй, 201/204/404/409 кодууд\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.emqx.com/en/emqx/v5.8/guides/api-keys.html}{EMQX 5.\allowbreak{}8 --- API Keys}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+System → API Key → Create; secret нэг л удаа харагдана\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+3\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.emqx.com/en/emqx/v5.8/guides/access-control/authn/authn.html}{EMQX 5.\allowbreak{}8 --- Authentication}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+анхдагчаар нээлттэй; сүүлийн authenticator-т олдоогүй бол татгалзана; ID \texttt{password\_\allowbreak{}based:\allowbreak{}built\_\allowbreak{}in\_\allowbreak{}database}, \texttt{:} → \texttt{\%3A}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.emqx.com/en/emqx/v5.8/guides/access-control/authn/mnesia.html}{EMQX 5.\allowbreak{}8 --- Built-in Database}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{mechanism}, \texttt{backend}, \texttt{user\_\allowbreak{}id\_\allowbreak{}type}, \texttt{password\_\allowbreak{}hash\_\allowbreak{}algorithm}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+5\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.emqx.com/en/emqx/v5.8/guides/access-control/authn/user_management.html}{EMQX 5.\allowbreak{}8 --- Manage user data via HTTP API}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{/\allowbreak{}api/\allowbreak{}v5/\allowbreak{}authentication/\allowbreak{}\{id\}/users}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+6\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.emqx.com/en/emqx/v5.8/guides/network/emqx-mqtt-tls.html}{EMQX 5.\allowbreak{}8 --- Enable SSL/\allowbreak{}TLS Connection}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+8883 анхдагчаар нэг талын; mTLS-д \texttt{verify\ =\allowbreak{}\ verify\_\allowbreak{}peer}, \texttt{fail\_\allowbreak{}if\_\allowbreak{}no\_\allowbreak{}peer\_\allowbreak{}cert\ =\allowbreak{}\ true}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+7\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.emqx.com/en/emqx/v5.8/guides/configuration/configuration.html}{EMQX 5.\allowbreak{}8 --- Configuration}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+орчны хувьсагч: \texttt{EMQX\_} угтвар, \texttt{.} → \texttt{\_\allowbreak{}\_\allowbreak{}}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+8\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.emqx.com/en/emqx/v5.8/guides/network/crl.html}{EMQX 5.\allowbreak{}8 --- CRL Check}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+CRL-ийг сертификатын CRL Distribution Point-оос татна; зөвхөн \texttt{ssl} сонсогч\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+9\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.emqx.com/en/emqx/v5.8/guides/dashboard/connections.html}{EMQX 5.\allowbreak{}8 --- Dashboard: Clients}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+Kick Out\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+10\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://mosquitto.org/man/mosquitto_pub-1.html}{mosquitto\_pub(1)}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{-\/-cafile}, \texttt{-\/-cert}, \texttt{-\/-key}, \texttt{-d}, \texttt{-\/-insecure}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+11\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.openssl.org/3.0/man1/openssl-req/}{openssl-req(1)} · \href{https://docs.openssl.org/3.0/man1/openssl-x509/}{openssl-x509(1)} · \href{https://docs.openssl.org/3.0/man1/openssl-verify/}{openssl-verify(1)}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{-subj}, \texttt{-x509}, \texttt{-req\ -CA\ -CAkey\ -CAcreateserial\ -extfile}, \texttt{-ext}, \texttt{-CAfile}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+12\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://docs.openssl.org/3.0/man5/x509v3_config/}{x509v3\_config(5)}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{subjectAltName}, \texttt{extendedKeyUsage\ =\allowbreak{}\ serverAuth\ /\allowbreak{}\ clientAuth}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+13\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://eclipse.dev/paho/files/paho.mqtt.python/html/migrations.html}{Eclipse Paho Python --- Migrations (2.\allowbreak{}0)} · \href{https://eclipse.dev/paho/files/paho.mqtt.python/html/client.html}{Client}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{CallbackAPIVersion.\allowbreak{}VERSION2}, \texttt{on\_\allowbreak{}connect(client,\ userdata,\ flags,\ reason\_\allowbreak{}code,\ properties)}, \texttt{on\_\allowbreak{}disconnect(\ldots{},\ flags,\ reason\_\allowbreak{}code,\ properties)}, \texttt{tls\_set}, \texttt{username\_\allowbreak{}pw\_\allowbreak{}set}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+14\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://fastapi.tiangolo.com/tutorial/request-files/}{FastAPI --- Request Files} · \href{https://fastapi.tiangolo.com/advanced/events/}{Lifespan Events}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{UploadFile} нь \texttt{python-multipart} шаардана; \texttt{lifespan}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+15\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://www.raspberrypi.com/documentation/computers/processors.html\#bcm2837}{Raspberry Pi --- BCM2837} (эх: \href{https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/processors/bcm2837.adoc}{bcm2837.adoc})\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+Cortex-A53 (Armv8); крипто өргөтгөлийн тухай дурдаагүй\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.22\columnwidth}\raggedright
+16\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\href{https://thingsboard.io/docs/installation/docker/}{ThingsBoard --- Installing using Docker}\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+\texttt{sysadmin@thingsboard.\allowbreak{}org} / \texttt{sysadmin}; \texttt{tenant@\ldots{}} зөвхөн демо өгөгдөлтэй; Dev/PoC 4 GB RAM\strut
+\end{minipage} & \begin{minipage}[t]{0.22\columnwidth}\raggedright
+2026-09\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}\endgroup
