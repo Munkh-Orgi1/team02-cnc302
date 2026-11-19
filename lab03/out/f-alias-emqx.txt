@@ -1,0 +1,16 @@
+
+════════════════════════════════════════════════════════════════════
+  Topic Alias (MQTT 5.0)
+════════════════════════════════════════════════════════════════════
+Брокерын CONNACK → Topic Alias Maximum = 65535
+Сэдэв: cnc302/lab03/ulaanbaatar/campus-north/building-a/floor-3/room-312/hvac/unit-07/telemetry
+  урт: 88 байт, ачаалал: 11 байт, QoS 1
+
+  Нэг PUBLISH (MQTT түвшин, TCP/IP-гүй):
+    alias-гүй : 106 Б   alias-тай (эхнийх): 109 Б   alias-тай (дараагийнх): 21 Б
+  Alias-гүй  : 1000 × 106 = 106,000 байт
+  Alias-тай  : 109 + 999 × 21 = 21,088 байт
+  Хэмнэлт    : 80.1%  (PUBACK, TCP/IP толгой, keepalive тооцоонд ороогүй)
+
+→ 1000 мессеж alias-тай илгээв, 0.17 сек
+Брокерын хүлээн авсан байтын тоолуурыг (EMQX: bytes.received, mosquitto: $SYS/broker/bytes/received) өмнө/дараа нь харьцуул.

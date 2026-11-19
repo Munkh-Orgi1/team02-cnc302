@@ -1,0 +1,459 @@
+→ '#' сэдвийг 40 секунд сонсож байна…
+
+════════════════════════════════════════════════════════════════════════
+  UNS МОД — 210 өвөрмөц сэдэв
+════════════════════════════════════════════════════════════════════════
+├─ cnc302
+│  ├─ UB
+│  │  └─ Campus
+│  │     └─ Line 1
+│  │        └─ DEV-1
+│  │           └─ temp   [1 мсж,  0.00/с, 8Б дундаж, QoS0]
+│  ├─ shutis
+│  │  └─ mhts
+│  │     ├─ lab
+│  │     │  ├─ pi-team02
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 39Б дундаж, retained, QoS0]
+│  │     │  └─ pi3b-team02
+│  │     │     ├─ bridge
+│  │     │     │  └─ state   [1 мсж,  0.00/с, 1Б дундаж, retained, QoS0]
+│  │     │     └─ status   [1 мсж,  0.00/с, 39Б дундаж, retained, QoS0]
+│  │     ├─ line01
+│  │     │  ├─ dev0000
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0002
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0003
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0004
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0006
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0008
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0010
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0012
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0014
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0016
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0018
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0020
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0022
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0024
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0026
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0028
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0030
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0032
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0034
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0036
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0038
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0040
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0042
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0044
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0046
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0048
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0050
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0052
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0054
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0056
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0058
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0060
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0062
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0064
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0066
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0068
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0070
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0072
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0074
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0076
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0078
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0080
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0082
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0084
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0086
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0088
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0090
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0092
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0094
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0096
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0098
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0100
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0102
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0104
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0106
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0108
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0110
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0112
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0114
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0116
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0118
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0120
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0122
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0124
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0126
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0128
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0130
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0132
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0134
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0136
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0138
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0140
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0142
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0144
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0146
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0148
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0150
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0152
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0154
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0156
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0158
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0160
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0162
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0164
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0166
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0168
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0170
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0172
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0174
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0176
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0178
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0180
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0182
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0184
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0186
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0188
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0190
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0192
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0194
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0196
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  └─ dev0198
+│  │     │     └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     ├─ line02
+│  │     │  ├─ dev0001
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0003
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0004
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0005
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0007
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0009
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0011
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0013
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0015
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0017
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0019
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0021
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0023
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0025
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0027
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0029
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0031
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0033
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0035
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0037
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0039
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0041
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0043
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0045
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0047
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0049
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0051
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0053
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0055
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0057
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0059
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0061
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0063
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0065
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0067
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0069
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0071
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0073
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0075
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0077
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0079
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0081
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0083
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0085
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0087
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0089
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0091
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0093
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0095
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0097
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0099
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0101
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0103
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0105
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0107
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0109
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0111
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0113
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0115
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0117
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0119
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0121
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0123
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0125
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0127
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0129
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0131
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0133
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0135
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0137
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0139
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0141
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0143
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0145
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0147
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0149
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0151
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0153
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0155
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0157
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0159
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0161
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0163
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0165
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0167
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0169
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0171
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0173
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0175
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0177
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0179
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0181
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0183
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0185
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0187
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0189
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0191
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0193
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0195
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  ├─ dev0197
+│  │     │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     │  └─ dev0199
+│  │     │     └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │     └─ line03
+│  │        ├─ dev0002
+│  │        │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  │        └─ dev0005
+│  │           └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+│  └─ ub
+│     └─ campus
+│        └─ line01
+│           └─ dev1
+│              └─ telemetry
+│                 └─ raw   [1 мсж,  0.00/с, 2Б дундаж, QoS0]
+└─ sensors
+   └─ room12
+      └─ temperature   [1 мсж,  0.00/с, 2Б дундаж, QoS0]
+
+Нийт: 210 мессеж, 3.5 KiB, 5.2 мсж/с
+
+════════════════════════════════════════════════════════════════════════
+  НЭРШЛИЙН ШАЛГАЛТ
+════════════════════════════════════════════════════════════════════════
+✗ cnc302/UB/Campus/Line 1/DEV-1/temp
+    · суваг 'temp' зөвшөөрөгдөөгүй (anomaly|attributes|bridge|cmd|config|event|health|ota|status|telemetry)
+    · 1-р хэсэг 'UB': зөвхөн жижиг үсэг, тоо, . _ - зөвшөөрнө, 1–32 тэмдэгт, эхнийх нь үсэг/тоо
+    · 2-р хэсэг 'Campus': зөвхөн жижиг үсэг, тоо, . _ - зөвшөөрнө, 1–32 тэмдэгт, эхнийх нь үсэг/тоо
+    · 3-р хэсэг 'Line 1': зөвхөн жижиг үсэг, тоо, . _ - зөвшөөрнө, 1–32 тэмдэгт, эхнийх нь үсэг/тоо
+    · 4-р хэсэг 'DEV-1': зөвхөн жижиг үсэг, тоо, . _ - зөвшөөрнө, 1–32 тэмдэгт, эхнийх нь үсэг/тоо
+✗ cnc302/ub/campus/line01/dev1/telemetry/raw
+    · 7 хэсэгтэй, 6 байх ёстой (prefix/site/area/line/device/channel)
+✗ sensors/room12/temperature
+    · угтвар 'sensors' ≠ 'cnc302'
+    · 3 хэсэгтэй, 6 байх ёстой (prefix/site/area/line/device/channel)
+
+3/210 сэдэв схем зөрчсөн.

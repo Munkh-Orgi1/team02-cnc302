@@ -1,0 +1,2 @@
+timestamp,role,tag,name,cpu_pct,mem_usage,mem_pct,net_io,block_io,pids
+2026-11-19T17:04:14+08:00,edge,single,cnc302-mosquitto,0.06%,3.371MiB / 128MiB,2.63%,18.5kB / 18.4kB,7.31MB / 0B,3

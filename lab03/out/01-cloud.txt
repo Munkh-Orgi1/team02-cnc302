@@ -1,0 +1,19 @@
+────────────────────────────────────────────────────────────────────────
+ҮҮРЭГ      : cloud — зөөврийн компьютер (үүлний давхарга)
+Огноо      : 2026-11-19T17:04:13+08:00
+Хост       : DESKTOP-74S76KN
+Цөм        : 16 ширхэг
+Санах ой   : 5925 MiB нийт, 3065 MiB боломжтой
+Swap       : 7 MiB ашиглагдсан
+Ачаалал    : 0.28 0.33 0.52
+Диск       : 1007G нийт, 954G сул
+Docker     : Docker version 29.9.2, build a82e528
+Төсөл      : cnc302-cloud
+────────────────────────────────────────────────────────────────────────
+→ Бичигдлээ: lab03/out/stack-cloud-20261119-170413.csv
+timestamp                  role   tag     name                cpu_pct  mem_usage            mem_pct  net_io           block_io         pids
+2026-11-19T17:04:15+08:00  cloud  single  cnc302-thingsboard  9.12%    1.378GiB / 2.441GiB  56.44%   7.46MB / 155kB   178MB / 393MB    253
+2026-11-19T17:04:15+08:00  cloud  single  cnc302-emqx         1.24%    250.1MiB / 1GiB      24.42%   12.5MB / 20.5MB  39.3MB / 11.4MB  89
+2026-11-19T17:04:15+08:00  cloud  single  cnc302-registry     0.16%    72.5MiB / 384MiB     18.88%   6.96MB / 10MB    20.2MB / 21.6MB  8
+2026-11-19T17:04:15+08:00  cloud  single  cnc302-grafana      0.21%    73.41MiB / 512MiB    14.34%   323kB / 148kB    36MB / 1.01MB    24
+2026-11-19T17:04:15+08:00  cloud  single  cnc302-influxdb     0.34%    43.41MiB / 1GiB      4.24%    259kB / 142kB    24.4MB / 14.2MB  69

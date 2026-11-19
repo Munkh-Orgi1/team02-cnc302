@@ -1,0 +1,6 @@
+timestamp,role,tag,name,cpu_pct,mem_usage,mem_pct,net_io,block_io,pids
+2026-11-19T17:04:15+08:00,cloud,single,cnc302-thingsboard,9.12%,1.378GiB / 2.441GiB,56.44%,7.46MB / 155kB,178MB / 393MB,253
+2026-11-19T17:04:15+08:00,cloud,single,cnc302-emqx,1.24%,250.1MiB / 1GiB,24.42%,12.5MB / 20.5MB,39.3MB / 11.4MB,89
+2026-11-19T17:04:15+08:00,cloud,single,cnc302-registry,0.16%,72.5MiB / 384MiB,18.88%,6.96MB / 10MB,20.2MB / 21.6MB,8
+2026-11-19T17:04:15+08:00,cloud,single,cnc302-grafana,0.21%,73.41MiB / 512MiB,14.34%,323kB / 148kB,36MB / 1.01MB,24
+2026-11-19T17:04:15+08:00,cloud,single,cnc302-influxdb,0.34%,43.41MiB / 1GiB,4.24%,259kB / 142kB,24.4MB / 14.2MB,69

@@ -1,0 +1,20 @@
+
+════════════════════════════════════════════════════════════════════
+  Reason Code (MQTT 5.0)
+════════════════════════════════════════════════════════════════════
+  CONNACK reason code: Success  (Success)
+  SUBACK  reason code: Granted QoS 2
+  PUBACK  reason code: Success
+
+  Алдаа үүсгэх туршилт: Topic Alias > Topic Alias Maximum
+  Topic Alias Maximum = 65535 (дээд боломжит утга) — хэтрүүлэх боломжгүй.
+
+Тайлбар (MQTT 5.0 §2.4, Хүснэгт 2-6):
+  0   0x00 Success / Granted QoS 0 — амжилттай
+  2   0x02 Granted QoS 2           — SUBACK: QoS 2-оор захиалга зөвшөөрөв
+  135 0x87 Not authorized          — эрхгүй (ACL/authorization дүрмээр)
+  144 0x90 Topic Name invalid      — сэдвийн нэр буруу
+  148 0x94 Topic Alias invalid     — alias хязгаараас хэтэрсэн (DISCONNECT)
+  151 0x97 Quota exceeded          — хязгаар хэтэрсэн
+
+Эрхгүй (135) тохиолдлыг үзэхийн тулд EMQX самбар дээр Access Control → Authorization дүрэм нэмээд дахин ажиллуулна уу.

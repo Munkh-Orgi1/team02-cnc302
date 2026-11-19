@@ -1,0 +1,4 @@
+path,host,qos,payload_bytes,sent,received,lost,loss_pct,duplicates,p50_ms,p95_ms,p99_ms,max_ms,mean_ms,throughput_msg_s,publish_span_s,publish_rate_msg_s,subscribers
+bridge,localhost,0,200,500,500,0,0.0,0,26.681,45.848,47.366,53.788,26.819,94.2,5.287,94.6,1
+bridge,localhost,1,200,500,500,0,0.0,0,3.771,4.687,4.953,8.466,3.904,95.3,5.259,95.1,1
+bridge,localhost,2,200,500,500,0,0.0,0,5.681,6.405,6.934,9.819,5.744,94.7,5.296,94.4,1
