@@ -1,0 +1,2 @@
+path,host,qos,payload_bytes,sent,received,lost,loss_pct,duplicates,p50_ms,p95_ms,p99_ms,max_ms,mean_ms,throughput_msg_s,publish_span_s,publish_rate_msg_s,subscribers
+lan,172.16.152.167,1,200,300,300,0,0.0,0,141.311,2573.883,5807.407,5938.885,623.64,14.6,15.18,19.8,1

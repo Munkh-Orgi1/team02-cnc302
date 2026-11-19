@@ -1,0 +1,5 @@
+NAME              MEM USAGE / LIMIT   CPU %
+cnc302-grafana    68.42MiB / 512MiB   0.82%
+cnc302-registry   50.16MiB / 384MiB   0.34%
+cnc302-influxdb   33.21MiB / 1GiB     0.46%
+cnc302-emqx       229.4MiB / 1GiB     0.92%

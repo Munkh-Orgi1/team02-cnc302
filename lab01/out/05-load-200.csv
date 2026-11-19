@@ -1,0 +1,20 @@
+timestamp,role,tag,name,cpu_pct,mem_usage,mem_pct,net_io,block_io,pids
+2026-11-19T10:21:02+08:00,edge,watch,cnc302-mosquitto,0.83%,4.43MiB / 128MiB,3.46%,10.4MB / 8.13MB,385kB / 90.1kB,23
+2026-11-19T10:21:08+08:00,edge,watch,cnc302-mosquitto,0.40%,4.594MiB / 128MiB,3.59%,10.5MB / 8.17MB,385kB / 90.1kB,23
+2026-11-19T10:21:14+08:00,edge,watch,cnc302-mosquitto,0.54%,4.617MiB / 128MiB,3.61%,10.6MB / 8.18MB,385kB / 360kB,24
+2026-11-19T10:21:21+08:00,edge,watch,cnc302-mosquitto,0.68%,5.281MiB / 128MiB,4.13%,10.7MB / 8.2MB,385kB / 360kB,24
+2026-11-19T10:21:27+08:00,edge,watch,cnc302-mosquitto,0.38%,5.285MiB / 128MiB,4.13%,10.7MB / 8.23MB,385kB / 360kB,24
+2026-11-19T10:21:33+08:00,edge,watch,cnc302-mosquitto,0.78%,5.32MiB / 128MiB,4.16%,10.8MB / 8.3MB,385kB / 360kB,24
+2026-11-19T10:21:40+08:00,edge,watch,cnc302-mosquitto,0.25%,4.781MiB / 128MiB,3.74%,10.8MB / 8.34MB,385kB / 360kB,24
+2026-11-19T10:21:46+08:00,edge,watch,cnc302-mosquitto,0.32%,4.996MiB / 128MiB,3.90%,10.8MB / 8.38MB,385kB / 360kB,25
+2026-11-19T10:21:52+08:00,edge,watch,cnc302-mosquitto,1.17%,4.547MiB / 128MiB,3.55%,10.9MB / 8.49MB,385kB / 360kB,25
+2026-11-19T10:21:59+08:00,edge,watch,cnc302-mosquitto,0.30%,5.266MiB / 128MiB,4.11%,10.9MB / 8.52MB,385kB / 360kB,25
+2026-11-19T10:22:05+08:00,edge,watch,cnc302-mosquitto,7.96%,5.203MiB / 128MiB,4.06%,11.2MB / 8.69MB,385kB / 360kB,25
+2026-11-19T10:22:11+08:00,edge,watch,cnc302-mosquitto,4.36%,4.645MiB / 128MiB,3.63%,12MB / 9.59MB,385kB / 360kB,26
+2026-11-19T10:22:18+08:00,edge,watch,cnc302-mosquitto,1.86%,4.531MiB / 128MiB,3.54%,12.3MB / 9.86MB,385kB / 389kB,26
+2026-11-19T10:22:24+08:00,edge,watch,cnc302-mosquitto,9.56%,8.504MiB / 128MiB,6.64%,14.2MB / 10.2MB,385kB / 389kB,26
+2026-11-19T10:22:30+08:00,edge,watch,cnc302-mosquitto,11.16%,6.965MiB / 128MiB,5.44%,15.8MB / 12.2MB,385kB / 389kB,26
+2026-11-19T10:22:37+08:00,edge,watch,cnc302-mosquitto,0.37%,6.914MiB / 128MiB,5.40%,16MB / 12.5MB,385kB / 389kB,26
+2026-11-19T10:22:43+08:00,edge,watch,cnc302-mosquitto,1.03%,7.023MiB / 128MiB,5.49%,16MB / 12.5MB,385kB / 389kB,27
+2026-11-19T10:22:49+08:00,edge,watch,cnc302-mosquitto,0.26%,7.391MiB / 128MiB,5.77%,16.1MB / 12.5MB,385kB / 389kB,27
+2026-11-19T10:22:56+08:00,edge,watch,cnc302-mosquitto,0.43%,7.52MiB / 128MiB,5.87%,16.1MB / 12.6MB,385kB / 389kB,27
