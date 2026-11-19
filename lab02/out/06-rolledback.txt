@@ -1,0 +1,2 @@
+out/fleet/ota0019.log
+out/fleet/ota0020.log

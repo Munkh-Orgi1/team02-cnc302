@@ -1,0 +1,29 @@
+===== 3.6 TLS connect (8883, mTLS) =====
+Client null sending CONNECT
+Client null received CONNACK (0)
+Client null sending PUBLISH (d0, q0, r0, m1, 'cnc302/shutis/mhts/lab/pi3b-team02/telemetry', ... (12 bytes))
+Client null sending DISCONNECT
+
+real	0m0.166s
+user	0m0.046s
+sys	0m0.013s
+
+===== 3.6 baseline plain (1883) =====
+Client null sending CONNECT
+Client null received CONNACK (0)
+Client null sending PUBLISH (d0, q0, r0, m1, 'cnc302/shutis/mhts/lab/pi3b-team02/telemetry', ... (13 bytes))
+Client null sending DISCONNECT
+
+real	0m0.054s
+user	0m0.009s
+sys	0m0.003s
+
+===== 3.7 no client cert (expect reject) =====
+Error: The connection was lost.
+Client null sending CONNECT
+OpenSSL Error[0]: error:0A00045C:SSL routines::tlsv13 alert certificate required
+rc=7
+
+===== 3.8 rogue self-signed (expect reject) =====
+Error: The connection was lost.
+rc=7

@@ -1,0 +1,6 @@
+  8883 run1 real	0m0.130s
+  1883 run1 real	0m0.027s
+  8883 run2 real	0m0.207s
+  1883 run2 real	0m0.049s
+  8883 run3 real	0m0.149s
+  1883 run3 real	0m0.056s

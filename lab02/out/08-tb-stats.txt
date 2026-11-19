@@ -1,0 +1,6 @@
+NAME                 MEM USAGE / LIMIT     MEM %     CPU %
+cnc302-thingsboard   1.034GiB / 2.441GiB   42.37%    3.70%
+cnc302-emqx          244.7MiB / 1GiB       23.90%    2.33%
+cnc302-registry      75.55MiB / 384MiB     19.67%    0.34%
+cnc302-grafana       69.3MiB / 512MiB      13.54%    0.49%
+cnc302-influxdb      34.8MiB / 1GiB        3.40%     0.35%

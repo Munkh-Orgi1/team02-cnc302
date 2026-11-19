@@ -1,0 +1,5 @@
+-- with credentials --
+нэвтрэлт OK
+-- anonymous --
+Connection error: Connection Refused: bad user name or password.
+Error: The connection was refused.

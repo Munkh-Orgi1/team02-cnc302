@@ -1,0 +1,1 @@
+{"rollout":{"id":"8c1f7c84","fw_id":"dcbcae17ce94","canary":100,"created_at":1795062478,"state":"running"},"summary":{"UPDATED":1},"success_rate":100.0,"targets":[{"device_id":"pi3b-team02","wave":0,"state":"UPDATED","updated_at":1795062486}]}

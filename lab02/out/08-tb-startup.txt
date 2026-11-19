@@ -1,0 +1,2 @@
+  elapsed=36s
+GET /login → HTTP 200

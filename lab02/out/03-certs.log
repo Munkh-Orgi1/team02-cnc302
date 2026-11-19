@@ -1,0 +1,18 @@
+→ CA үүсгэж байна…
+→ Серверийн (брокерийн) сертификат: CN=cnc302-cloud
+  SAN: DNS:cnc302-cloud, DNS:localhost, DNS:emqx, IP:127.0.0.1, IP:172.16.152.167
+Certificate request self-signature ok
+subject=C=MN, ST=Ulaanbaatar, O=MUST, OU=CNC302, CN=cnc302-cloud
+→ Бэлэн: ca.crt, server.crt, server.key
+→ Төхөөрөмжийн сертификат: CN=pi3b-team02
+Certificate request self-signature ok
+subject=C=MN, ST=Ulaanbaatar, O=MUST, OU=CNC302, CN=pi3b-team02
+sha256 Fingerprint=66:58:56:21:D4:5B:94:27:8B:53:DE:06:52:CA:C8:44:86:F8:18:DD:28:2E:F7:22:F1:65:B7:4F:A7:7A:C9:E1
+→ Төхөөрөмжийн сертификат: CN=dev0001
+Certificate request self-signature ok
+subject=C=MN, ST=Ulaanbaatar, O=MUST, OU=CNC302, CN=dev0001
+sha256 Fingerprint=0B:B5:42:23:C3:7B:A7:D5:1E:34:98:07:53:4E:E7:A3:07:53:45:EA:5D:19:B5:4F:E5:3E:08:2C:EF:0C:79:CE
+ca.crt            дуусах: Nov 18 03:45:02 2031 GMT
+dev0001.crt       дуусах: Nov 19 03:45:02 2027 GMT
+pi3b-team02.crt   дуусах: Nov 19 03:45:02 2027 GMT
+server.crt        дуусах: Nov 19 03:45:02 2027 GMT

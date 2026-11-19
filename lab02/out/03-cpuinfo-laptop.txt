@@ -1,0 +1,3 @@
+ Intel(R) Core(TM) i7-10875H CPU @ 2.30GHz
+type             16 bytes     64 bytes    256 bytes   1024 bytes   8192 bytes  16384 bytes
+AES-128-GCM      39589.18k   157371.24k   505056.60k  1304884.91k  2569355.26k  3096155.48k

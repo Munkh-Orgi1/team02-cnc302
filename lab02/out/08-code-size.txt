@@ -1,0 +1,3 @@
+our registry app.py: 508 lines
+our ota_agent.py:    266 lines
+our total (app+agent+provision+certs): 1044 lines

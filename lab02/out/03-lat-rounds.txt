@@ -1,0 +1,15 @@
+--- round 1: 8883 mTLS ---
+round=1 port=8883 p50=0 p95=15.498 p99=39.192 max=60.602 loss=0.0
+--- round 1: 1883 plain ---
+round=1 port=1883 p50=0 p95=39.395 p99=124.492 max=235.654 loss=0.0
+--- round 2: 8883 mTLS ---
+round=2 port=8883 p50=0 p95=13.301 p99=23.023 max=28.75 loss=0.0
+--- round 2: 1883 plain ---
+round=2 port=1883 p50=0 p95=23.123 p99=103.826 max=143.175 loss=0.0
+--- round 3: 8883 mTLS ---
+round=3 port=8883 p50=0 p95=17.77 p99=46.012 max=71.635 loss=0.0
+--- round 3: 1883 plain ---
+round=3 port=1883 p50=0 p95=12.93 p99=23.806 max=32.678 loss=0.0
+===== aggregate (median of 3 p99 per port) =====
+port=8883 p99 median=39.192  min=23.023  max=46.012
+port=1883 p99 median=103.826  min=23.806  max=124.492

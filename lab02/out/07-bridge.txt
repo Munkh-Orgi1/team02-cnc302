@@ -1,0 +1,2 @@
+гүүрний төлөв (Ctrl+C зогсооно):
+cnc302/shutis/mhts/lab/pi3b-team02/bridge/state 1

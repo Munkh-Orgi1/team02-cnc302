@@ -1,0 +1,13 @@
+model: Raspberry Pi 3 Model B Plus Rev 1.3
+cores: 4
+mem_total_mib: 955
+mem_available_mib: 559
+os: Debian GNU/Linux 13 (trixie)
+kernel: 6.18.50+rpt-rpi-v8
+docker: Docker version 29.9.3, build 5457199
+wlan0: 172.16.154.15/21
+gpu_mem: gpu_mem is unknown
+throttled: throttled=0x80000
+temp: temp=58.0'C
+disk: 7.4G used / 29G total, 27%
+uptime: up 3 hours, 3 minutes

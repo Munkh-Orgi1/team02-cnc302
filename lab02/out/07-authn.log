@@ -1,0 +1,4 @@
+authn enable=true → HTTP 204
+authn enable=false → HTTP 204
+authn enable=true → HTTP 204
+authn enable=false → HTTP 204

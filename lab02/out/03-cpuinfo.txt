@@ -1,0 +1,3 @@
+Features	: fp asimd evtstrm crc32 cpuid
+type             16 bytes     64 bytes    256 bytes   1024 bytes   8192 bytes  16384 bytes
+AES-128-GCM       5530.09k    13180.63k    23947.95k    29962.24k    32240.98k    32494.02k

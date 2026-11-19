@@ -1,0 +1,47 @@
+===== 3.9 lat 1883 (plain) =====
+tee: /home/munkhu/cnc302/lab02/out/03-lat-1883.log: No such file or directory
+→ Зам: lan — зөөврийн компьютер → EMQX, LAN-аар
+→ Брокер: 172.16.152.167:1883
+→ Санамж: p99-ийг ажигла — сүлжээний замд саатлын сүүл өргөн байж болно.
+→ QoS 1 хэмжиж байна (200 мессеж, 200 байт, зам=lan)…
+
+      Зам        QoS        Sub     Илгээв      Ирсэн     Алдсан    Алдалт%     Давхар     p50 мс     p95 мс     p99 мс     max мс   Илгээх/с   Хүлээн/с
+---------  ---------  ---------  ---------  ---------  ---------  ---------  ---------  ---------  ---------  ---------  ---------  ---------  ---------
+      lan          1          1        200        200          0        0.0          0    242.369     376.87    387.544    388.611     9915.7      515.6
+
+  ГОЛ ТОО нь p99 — дундаж биш. p50 сайн байхад p99 хэд дахин том
+  гарч болно.
+Traceback (most recent call last):
+  File "/home/cnc302/cnc302/lab02/../tools/qos_latency.py", line 292, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/cnc302/cnc302/lab02/../tools/qos_latency.py", line 283, in main
+    with open(args.csv, "w", newline="", encoding="utf-8") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/munkhu/cnc302/lab02/out/03-lat-1883.csv'
+
+===== 3.9 lat 8883 (mTLS) =====
+tee: /home/munkhu/cnc302/lab02/out/03-lat-8883.log: No such file or directory
+→ Зам: lan — зөөврийн компьютер → EMQX, LAN-аар
+→ Брокер: 172.16.152.167:8883
+→ Санамж: p99-ийг ажигла — сүлжээний замд саатлын сүүл өргөн байж болно.
+→ QoS 1 хэмжиж байна (200 мессеж, 200 байт, зам=lan)…
+
+      Зам        QoS        Sub     Илгээв      Ирсэн     Алдсан    Алдалт%     Давхар     p50 мс     p95 мс     p99 мс     max мс   Илгээх/с   Хүлээн/с
+---------  ---------  ---------  ---------  ---------  ---------  ---------  ---------  ---------  ---------  ---------  ---------  ---------  ---------
+      lan          1          1        200        200          0        0.0          0    548.014    882.866    910.032    911.357    10320.6      240.1
+
+  ГОЛ ТОО нь p99 — дундаж биш. p50 сайн байхад p99 хэд дахин том
+  гарч болно.
+Traceback (most recent call last):
+  File "/home/cnc302/cnc302/lab02/../tools/qos_latency.py", line 292, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/cnc302/cnc302/lab02/../tools/qos_latency.py", line 283, in main
+    with open(args.csv, "w", newline="", encoding="utf-8") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/munkhu/cnc302/lab02/out/03-lat-8883.csv'
+
+===== cpu samples (max/mean) =====
+tee: /home/munkhu/cnc302/lab02/out/03-cpu-sample.txtmax=300.10 mean=65.60 n=14
+: No such file or directory

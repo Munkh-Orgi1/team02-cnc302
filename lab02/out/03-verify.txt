@@ -1,0 +1,9 @@
+certs/server.crt: OK
+certs/pi3b-team02.crt: OK
+X509v3 Subject Alternative Name: 
+    DNS:cnc302-cloud, DNS:localhost, DNS:emqx, IP Address:127.0.0.1, IP Address:172.16.152.167
+subject=C=MN, ST=Ulaanbaatar, O=MUST, OU=CNC302, CN=pi3b-team02
+notBefore=Nov 19 03:45:02 2026 GMT
+notAfter=Nov 19 03:45:02 2027 GMT
+X509v3 Extended Key Usage: 
+    TLS Web Client Authentication
