@@ -1,0 +1,20 @@
+cnc302@pi-team02:~/cnc302$ whoami; hostname; hostname -I
+cnc302
+pi-team02
+192.168.137.212 172.16.159.86 172.18.0.1 172.17.0.1 
+
+cnc302@pi-team02:~/cnc302$ cat edge/.env | grep -E "^(SITE|AREA|LINE|DEVICE_ID|CLOUD_HOST)"
+CLOUD_HOST=192.168.137.1
+SITE=shutis
+AREA=mhts
+LINE=lab
+DEVICE_ID=pi3b-team02
+
+cnc302@pi-team02:~/cnc302$ docker ps --format "{{.Names}}  {{.Status}}"
+cnc302-mosquitto  Up 13 minutes (healthy)
+
+cnc302@pi-team02:~/cnc302$ timeout 8 mosquitto_sub -h localhost -t "$SYS/broker/version" -C 1
+mosquitto version 2.0.22
+
+cnc302@pi-team02:~/cnc302$ ls lab05/out/*-sent.jsonl lab05/out/*-result.json 2>/dev/null | wc -l
+12

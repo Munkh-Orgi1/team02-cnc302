@@ -1,0 +1,26 @@
+munkhu@DESKTOP-74S76KN:~/cnc302$ for f in lab05/out/*-result.json; do
+>   python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print(d[\"run_id\"], d[\"sent_ok\"], d[\"stored\"], d[\"lost\"], str(d[\"loss_pct\"])+\"%\")" $f
+> done
+base         sent= 1189  stored= 1189  lost=  0  0.0%
+broker30     sent=  467  stored=  467  lost=  0  0.0%
+cleanboth    sent= 1784  stored= 1784  lost=  0  0.0%
+cleanremote  sent= 1781  stored= 1781  lost=  0  0.0%
+cpu30        sent=  694  stored=  694  lost=  0  0.0%
+disk30       sent=  693  stored=  693  lost=  0  0.0%
+influx30     sent=  694  stored=  694  lost=  0  0.0%
+kill20       sent=  467  stored=  467  lost=  0  0.0%
+qfull        sent= 1982  stored= 1982  lost=  0  0.0%
+uplink180    sent= 2974  stored= 2974  lost=  0  0.0%
+uplink60     sent= 1783  stored= 1783  lost=  0  0.0%
+uplink60q0   sent= 1783  stored= 1783  lost=  0  0.0%
+
+munkhu@DESKTOP-74S76KN:~/cnc302$ curl -s -X POST http://localhost:8181/api/v3/query_sql
+   -d "{\"db\":\"cnc302\",\"q\":\"SELECT count(*) n, count(DISTINCT device) devs FROM telemetry\",\"format\":\"json\"}"
+[{"n":455,"devs":7}]
+
+munkhu@DESKTOP-74S76KN:~/cnc302$ curl -s -X POST http://localhost:8181/api/v3/query_sql
+   -d "{\"db\":\"cnc302\",\"q\":\"SELECT count(*) n FROM integrity\",\"format\":\"json\"}"
+[{"n":16747}]
+
+munkhu@DESKTOP-74S76KN:~/cnc302$ docker exec cnc302-nodered tail -1 /data/deadletter.jsonl
+{"ts":1796282595863,"stage":"parse","reason":"range:temperature","topic":"cnc302/shutis/mhts/lab/dev9999/telemetry","raw":"{\"ts\":1796282595843,\"temperature\":9999,\"humidity\":50,\"vibration_rms\":0.3}"}

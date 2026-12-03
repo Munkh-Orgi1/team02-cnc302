@@ -1,0 +1,10 @@
+munkhu@DESKTOP-74S76KN:~/cnc302$ for i in 1 2 3 4 5; do
+>   curl -s -o /dev/null -w "%{http_code}  %{time_total}s\n" -X POST \
+>     "http://localhost:8181/api/v3/write_lp?db=cnc302&precision=millisecond" \
+>     --data-binary "telemetry,site=test,device=test0 temperature=2$i.0 <epoch_ms>"
+> done
+204  0.212660s
+204  0.970932s
+204  0.976523s
+204  0.968759s
+204  0.961500s

@@ -1,0 +1,19 @@
+munkhu@DESKTOP-74S76KN:~/cnc302$ curl -s -o /dev/null -w "%{http_code} %{time_total}s\n" -X POST \
+  "http://localhost:8181/api/v3/write_lp?db=cnc302&precision=millisecond" \
+  --data-binary "telemetry,site=test,device=test0 temperature=24.5 $(date +204 0.959758s
+
+munkhu@DESKTOP-74S76KN:~/cnc302$ curl -s -X POST http://localhost:8181/api/v3/query_sql \
+  -d "{\"db\":\"cnc302\",\"q\":\"SELECT count(*) n, count(DISTINCT device) devs FROM telemetry\",\"format\":\"json\"}"
+[{"n":455,"devs":7}]
+
+munkhu@DESKTOP-74S76KN:~/cnc302$ curl -s -X POST http://localhost:8181/api/v3/query_sql \
+  -d "{\"db\":\"cnc302\",\"q\":\"SELECT count(*) n FROM integrity\",\"format\":\"json\"}"
+[{"n":16747}]
+
+munkhu@DESKTOP-74S76KN:~/cnc302$ docker ps --format "{{.Names}}\t{{.Status}}" | grep cnc302
+cnc302-emqx  Up 7 hours (healthy)
+cnc302-grafana  Up 7 hours (healthy)
+cnc302-influxdb  Up 7 hours (healthy)
+cnc302-nodered  Up 2 hours (healthy)
+cnc302-registry  Up 7 hours (healthy)
+cnc302-thingsboard  Up 7 hours (healthy)

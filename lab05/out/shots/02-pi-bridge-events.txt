@@ -1,0 +1,17 @@
+cnc302@pi-team02:~/cnc302$ tail -3 lab05/out/bridge.jsonl
+{"ts":1796286831.462440298,"state":1}
+{"ts":1796287105.606851173,"state":0}
+{"ts":1796287107.670474604,"state":1}
+
+cnc302@pi-team02:~/cnc302$ tail -8 lab05/out/uplink-events.jsonl
+{"ts":1796283897324,"state":0}
+{"ts":1796284077403,"state":1}
+{"ts":1796284671386,"state":0}
+{"ts":1796284731445,"state":1}
+{"ts":1796284917763,"state":0}
+{"ts":1796285037828,"state":1}
+{"ts":1796286898532,"state":0}
+{"ts":1796286958605,"state":1}
+
+cnc302@pi-team02:~/cnc302$ mosquitto_sub -h localhost -t "$SYS/broker/clients/connected" -C 1
+2

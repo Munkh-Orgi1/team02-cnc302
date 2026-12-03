@@ -1,0 +1,20 @@
+munkhu@DESKTOP-74S76KN:~/cnc302$ docker exec cnc302-nodered tail -1 /data/deadletter.jsonl
+{"ts":1796282595863,"stage":"parse","reason":"range:temperature","topic":"cnc302/shutis/mhts/lab/dev9999/telemetry","raw":"{\"ts\":1796282595843,\"temperature\":9999,\"humidity\":50,\"vibration_rms\":0.3}"}
+
+munkhu@DESKTOP-74S76KN:~/cnc302$ ls lab05/out/*-result.json | wc -l
+12
+
+munkhu@DESKTOP-74S76KN:~/cnc302$ for f in lab05/out/*-result.json; do
+>   jq -r "\"\(.run_id)\t\(.sent_ok)\t\(.stored)\t\(.lost)\t\(.loss_pct)> done
+base	1189	1189	0	0.0%
+broker30	467	467	0	0.0%
+cleanboth	1784	1784	0	0.0%
+cleanremote	1781	1781	0	0.0%
+cpu30	694	694	0	0.0%
+disk30	693	693	0	0.0%
+influx30	694	694	0	0.0%
+kill20	467	467	0	0.0%
+qfull	1982	1982	0	0.0%
+uplink180	2974	2974	0	0.0%
+uplink60	1783	1783	0	0.0%
+uplink60q0	1783	1783	0	0.0%
