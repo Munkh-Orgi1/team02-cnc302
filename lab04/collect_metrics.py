@@ -204,7 +204,13 @@ def docker_stats() -> dict:
             name, cpu, mem, memperc = line.split(";")
         except ValueError:
             continue
-        cpu_v = float(cpu.strip().rstrip("%") or 0)
+        # docker stats prints "--" for CPU on the first sample after a
+        # container starts; float("--") raised and killed the collector
+        # mid-ramp (observed at the 1000-connection rung).
+        try:
+            cpu_v = float(cpu.strip().rstrip("%"))
+        except ValueError:
+            cpu_v = 0.0
         total_cpu += cpu_v
         mib = 0.0
         mm = re.match(r"([\d.]+)\s*([KMG]i?B)", mem.strip())

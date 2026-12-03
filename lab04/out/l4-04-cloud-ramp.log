@@ -1,0 +1,1515 @@
+════════════════════════════════════════════════════════
+ ШАТ ДАРААЛСАН АЧААЛЛЫН ТЕСТ
+ Зорилт : cloud  →  localhost:1883
+ Шатууд : 50 100 250 500 1000 2000
+ Шат тус бүр 120с, хооронд 20с амралт
+
+ Зөөврийн компьютер ДЭЭР ЗЭРЭГ ажиллуулна:
+   python3 lab04/collect_metrics.py --target cloud --label ramp --seconds 900
+════════════════════════════════════════════════════════
+
+──────── ШАТ: 50 төхөөрөмж, 1 мсж/с, 120 сек ────────
+Start with 16 workers, addrs pool size: 1 and req interval: 160 ms 
+
+1s pub total=50 rate=49.90/sec
+1s pub_nosub total=50 rate=49.90/sec
+1s connect_succ total=50 rate=49.90/sec
+2s pub total=100 rate=50.00/sec
+2s pub_nosub total=100 rate=50.00/sec
+3s pub total=150 rate=50.00/sec
+3s pub_nosub total=150 rate=50.00/sec
+4s pub total=200 rate=50.00/sec
+4s pub_nosub total=200 rate=50.00/sec
+5s pub total=250 rate=50.00/sec
+5s pub_nosub total=250 rate=50.00/sec
+6s pub total=300 rate=50.00/sec
+6s pub_nosub total=300 rate=50.00/sec
+7s pub total=350 rate=50.00/sec
+7s pub_nosub total=350 rate=50.00/sec
+8s pub total=400 rate=50.00/sec
+8s pub_nosub total=400 rate=50.00/sec
+9s pub total=450 rate=50.00/sec
+9s pub_nosub total=450 rate=50.00/sec
+10s pub total=500 rate=50.00/sec
+10s pub_nosub total=500 rate=50.00/sec
+11s pub total=550 rate=50.00/sec
+11s pub_nosub total=550 rate=50.00/sec
+12s pub total=600 rate=50.00/sec
+12s pub_nosub total=600 rate=50.00/sec
+13s pub total=650 rate=50.00/sec
+13s pub_nosub total=650 rate=50.00/sec
+14s pub total=700 rate=50.00/sec
+14s pub_nosub total=700 rate=50.00/sec
+15s pub total=750 rate=50.00/sec
+15s pub_nosub total=750 rate=50.00/sec
+16s pub total=800 rate=50.00/sec
+16s pub_nosub total=800 rate=50.00/sec
+17s pub total=850 rate=50.00/sec
+17s pub_nosub total=850 rate=50.00/sec
+18s pub total=900 rate=50.00/sec
+18s pub_nosub total=900 rate=50.00/sec
+19s pub total=950 rate=50.00/sec
+19s pub_nosub total=950 rate=50.00/sec
+20s pub total=1000 rate=50.00/sec
+20s pub_nosub total=1000 rate=50.00/sec
+21s pub total=1050 rate=50.00/sec
+21s pub_nosub total=1050 rate=50.00/sec
+22s pub total=1100 rate=50.00/sec
+22s pub_nosub total=1100 rate=50.00/sec
+23s pub total=1150 rate=50.00/sec
+23s pub_nosub total=1150 rate=50.00/sec
+24s pub total=1200 rate=50.00/sec
+24s pub_nosub total=1200 rate=50.00/sec
+25s pub total=1250 rate=50.00/sec
+25s pub_nosub total=1250 rate=50.00/sec
+26s pub total=1300 rate=50.00/sec
+26s pub_nosub total=1300 rate=50.00/sec
+27s pub total=1350 rate=50.00/sec
+27s pub_nosub total=1350 rate=50.00/sec
+28s pub total=1400 rate=50.00/sec
+28s pub_nosub total=1400 rate=50.00/sec
+29s pub total=1450 rate=50.00/sec
+29s pub_nosub total=1450 rate=50.00/sec
+30s pub total=1500 rate=50.00/sec
+30s pub_nosub total=1500 rate=50.00/sec
+31s pub total=1550 rate=50.00/sec
+31s pub_nosub total=1550 rate=49.95/sec
+32s pub total=1600 rate=50.00/sec
+32s pub_nosub total=1600 rate=50.00/sec
+33s pub total=1650 rate=50.00/sec
+33s pub_nosub total=1650 rate=50.00/sec
+34s pub total=1700 rate=50.00/sec
+34s pub_nosub total=1700 rate=50.05/sec
+35s pub total=1750 rate=50.00/sec
+35s pub_nosub total=1750 rate=49.90/sec
+36s pub total=1800 rate=50.00/sec
+36s pub_nosub total=1800 rate=50.05/sec
+37s pub total=1850 rate=50.00/sec
+37s pub_nosub total=1850 rate=50.00/sec
+38s pub total=1900 rate=50.00/sec
+38s pub_nosub total=1900 rate=50.05/sec
+39s pub total=1950 rate=50.00/sec
+39s pub_nosub total=1950 rate=50.00/sec
+40s pub total=2000 rate=50.00/sec
+40s pub_nosub total=2000 rate=50.00/sec
+41s pub total=2050 rate=50.00/sec
+41s pub_nosub total=2050 rate=50.00/sec
+42s pub total=2100 rate=50.00/sec
+42s pub_nosub total=2100 rate=50.00/sec
+43s pub total=2150 rate=50.00/sec
+43s pub_nosub total=2150 rate=50.00/sec
+44s pub total=2200 rate=50.00/sec
+44s pub_nosub total=2200 rate=50.00/sec
+45s pub total=2250 rate=50.00/sec
+45s pub_nosub total=2250 rate=50.00/sec
+46s pub total=2300 rate=50.00/sec
+46s pub_nosub total=2300 rate=50.00/sec
+47s pub total=2350 rate=50.00/sec
+47s pub_nosub total=2350 rate=49.95/sec
+48s pub total=2400 rate=50.00/sec
+48s pub_nosub total=2400 rate=50.05/sec
+49s pub total=2450 rate=50.00/sec
+49s pub_nosub total=2450 rate=50.00/sec
+50s pub total=2500 rate=50.00/sec
+50s pub_nosub total=2500 rate=50.00/sec
+51s pub total=2550 rate=50.00/sec
+51s pub_nosub total=2550 rate=50.00/sec
+52s pub total=2600 rate=50.00/sec
+52s pub_nosub total=2600 rate=50.00/sec
+53s pub total=2650 rate=50.00/sec
+53s pub_nosub total=2650 rate=50.00/sec
+54s pub total=2700 rate=50.00/sec
+54s pub_nosub total=2700 rate=50.00/sec
+55s pub total=2750 rate=50.00/sec
+55s pub_nosub total=2750 rate=50.00/sec
+56s pub total=2800 rate=50.00/sec
+56s pub_nosub total=2800 rate=49.95/sec
+57s pub total=2850 rate=50.00/sec
+57s pub_nosub total=2850 rate=50.05/sec
+58s pub total=2900 rate=50.00/sec
+58s pub_nosub total=2900 rate=50.00/sec
+59s pub total=2950 rate=50.00/sec
+59s pub_nosub total=2950 rate=50.00/sec
+1m0s pub total=3000 rate=50.00/sec
+1m0s pub_nosub total=3000 rate=50.00/sec
+1m1s pub total=3050 rate=50.00/sec
+1m1s pub_nosub total=3050 rate=50.00/sec
+1m2s pub total=3100 rate=50.00/sec
+1m2s pub_nosub total=3100 rate=50.00/sec
+1m3s pub total=3150 rate=50.00/sec
+1m3s pub_nosub total=3150 rate=50.00/sec
+1m4s pub total=3200 rate=50.00/sec
+1m4s pub_nosub total=3200 rate=50.00/sec
+1m5s pub total=3250 rate=50.00/sec
+1m5s pub_nosub total=3250 rate=50.00/sec
+1m6s pub total=3300 rate=50.00/sec
+1m6s pub_nosub total=3300 rate=49.95/sec
+1m7s pub total=3350 rate=50.00/sec
+1m7s pub_nosub total=3350 rate=50.05/sec
+1m8s pub total=3400 rate=50.00/sec
+1m8s pub_nosub total=3400 rate=50.00/sec
+1m9s pub total=3450 rate=50.00/sec
+1m9s pub_nosub total=3450 rate=50.00/sec
+1m10s pub total=3500 rate=50.00/sec
+1m10s pub_nosub total=3500 rate=50.00/sec
+1m11s pub total=3550 rate=50.00/sec
+1m11s pub_nosub total=3550 rate=50.00/sec
+1m12s pub total=3600 rate=50.00/sec
+1m12s pub_nosub total=3600 rate=50.00/sec
+1m13s pub total=3650 rate=50.00/sec
+1m13s pub_nosub total=3650 rate=50.00/sec
+1m14s pub total=3700 rate=50.00/sec
+1m14s pub_nosub total=3700 rate=50.00/sec
+1m15s pub total=3750 rate=50.00/sec
+1m15s pub_nosub total=3750 rate=50.00/sec
+1m16s pub total=3800 rate=50.00/sec
+1m16s pub_nosub total=3800 rate=50.00/sec
+1m17s pub total=3850 rate=50.00/sec
+1m17s pub_nosub total=3850 rate=50.00/sec
+1m18s pub total=3900 rate=50.00/sec
+1m18s pub_nosub total=3900 rate=50.00/sec
+1m19s pub total=3950 rate=50.00/sec
+1m19s pub_nosub total=3950 rate=50.00/sec
+1m20s pub total=4000 rate=50.00/sec
+1m20s pub_nosub total=4000 rate=50.00/sec
+1m21s pub total=4050 rate=50.00/sec
+1m21s pub_nosub total=4050 rate=50.00/sec
+1m22s pub total=4100 rate=50.00/sec
+1m22s pub_nosub total=4100 rate=50.00/sec
+1m23s pub total=4150 rate=50.00/sec
+1m23s pub_nosub total=4150 rate=50.00/sec
+1m24s pub total=4200 rate=50.00/sec
+1m24s pub_nosub total=4200 rate=50.00/sec
+1m25s pub total=4250 rate=50.00/sec
+1m25s pub_nosub total=4250 rate=50.00/sec
+1m26s pub total=4300 rate=50.00/sec
+1m26s pub_nosub total=4300 rate=50.00/sec
+1m27s pub total=4350 rate=50.00/sec
+1m27s pub_nosub total=4350 rate=50.00/sec
+1m28s pub total=4400 rate=50.00/sec
+1m28s pub_nosub total=4400 rate=50.00/sec
+1m29s pub total=4450 rate=50.00/sec
+1m29s pub_nosub total=4450 rate=50.00/sec
+1m30s pub total=4500 rate=50.00/sec
+1m30s pub_nosub total=4500 rate=50.00/sec
+1m31s pub total=4550 rate=50.00/sec
+1m31s pub_nosub total=4550 rate=50.00/sec
+1m32s pub total=4600 rate=50.00/sec
+1m32s pub_nosub total=4600 rate=50.00/sec
+1m33s pub total=4650 rate=50.00/sec
+1m33s pub_nosub total=4650 rate=50.00/sec
+1m34s pub total=4700 rate=50.00/sec
+1m34s pub_nosub total=4700 rate=50.00/sec
+1m35s pub total=4750 rate=50.00/sec
+1m35s pub_nosub total=4750 rate=50.00/sec
+1m36s pub total=4800 rate=50.00/sec
+1m36s pub_nosub total=4800 rate=49.95/sec
+1m37s pub total=4850 rate=50.00/sec
+1m37s pub_nosub total=4850 rate=50.05/sec
+1m38s pub total=4900 rate=50.00/sec
+1m38s pub_nosub total=4900 rate=50.00/sec
+1m39s pub total=4950 rate=50.00/sec
+1m39s pub_nosub total=4950 rate=50.00/sec
+1m40s pub total=5000 rate=50.00/sec
+1m40s pub_nosub total=5000 rate=49.95/sec
+1m41s pub total=5050 rate=50.00/sec
+1m41s pub_nosub total=5050 rate=50.00/sec
+1m42s pub total=5100 rate=50.00/sec
+1m42s pub_nosub total=5100 rate=50.05/sec
+1m43s pub total=5150 rate=50.00/sec
+1m43s pub_nosub total=5150 rate=50.00/sec
+1m44s pub total=5200 rate=50.00/sec
+1m44s pub_nosub total=5200 rate=50.00/sec
+1m45s pub total=5250 rate=50.00/sec
+1m45s pub_nosub total=5250 rate=50.00/sec
+1m46s pub total=5300 rate=50.00/sec
+1m46s pub_nosub total=5300 rate=50.00/sec
+1m47s pub total=5350 rate=50.00/sec
+1m47s pub_nosub total=5350 rate=50.00/sec
+1m48s pub total=5400 rate=50.00/sec
+1m48s pub_nosub total=5400 rate=50.00/sec
+1m49s pub total=5450 rate=50.00/sec
+1m49s pub_nosub total=5450 rate=49.95/sec
+1m50s pub total=5500 rate=50.00/sec
+1m50s pub_nosub total=5500 rate=50.05/sec
+1m51s pub total=5550 rate=50.00/sec
+1m51s pub_nosub total=5550 rate=49.95/sec
+1m52s pub total=5600 rate=50.00/sec
+1m52s pub_nosub total=5600 rate=50.00/sec
+1m53s pub total=5650 rate=50.00/sec
+1m53s pub_nosub total=5650 rate=50.05/sec
+1m54s pub total=5700 rate=50.00/sec
+1m54s pub_nosub total=5700 rate=50.00/sec
+1m55s pub total=5750 rate=50.00/sec
+1m55s pub_nosub total=5750 rate=50.00/sec
+1m56s pub total=5800 rate=50.00/sec
+1m56s pub_nosub total=5800 rate=50.00/sec
+1m57s pub total=5850 rate=50.00/sec
+1m57s pub_nosub total=5850 rate=50.00/sec
+=INFO REPORT==== 3-Dec-2026::04:05:16.519856 ===
+SIGTERM received - shutting down
+
+──────── 50 дууслаа (брокер амьд). 20 сек амарна ────────
+
+──────── ШАТ: 100 төхөөрөмж, 1 мсж/с, 120 сек ────────
+Start with 16 workers, addrs pool size: 1 and req interval: 160 ms 
+
+1s pub total=97 rate=96.71/sec
+1s pub_nosub total=97 rate=96.71/sec
+1s connect_succ total=97 rate=96.71/sec
+2s pub total=197 rate=100.00/sec
+2s pub_nosub total=197 rate=100.00/sec
+2s connect_succ total=100 rate=3.00/sec
+3s pub total=297 rate=100.00/sec
+3s pub_nosub total=297 rate=100.00/sec
+4s pub total=397 rate=100.00/sec
+4s pub_nosub total=397 rate=100.00/sec
+5s pub total=497 rate=100.00/sec
+5s pub_nosub total=497 rate=100.00/sec
+6s pub total=597 rate=100.00/sec
+6s pub_nosub total=597 rate=100.00/sec
+7s pub total=697 rate=100.00/sec
+7s pub_nosub total=697 rate=100.00/sec
+8s pub total=797 rate=100.00/sec
+8s pub_nosub total=797 rate=100.00/sec
+9s pub total=897 rate=100.00/sec
+9s pub_nosub total=897 rate=100.00/sec
+10s pub total=997 rate=100.00/sec
+10s pub_nosub total=997 rate=100.00/sec
+11s pub total=1097 rate=100.00/sec
+11s pub_nosub total=1097 rate=100.00/sec
+12s pub total=1197 rate=100.00/sec
+12s pub_nosub total=1197 rate=99.90/sec
+13s pub total=1297 rate=100.00/sec
+13s pub_nosub total=1297 rate=100.10/sec
+14s pub total=1397 rate=100.00/sec
+14s pub_nosub total=1397 rate=99.90/sec
+15s pub total=1497 rate=100.00/sec
+15s pub_nosub total=1497 rate=100.00/sec
+16s pub total=1597 rate=100.00/sec
+16s pub_nosub total=1597 rate=100.10/sec
+17s pub total=1697 rate=100.00/sec
+17s pub_nosub total=1697 rate=100.00/sec
+18s pub total=1797 rate=100.00/sec
+18s pub_nosub total=1797 rate=100.00/sec
+19s pub total=1897 rate=100.00/sec
+19s pub_nosub total=1897 rate=100.00/sec
+20s pub total=1997 rate=100.00/sec
+20s pub_nosub total=1997 rate=100.00/sec
+21s pub total=2097 rate=100.00/sec
+21s pub_nosub total=2097 rate=99.90/sec
+22s pub total=2197 rate=100.00/sec
+22s pub_nosub total=2197 rate=100.00/sec
+23s pub total=2297 rate=100.00/sec
+23s pub_nosub total=2297 rate=100.10/sec
+24s pub total=2397 rate=100.00/sec
+24s pub_nosub total=2397 rate=100.00/sec
+25s pub total=2497 rate=100.00/sec
+25s pub_nosub total=2497 rate=100.00/sec
+26s pub total=2597 rate=100.00/sec
+26s pub_nosub total=2597 rate=100.00/sec
+27s pub total=2697 rate=100.00/sec
+27s pub_nosub total=2697 rate=99.90/sec
+28s pub total=2797 rate=100.00/sec
+28s pub_nosub total=2797 rate=100.00/sec
+29s pub total=2897 rate=100.00/sec
+29s pub_nosub total=2897 rate=100.10/sec
+30s pub total=2997 rate=100.00/sec
+30s pub_nosub total=2997 rate=99.90/sec
+31s pub total=3097 rate=100.00/sec
+31s pub_nosub total=3097 rate=100.00/sec
+32s pub total=3197 rate=100.00/sec
+32s pub_nosub total=3197 rate=100.10/sec
+33s pub total=3297 rate=100.00/sec
+33s pub_nosub total=3297 rate=100.00/sec
+34s pub total=3397 rate=100.00/sec
+34s pub_nosub total=3397 rate=99.90/sec
+35s pub total=3497 rate=100.00/sec
+35s pub_nosub total=3497 rate=100.10/sec
+36s pub total=3597 rate=100.00/sec
+36s pub_nosub total=3597 rate=100.00/sec
+37s pub total=3697 rate=100.00/sec
+37s pub_nosub total=3697 rate=100.00/sec
+38s pub total=3797 rate=100.00/sec
+38s pub_nosub total=3797 rate=100.00/sec
+39s pub total=3897 rate=100.00/sec
+39s pub_nosub total=3897 rate=100.00/sec
+40s pub total=3997 rate=100.00/sec
+40s pub_nosub total=3997 rate=100.00/sec
+41s pub total=4097 rate=100.00/sec
+41s pub_nosub total=4097 rate=100.00/sec
+42s pub total=4197 rate=100.00/sec
+42s pub_nosub total=4197 rate=99.90/sec
+43s pub total=4297 rate=100.00/sec
+43s pub_nosub total=4297 rate=100.10/sec
+44s pub total=4397 rate=100.00/sec
+44s pub_nosub total=4397 rate=100.00/sec
+45s pub total=4497 rate=100.00/sec
+45s pub_nosub total=4497 rate=100.00/sec
+46s pub total=4597 rate=100.00/sec
+46s pub_nosub total=4597 rate=99.90/sec
+47s pub total=4697 rate=100.00/sec
+47s pub_nosub total=4697 rate=100.00/sec
+48s pub total=4797 rate=100.00/sec
+48s pub_nosub total=4797 rate=100.10/sec
+49s pub total=4897 rate=100.00/sec
+49s pub_nosub total=4897 rate=100.00/sec
+50s pub total=4997 rate=100.00/sec
+50s pub_nosub total=4997 rate=100.00/sec
+51s pub total=5097 rate=100.00/sec
+51s pub_nosub total=5097 rate=99.90/sec
+52s pub total=5197 rate=100.00/sec
+52s pub_nosub total=5197 rate=100.00/sec
+53s pub total=5297 rate=100.00/sec
+53s pub_nosub total=5297 rate=100.00/sec
+54s pub total=5397 rate=100.00/sec
+54s pub_nosub total=5397 rate=100.00/sec
+55s pub total=5497 rate=100.00/sec
+55s pub_nosub total=5497 rate=100.10/sec
+56s pub total=5597 rate=100.00/sec
+56s pub_nosub total=5597 rate=99.90/sec
+57s pub total=5697 rate=100.00/sec
+57s pub_nosub total=5697 rate=100.10/sec
+58s pub total=5797 rate=100.00/sec
+58s pub_nosub total=5797 rate=99.90/sec
+59s pub total=5897 rate=100.00/sec
+59s pub_nosub total=5897 rate=100.00/sec
+1m0s pub total=5997 rate=100.00/sec
+1m0s pub_nosub total=5997 rate=100.10/sec
+1m1s pub total=6097 rate=100.00/sec
+1m1s pub_nosub total=6097 rate=100.00/sec
+1m2s pub total=6197 rate=100.00/sec
+1m2s pub_nosub total=6197 rate=100.00/sec
+1m3s pub total=6297 rate=100.00/sec
+1m3s pub_nosub total=6297 rate=100.00/sec
+1m4s pub total=6397 rate=100.00/sec
+1m4s pub_nosub total=6397 rate=100.00/sec
+1m5s pub total=6497 rate=100.00/sec
+1m5s pub_nosub total=6497 rate=100.00/sec
+1m6s pub total=6597 rate=100.00/sec
+1m6s pub_nosub total=6597 rate=100.00/sec
+1m7s pub total=6697 rate=100.00/sec
+1m7s pub_nosub total=6697 rate=100.00/sec
+1m8s pub total=6797 rate=100.00/sec
+1m8s pub_nosub total=6797 rate=100.00/sec
+1m9s pub total=6897 rate=100.00/sec
+1m9s pub_nosub total=6897 rate=100.00/sec
+1m10s pub total=6997 rate=100.00/sec
+1m10s pub_nosub total=6997 rate=100.00/sec
+1m11s pub total=7097 rate=100.00/sec
+1m11s pub_nosub total=7097 rate=100.00/sec
+1m12s pub total=7197 rate=100.00/sec
+1m12s pub_nosub total=7197 rate=100.00/sec
+1m13s pub total=7297 rate=100.00/sec
+1m13s pub_nosub total=7297 rate=100.00/sec
+1m14s pub total=7397 rate=100.00/sec
+1m14s pub_nosub total=7397 rate=100.00/sec
+1m15s pub total=7497 rate=100.00/sec
+1m15s pub_nosub total=7497 rate=100.00/sec
+1m16s pub total=7597 rate=100.00/sec
+1m16s pub_nosub total=7597 rate=100.00/sec
+1m17s pub total=7697 rate=100.00/sec
+1m17s pub_nosub total=7697 rate=100.00/sec
+1m18s pub total=7797 rate=100.00/sec
+1m18s pub_nosub total=7797 rate=100.00/sec
+1m19s pub total=7897 rate=100.00/sec
+1m19s pub_nosub total=7897 rate=100.00/sec
+1m20s pub total=7997 rate=100.00/sec
+1m20s pub_nosub total=7997 rate=100.00/sec
+1m21s pub total=8097 rate=100.00/sec
+1m21s pub_nosub total=8097 rate=100.00/sec
+1m22s pub total=8197 rate=100.00/sec
+1m22s pub_nosub total=8197 rate=100.00/sec
+1m23s pub total=8297 rate=100.00/sec
+1m23s pub_nosub total=8297 rate=99.90/sec
+1m24s pub total=8397 rate=100.00/sec
+1m24s pub_nosub total=8397 rate=100.10/sec
+1m25s pub total=8497 rate=100.00/sec
+1m25s pub_nosub total=8497 rate=100.00/sec
+1m26s pub total=8597 rate=100.00/sec
+1m26s pub_nosub total=8597 rate=100.00/sec
+1m27s pub total=8697 rate=100.00/sec
+1m27s pub_nosub total=8697 rate=100.00/sec
+1m28s pub total=8797 rate=100.00/sec
+1m28s pub_nosub total=8797 rate=100.00/sec
+1m29s pub total=8897 rate=100.00/sec
+1m29s pub_nosub total=8897 rate=100.00/sec
+1m30s pub total=8997 rate=100.00/sec
+1m30s pub_nosub total=8997 rate=100.00/sec
+1m31s pub total=9097 rate=100.00/sec
+1m31s pub_nosub total=9097 rate=100.00/sec
+1m32s pub total=9197 rate=100.00/sec
+1m32s pub_nosub total=9197 rate=100.00/sec
+1m33s pub total=9297 rate=100.00/sec
+1m33s pub_nosub total=9297 rate=99.90/sec
+1m34s pub total=9397 rate=100.00/sec
+1m34s pub_nosub total=9397 rate=100.00/sec
+1m35s pub total=9497 rate=100.00/sec
+1m35s pub_nosub total=9497 rate=100.10/sec
+1m36s pub total=9597 rate=100.00/sec
+1m36s pub_nosub total=9597 rate=100.00/sec
+1m37s pub total=9697 rate=100.00/sec
+1m37s pub_nosub total=9697 rate=100.00/sec
+1m38s pub total=9797 rate=100.00/sec
+1m38s pub_nosub total=9797 rate=100.00/sec
+1m39s pub total=9897 rate=100.00/sec
+1m39s pub_nosub total=9897 rate=100.00/sec
+1m40s pub total=9997 rate=100.00/sec
+1m40s pub_nosub total=9997 rate=100.00/sec
+1m41s pub total=10097 rate=100.00/sec
+1m41s pub_nosub total=10097 rate=100.00/sec
+1m42s pub total=10197 rate=100.00/sec
+1m42s pub_nosub total=10197 rate=100.00/sec
+1m43s pub total=10297 rate=100.00/sec
+1m43s pub_nosub total=10297 rate=100.00/sec
+1m44s pub total=10397 rate=100.00/sec
+1m44s pub_nosub total=10397 rate=100.00/sec
+1m45s pub total=10497 rate=100.00/sec
+1m45s pub_nosub total=10497 rate=100.00/sec
+1m46s pub total=10597 rate=100.00/sec
+1m46s pub_nosub total=10597 rate=100.00/sec
+1m47s pub total=10697 rate=100.00/sec
+1m47s pub_nosub total=10697 rate=100.00/sec
+1m48s pub total=10797 rate=100.00/sec
+1m48s pub_nosub total=10797 rate=100.00/sec
+1m49s pub total=10897 rate=100.00/sec
+1m49s pub_nosub total=10897 rate=100.00/sec
+1m50s pub total=10997 rate=100.00/sec
+1m50s pub_nosub total=10997 rate=99.90/sec
+1m51s pub total=11097 rate=100.00/sec
+1m51s pub_nosub total=11097 rate=100.10/sec
+1m52s pub total=11197 rate=100.00/sec
+1m52s pub_nosub total=11197 rate=100.00/sec
+1m53s pub total=11297 rate=100.00/sec
+1m53s pub_nosub total=11297 rate=100.00/sec
+1m54s pub total=11397 rate=100.00/sec
+1m54s pub_nosub total=11397 rate=100.00/sec
+1m55s pub total=11497 rate=100.00/sec
+1m55s pub_nosub total=11497 rate=100.00/sec
+1m56s pub total=11597 rate=100.00/sec
+1m56s pub_nosub total=11597 rate=100.00/sec
+1m57s pub total=11697 rate=100.00/sec
+1m57s pub_nosub total=11697 rate=99.90/sec
+1m58s pub total=11797 rate=100.00/sec
+1m58s pub_nosub total=11797 rate=100.10/sec
+=INFO REPORT==== 3-Dec-2026::04:07:38.365484 ===
+SIGTERM received - shutting down
+
+──────── 100 дууслаа (брокер амьд). 20 сек амарна ────────
+
+──────── ШАТ: 250 төхөөрөмж, 1 мсж/с, 120 сек ────────
+Start with 16 workers, addrs pool size: 1 and req interval: 160 ms 
+
+1s pub total=112 rate=111.67/sec
+1s pub_nosub total=112 rate=111.55/sec
+1s connect_succ total=112 rate=111.55/sec
+2s pub total=320 rate=208.00/sec
+2s pub_nosub total=320 rate=208.21/sec
+2s connect_succ total=208 rate=96.10/sec
+3s pub total=564 rate=244.00/sec
+3s pub_nosub total=564 rate=244.00/sec
+3s connect_succ total=244 rate=36.00/sec
+4s pub total=814 rate=250.00/sec
+4s pub_nosub total=814 rate=250.00/sec
+4s connect_succ total=250 rate=6.00/sec
+5s pub total=1064 rate=250.00/sec
+5s pub_nosub total=1064 rate=250.00/sec
+6s pub total=1314 rate=250.00/sec
+6s pub_nosub total=1314 rate=250.00/sec
+7s pub total=1564 rate=250.00/sec
+7s pub_nosub total=1564 rate=250.00/sec
+8s pub total=1814 rate=250.00/sec
+8s pub_nosub total=1814 rate=250.00/sec
+9s pub total=2064 rate=250.00/sec
+9s pub_nosub total=2064 rate=250.00/sec
+10s pub total=2314 rate=250.00/sec
+10s pub_nosub total=2314 rate=250.00/sec
+11s pub total=2564 rate=250.00/sec
+11s pub_nosub total=2564 rate=250.00/sec
+12s pub total=2814 rate=250.00/sec
+12s pub_nosub total=2814 rate=250.00/sec
+13s pub total=3064 rate=250.00/sec
+13s pub_nosub total=3064 rate=250.00/sec
+14s pub total=3314 rate=250.00/sec
+14s pub_nosub total=3314 rate=250.00/sec
+15s pub total=3564 rate=250.00/sec
+15s pub_nosub total=3564 rate=250.00/sec
+16s pub total=3814 rate=250.00/sec
+16s pub_nosub total=3814 rate=250.00/sec
+17s pub total=4064 rate=250.00/sec
+17s pub_nosub total=4064 rate=249.75/sec
+18s pub total=4314 rate=250.00/sec
+18s pub_nosub total=4314 rate=250.25/sec
+19s pub total=4564 rate=250.00/sec
+19s pub_nosub total=4564 rate=250.00/sec
+20s pub total=4814 rate=250.00/sec
+20s pub_nosub total=4814 rate=250.00/sec
+21s pub total=5064 rate=250.00/sec
+21s pub_nosub total=5064 rate=250.00/sec
+22s pub total=5314 rate=250.00/sec
+22s pub_nosub total=5314 rate=250.00/sec
+23s pub total=5564 rate=250.00/sec
+23s pub_nosub total=5564 rate=250.00/sec
+24s pub total=5814 rate=250.00/sec
+24s pub_nosub total=5814 rate=250.00/sec
+25s pub total=6064 rate=250.00/sec
+25s pub_nosub total=6064 rate=250.00/sec
+26s pub total=6314 rate=250.00/sec
+26s pub_nosub total=6314 rate=250.00/sec
+27s pub total=6564 rate=250.00/sec
+27s pub_nosub total=6564 rate=250.00/sec
+28s pub total=6814 rate=250.00/sec
+28s pub_nosub total=6814 rate=250.00/sec
+29s pub total=7064 rate=250.00/sec
+29s pub_nosub total=7064 rate=250.00/sec
+30s pub total=7314 rate=250.00/sec
+30s pub_nosub total=7314 rate=250.00/sec
+31s pub total=7564 rate=250.00/sec
+31s pub_nosub total=7564 rate=249.75/sec
+32s pub total=7814 rate=250.00/sec
+32s pub_nosub total=7814 rate=250.25/sec
+33s pub total=8064 rate=250.00/sec
+33s pub_nosub total=8064 rate=249.75/sec
+34s pub total=8314 rate=250.00/sec
+34s pub_nosub total=8314 rate=250.25/sec
+35s pub total=8564 rate=250.00/sec
+35s pub_nosub total=8564 rate=249.75/sec
+36s pub total=8814 rate=250.00/sec
+36s pub_nosub total=8814 rate=250.00/sec
+37s pub total=9064 rate=250.00/sec
+37s pub_nosub total=9064 rate=250.25/sec
+38s pub total=9314 rate=250.00/sec
+38s pub_nosub total=9314 rate=250.00/sec
+39s pub total=9564 rate=250.00/sec
+39s pub_nosub total=9564 rate=250.00/sec
+40s pub total=9814 rate=250.00/sec
+40s pub_nosub total=9814 rate=250.00/sec
+41s pub total=10064 rate=250.00/sec
+41s pub_nosub total=10064 rate=250.00/sec
+42s pub total=10314 rate=250.00/sec
+42s pub_nosub total=10314 rate=249.75/sec
+43s pub total=10564 rate=250.00/sec
+43s pub_nosub total=10564 rate=250.00/sec
+44s pub total=10814 rate=250.00/sec
+44s pub_nosub total=10814 rate=250.25/sec
+45s pub total=11064 rate=250.00/sec
+45s pub_nosub total=11064 rate=250.00/sec
+46s pub total=11314 rate=250.00/sec
+46s pub_nosub total=11314 rate=250.00/sec
+47s pub total=11564 rate=250.00/sec
+47s pub_nosub total=11564 rate=250.00/sec
+48s pub total=11814 rate=250.00/sec
+48s pub_nosub total=11814 rate=250.00/sec
+49s pub total=12064 rate=250.00/sec
+49s pub_nosub total=12064 rate=249.75/sec
+50s pub total=12314 rate=250.00/sec
+50s pub_nosub total=12314 rate=250.25/sec
+51s pub total=12564 rate=250.00/sec
+51s pub_nosub total=12564 rate=250.00/sec
+52s pub total=12814 rate=250.00/sec
+52s pub_nosub total=12814 rate=250.00/sec
+53s pub total=13064 rate=250.00/sec
+53s pub_nosub total=13064 rate=250.00/sec
+54s pub total=13314 rate=250.00/sec
+54s pub_nosub total=13314 rate=250.00/sec
+55s pub total=13564 rate=250.00/sec
+55s pub_nosub total=13564 rate=250.00/sec
+56s pub total=13814 rate=250.00/sec
+56s pub_nosub total=13814 rate=249.75/sec
+57s pub total=14064 rate=250.00/sec
+57s pub_nosub total=14064 rate=250.25/sec
+58s pub total=14314 rate=250.00/sec
+58s pub_nosub total=14314 rate=250.00/sec
+59s pub total=14564 rate=250.00/sec
+59s pub_nosub total=14564 rate=250.00/sec
+1m0s pub total=14814 rate=250.00/sec
+1m0s pub_nosub total=14814 rate=250.00/sec
+1m1s pub total=15064 rate=250.00/sec
+1m1s pub_nosub total=15064 rate=250.00/sec
+1m2s pub total=15314 rate=250.00/sec
+1m2s pub_nosub total=15314 rate=249.75/sec
+1m3s pub total=15564 rate=250.00/sec
+1m3s pub_nosub total=15564 rate=250.00/sec
+1m4s pub total=15814 rate=250.00/sec
+1m4s pub_nosub total=15814 rate=250.25/sec
+1m5s pub total=16064 rate=250.00/sec
+1m5s pub_nosub total=16064 rate=250.00/sec
+1m6s pub total=16314 rate=250.00/sec
+1m6s pub_nosub total=16314 rate=250.00/sec
+1m7s pub total=16564 rate=250.00/sec
+1m7s pub_nosub total=16564 rate=250.00/sec
+1m8s pub total=16814 rate=250.00/sec
+1m8s pub_nosub total=16814 rate=250.00/sec
+1m9s pub total=17064 rate=250.00/sec
+1m9s pub_nosub total=17064 rate=250.00/sec
+1m10s pub total=17314 rate=250.00/sec
+1m10s pub_nosub total=17314 rate=250.00/sec
+1m11s pub total=17564 rate=250.00/sec
+1m11s pub_nosub total=17564 rate=250.00/sec
+1m12s pub total=17814 rate=250.00/sec
+1m12s pub_nosub total=17814 rate=249.75/sec
+1m13s pub total=18064 rate=250.00/sec
+1m13s pub_nosub total=18064 rate=250.25/sec
+1m14s pub total=18314 rate=250.00/sec
+1m14s pub_nosub total=18314 rate=250.00/sec
+1m15s pub total=18564 rate=250.00/sec
+1m15s pub_nosub total=18564 rate=250.00/sec
+1m16s pub total=18814 rate=250.00/sec
+1m16s pub_nosub total=18814 rate=250.00/sec
+1m17s pub total=19064 rate=250.00/sec
+1m17s pub_nosub total=19064 rate=249.75/sec
+1m18s pub total=19314 rate=250.00/sec
+1m18s pub_nosub total=19314 rate=250.25/sec
+1m19s pub total=19564 rate=250.00/sec
+1m19s pub_nosub total=19564 rate=250.00/sec
+1m20s pub total=19814 rate=250.00/sec
+1m20s pub_nosub total=19814 rate=250.00/sec
+1m21s pub total=20064 rate=250.00/sec
+1m21s pub_nosub total=20064 rate=250.00/sec
+1m22s pub total=20314 rate=250.00/sec
+1m22s pub_nosub total=20314 rate=249.75/sec
+1m23s pub total=20564 rate=250.00/sec
+1m23s pub_nosub total=20564 rate=250.00/sec
+1m24s pub total=20814 rate=250.00/sec
+1m24s pub_nosub total=20814 rate=250.00/sec
+1m25s pub total=21064 rate=250.00/sec
+1m25s pub_nosub total=21064 rate=250.25/sec
+1m26s pub total=21314 rate=250.00/sec
+1m26s pub_nosub total=21314 rate=250.00/sec
+1m27s pub total=21564 rate=250.00/sec
+1m27s pub_nosub total=21564 rate=250.00/sec
+1m28s pub total=21814 rate=250.00/sec
+1m28s pub_nosub total=21814 rate=250.00/sec
+1m29s pub total=22064 rate=250.00/sec
+1m29s pub_nosub total=22064 rate=250.00/sec
+1m30s pub total=22314 rate=250.00/sec
+1m30s pub_nosub total=22314 rate=250.00/sec
+1m31s pub total=22564 rate=250.00/sec
+1m31s pub_nosub total=22564 rate=249.75/sec
+1m32s pub total=22814 rate=250.00/sec
+1m32s pub_nosub total=22814 rate=250.00/sec
+1m33s pub total=23064 rate=250.00/sec
+1m33s pub_nosub total=23064 rate=250.00/sec
+1m34s pub total=23314 rate=250.00/sec
+1m34s pub_nosub total=23314 rate=250.25/sec
+1m35s pub total=23564 rate=250.00/sec
+1m35s pub_nosub total=23564 rate=250.00/sec
+1m36s pub total=23814 rate=250.00/sec
+1m36s pub_nosub total=23814 rate=250.00/sec
+1m37s pub total=24064 rate=250.00/sec
+1m37s pub_nosub total=24064 rate=249.75/sec
+1m38s pub total=24314 rate=250.00/sec
+1m38s pub_nosub total=24314 rate=250.25/sec
+1m39s pub total=24564 rate=250.00/sec
+1m39s pub_nosub total=24564 rate=250.00/sec
+1m40s pub total=24814 rate=250.00/sec
+1m40s pub_nosub total=24814 rate=250.00/sec
+1m41s pub total=25064 rate=250.00/sec
+1m41s pub_nosub total=25064 rate=250.00/sec
+1m42s pub total=25314 rate=250.00/sec
+1m42s pub_nosub total=25314 rate=250.00/sec
+1m43s pub total=25564 rate=250.00/sec
+1m43s pub_nosub total=25564 rate=249.75/sec
+1m44s pub total=25814 rate=250.00/sec
+1m44s pub_nosub total=25814 rate=250.00/sec
+1m45s pub total=26064 rate=250.00/sec
+1m45s pub_nosub total=26064 rate=250.25/sec
+1m46s pub total=26314 rate=250.00/sec
+1m46s pub_nosub total=26314 rate=249.75/sec
+1m47s pub total=26564 rate=250.00/sec
+1m47s pub_nosub total=26564 rate=250.00/sec
+1m48s pub total=26814 rate=250.00/sec
+1m48s pub_nosub total=26814 rate=250.25/sec
+1m49s pub total=27064 rate=250.00/sec
+1m49s pub_nosub total=27064 rate=250.00/sec
+1m50s pub total=27314 rate=250.00/sec
+1m50s pub_nosub total=27314 rate=249.75/sec
+1m51s pub total=27564 rate=250.00/sec
+1m51s pub_nosub total=27564 rate=250.00/sec
+1m52s pub total=27814 rate=250.00/sec
+1m52s pub_nosub total=27814 rate=250.25/sec
+1m53s pub total=28064 rate=250.00/sec
+1m53s pub_nosub total=28064 rate=249.75/sec
+1m54s pub total=28314 rate=250.00/sec
+1m54s pub_nosub total=28314 rate=250.00/sec
+1m55s pub total=28564 rate=250.00/sec
+1m55s pub_nosub total=28564 rate=250.25/sec
+1m56s pub total=28814 rate=250.00/sec
+1m56s pub_nosub total=28814 rate=249.75/sec
+1m57s pub total=29064 rate=250.00/sec
+1m57s pub_nosub total=29064 rate=250.00/sec
+1m58s pub total=29314 rate=250.00/sec
+1m58s pub_nosub total=29314 rate=250.25/sec
+=INFO REPORT==== 3-Dec-2026::04:10:00.170934 ===
+SIGTERM received - shutting down
+
+──────── 250 дууслаа (брокер амьд). 20 сек амарна ────────
+
+──────── ШАТ: 500 төхөөрөмж, 1 мсж/с, 120 сек ────────
+Start with 16 workers, addrs pool size: 1 and req interval: 160 ms 
+
+1s pub total=112 rate=111.78/sec
+1s pub_nosub total=112 rate=111.55/sec
+1s connect_succ total=112 rate=111.44/sec
+2s pub total=320 rate=208.00/sec
+2s pub_nosub total=320 rate=208.00/sec
+2s connect_succ total=208 rate=96.10/sec
+3s pub total=624 rate=304.00/sec
+3s pub_nosub total=624 rate=304.30/sec
+3s connect_succ total=304 rate=96.00/sec
+4s pub total=1024 rate=400.00/sec
+4s pub_nosub total=1024 rate=400.00/sec
+4s connect_succ total=400 rate=96.00/sec
+5s pub total=1520 rate=496.00/sec
+5s pub_nosub total=1520 rate=496.50/sec
+5s connect_succ total=496 rate=96.19/sec
+6s pub total=2020 rate=500.00/sec
+6s pub_nosub total=2020 rate=499.50/sec
+6s connect_succ total=500 rate=4.00/sec
+7s pub total=2520 rate=500.00/sec
+7s pub_nosub total=2520 rate=500.00/sec
+8s pub total=3020 rate=500.00/sec
+8s pub_nosub total=3020 rate=500.50/sec
+9s pub total=3520 rate=500.00/sec
+9s pub_nosub total=3520 rate=499.50/sec
+10s pub total=4020 rate=499.50/sec
+10s pub_nosub total=4020 rate=500.00/sec
+11s pub total=4520 rate=500.50/sec
+11s pub_nosub total=4520 rate=500.00/sec
+12s pub total=5020 rate=500.00/sec
+12s pub_nosub total=5020 rate=500.00/sec
+13s pub total=5520 rate=500.00/sec
+13s pub_nosub total=5520 rate=500.50/sec
+14s pub total=6020 rate=500.00/sec
+14s pub_nosub total=6020 rate=500.00/sec
+15s pub total=6520 rate=500.00/sec
+15s pub_nosub total=6520 rate=500.00/sec
+16s pub total=7020 rate=500.00/sec
+16s pub_nosub total=7020 rate=500.00/sec
+17s pub total=7520 rate=500.00/sec
+17s pub_nosub total=7520 rate=500.00/sec
+18s pub total=8020 rate=500.00/sec
+18s pub_nosub total=8020 rate=499.50/sec
+19s pub total=8520 rate=500.00/sec
+19s pub_nosub total=8520 rate=500.50/sec
+20s pub total=9020 rate=500.00/sec
+20s pub_nosub total=9020 rate=500.00/sec
+21s pub total=9520 rate=500.00/sec
+21s pub_nosub total=9520 rate=500.00/sec
+22s pub total=10020 rate=500.00/sec
+22s pub_nosub total=10020 rate=500.00/sec
+23s pub total=10520 rate=500.00/sec
+23s pub_nosub total=10520 rate=500.00/sec
+24s pub total=11020 rate=500.00/sec
+24s pub_nosub total=11020 rate=500.00/sec
+25s pub total=11520 rate=500.00/sec
+25s pub_nosub total=11520 rate=500.00/sec
+26s pub total=12020 rate=500.00/sec
+26s pub_nosub total=12020 rate=500.00/sec
+27s pub total=12520 rate=500.00/sec
+27s pub_nosub total=12520 rate=500.00/sec
+28s pub total=13020 rate=500.00/sec
+28s pub_nosub total=13020 rate=500.00/sec
+29s pub total=13520 rate=500.00/sec
+29s pub_nosub total=13520 rate=500.00/sec
+30s pub total=14020 rate=500.00/sec
+30s pub_nosub total=14020 rate=500.00/sec
+31s pub total=14520 rate=500.00/sec
+31s pub_nosub total=14520 rate=500.00/sec
+32s pub total=15020 rate=500.00/sec
+32s pub_nosub total=15020 rate=500.00/sec
+33s pub total=15520 rate=500.00/sec
+33s pub_nosub total=15520 rate=499.50/sec
+34s pub total=16020 rate=500.00/sec
+34s pub_nosub total=16020 rate=500.50/sec
+35s pub total=16520 rate=500.00/sec
+35s pub_nosub total=16520 rate=500.00/sec
+36s pub total=17020 rate=500.00/sec
+36s pub_nosub total=17020 rate=500.00/sec
+37s pub total=17520 rate=500.00/sec
+37s pub_nosub total=17520 rate=499.50/sec
+38s pub total=18020 rate=500.00/sec
+38s pub_nosub total=18020 rate=500.50/sec
+39s pub total=18520 rate=500.00/sec
+39s pub_nosub total=18520 rate=500.00/sec
+40s pub total=19020 rate=500.00/sec
+40s pub_nosub total=19020 rate=500.00/sec
+41s pub total=19520 rate=500.00/sec
+41s pub_nosub total=19520 rate=500.00/sec
+42s pub total=20020 rate=500.00/sec
+42s pub_nosub total=20020 rate=500.00/sec
+43s pub total=20520 rate=500.00/sec
+43s pub_nosub total=20520 rate=500.00/sec
+44s pub total=21020 rate=500.00/sec
+44s pub_nosub total=21020 rate=500.00/sec
+45s pub total=21520 rate=500.00/sec
+45s pub_nosub total=21520 rate=500.00/sec
+46s pub total=22020 rate=500.00/sec
+46s pub_nosub total=22020 rate=500.00/sec
+47s pub total=22520 rate=500.00/sec
+47s pub_nosub total=22520 rate=500.00/sec
+48s pub total=23020 rate=500.00/sec
+48s pub_nosub total=23020 rate=500.00/sec
+49s pub total=23520 rate=500.00/sec
+49s pub_nosub total=23520 rate=500.00/sec
+50s pub total=24020 rate=500.00/sec
+50s pub_nosub total=24020 rate=500.00/sec
+51s pub total=24520 rate=500.00/sec
+51s pub_nosub total=24520 rate=500.00/sec
+52s pub total=25020 rate=500.00/sec
+52s pub_nosub total=25020 rate=500.00/sec
+53s pub total=25520 rate=500.00/sec
+53s pub_nosub total=25520 rate=500.00/sec
+54s pub total=26020 rate=500.00/sec
+54s pub_nosub total=26020 rate=500.00/sec
+55s pub total=26520 rate=500.00/sec
+55s pub_nosub total=26520 rate=500.00/sec
+56s pub total=27020 rate=500.00/sec
+56s pub_nosub total=27020 rate=500.00/sec
+57s pub total=27520 rate=500.00/sec
+57s pub_nosub total=27520 rate=500.00/sec
+58s pub total=28020 rate=500.00/sec
+58s pub_nosub total=28020 rate=500.00/sec
+59s pub total=28520 rate=500.00/sec
+59s pub_nosub total=28520 rate=500.00/sec
+1m0s pub total=29020 rate=500.00/sec
+1m0s pub_nosub total=29020 rate=500.00/sec
+1m1s pub total=29520 rate=500.00/sec
+1m1s pub_nosub total=29520 rate=500.00/sec
+1m2s pub total=30020 rate=500.00/sec
+1m2s pub_nosub total=30020 rate=500.00/sec
+1m3s pub total=30520 rate=500.00/sec
+1m3s pub_nosub total=30520 rate=500.00/sec
+1m4s pub total=31020 rate=500.00/sec
+1m4s pub_nosub total=31020 rate=500.00/sec
+1m5s pub total=31520 rate=500.00/sec
+1m5s pub_nosub total=31520 rate=500.00/sec
+1m6s pub total=32020 rate=500.00/sec
+1m6s pub_nosub total=32020 rate=500.00/sec
+1m7s pub total=32520 rate=500.00/sec
+1m7s pub_nosub total=32520 rate=500.00/sec
+1m8s pub total=33020 rate=500.00/sec
+1m8s pub_nosub total=33020 rate=500.00/sec
+1m9s pub total=33520 rate=500.00/sec
+1m9s pub_nosub total=33520 rate=500.00/sec
+1m10s pub total=34020 rate=500.00/sec
+1m10s pub_nosub total=34020 rate=500.00/sec
+1m11s pub total=34520 rate=500.00/sec
+1m11s pub_nosub total=34520 rate=500.00/sec
+1m12s pub total=35020 rate=500.00/sec
+1m12s pub_nosub total=35020 rate=500.00/sec
+1m13s pub total=35520 rate=500.00/sec
+1m13s pub_nosub total=35520 rate=500.00/sec
+1m14s pub total=36020 rate=500.00/sec
+1m14s pub_nosub total=36020 rate=500.00/sec
+1m15s pub total=36520 rate=500.00/sec
+1m15s pub_nosub total=36520 rate=500.00/sec
+1m16s pub total=37020 rate=499.50/sec
+1m16s pub_nosub total=37020 rate=499.00/sec
+1m17s pub total=37520 rate=500.50/sec
+1m17s pub_nosub total=37520 rate=500.00/sec
+1m18s pub total=38020 rate=500.00/sec
+1m18s pub_nosub total=38020 rate=500.00/sec
+1m19s pub total=38520 rate=500.00/sec
+1m19s pub_nosub total=38520 rate=500.50/sec
+1m20s pub total=39020 rate=500.00/sec
+1m20s pub_nosub total=39020 rate=500.50/sec
+1m21s pub total=39520 rate=500.00/sec
+1m21s pub_nosub total=39520 rate=500.00/sec
+1m22s pub total=40020 rate=500.00/sec
+1m22s pub_nosub total=40020 rate=500.00/sec
+1m23s pub total=40520 rate=500.00/sec
+1m23s pub_nosub total=40520 rate=500.00/sec
+1m24s pub total=41020 rate=500.00/sec
+1m24s pub_nosub total=41020 rate=500.00/sec
+1m25s pub total=41520 rate=500.00/sec
+1m25s pub_nosub total=41520 rate=500.00/sec
+1m26s pub total=42020 rate=500.00/sec
+1m26s pub_nosub total=42020 rate=500.00/sec
+1m27s pub total=42520 rate=500.00/sec
+1m27s pub_nosub total=42520 rate=500.00/sec
+1m28s pub total=43020 rate=500.00/sec
+1m28s pub_nosub total=43020 rate=500.00/sec
+1m29s pub total=43520 rate=500.00/sec
+1m29s pub_nosub total=43520 rate=500.00/sec
+1m30s pub total=44020 rate=500.00/sec
+1m30s pub_nosub total=44020 rate=500.00/sec
+1m31s pub total=44520 rate=500.00/sec
+1m31s pub_nosub total=44520 rate=500.00/sec
+1m32s pub total=45020 rate=500.00/sec
+1m32s pub_nosub total=45020 rate=500.00/sec
+1m33s pub total=45520 rate=500.00/sec
+1m33s pub_nosub total=45520 rate=500.00/sec
+1m34s pub total=46020 rate=500.00/sec
+1m34s pub_nosub total=46020 rate=499.50/sec
+1m35s pub total=46520 rate=500.00/sec
+1m35s pub_nosub total=46520 rate=500.50/sec
+1m36s pub total=47020 rate=500.00/sec
+1m36s pub_nosub total=47020 rate=500.00/sec
+1m37s pub total=47520 rate=500.00/sec
+1m37s pub_nosub total=47520 rate=500.00/sec
+1m38s pub total=48020 rate=500.00/sec
+1m38s pub_nosub total=48020 rate=500.00/sec
+1m39s pub total=48520 rate=500.00/sec
+1m39s pub_nosub total=48520 rate=500.00/sec
+1m40s pub total=49020 rate=500.00/sec
+1m40s pub_nosub total=49020 rate=500.00/sec
+1m41s pub total=49520 rate=500.00/sec
+1m41s pub_nosub total=49520 rate=500.00/sec
+1m42s pub total=50020 rate=500.00/sec
+1m42s pub_nosub total=50020 rate=500.00/sec
+1m43s pub total=50520 rate=500.00/sec
+1m43s pub_nosub total=50520 rate=500.00/sec
+1m44s pub total=51020 rate=500.00/sec
+1m44s pub_nosub total=51020 rate=499.50/sec
+1m45s pub total=51520 rate=500.00/sec
+1m45s pub_nosub total=51520 rate=500.00/sec
+1m46s pub total=52020 rate=500.00/sec
+1m46s pub_nosub total=52020 rate=500.50/sec
+1m47s pub total=52520 rate=500.00/sec
+1m47s pub_nosub total=52520 rate=500.00/sec
+1m48s pub total=53020 rate=500.00/sec
+1m48s pub_nosub total=53020 rate=500.00/sec
+1m49s pub total=53520 rate=500.00/sec
+1m49s pub_nosub total=53520 rate=500.00/sec
+1m50s pub total=54020 rate=500.00/sec
+1m50s pub_nosub total=54020 rate=500.00/sec
+1m51s pub total=54520 rate=500.00/sec
+1m51s pub_nosub total=54520 rate=500.00/sec
+1m52s pub total=55020 rate=500.00/sec
+1m52s pub_nosub total=55020 rate=500.00/sec
+1m53s pub total=55520 rate=500.00/sec
+1m53s pub_nosub total=55520 rate=500.00/sec
+1m54s pub total=56020 rate=500.00/sec
+1m54s pub_nosub total=56020 rate=500.00/sec
+=INFO REPORT==== 3-Dec-2026::04:12:22.608575 ===
+SIGTERM received - shutting down
+
+──────── 500 дууслаа (брокер амьд). 20 сек амарна ────────
+
+──────── ШАТ: 1000 төхөөрөмж, 1 мсж/с, 120 сек ────────
+Start with 16 workers, addrs pool size: 1 and req interval: 160 ms 
+
+1s pub total=112 rate=111.67/sec
+1s pub_nosub total=112 rate=111.55/sec
+1s connect_succ total=112 rate=111.55/sec
+2s pub total=320 rate=208.00/sec
+2s pub_nosub total=320 rate=208.21/sec
+2s connect_succ total=208 rate=96.10/sec
+3s pub total=624 rate=304.00/sec
+3s pub_nosub total=624 rate=304.00/sec
+3s connect_succ total=304 rate=96.00/sec
+4s pub total=1024 rate=400.00/sec
+4s pub_nosub total=1024 rate=400.00/sec
+4s connect_succ total=400 rate=95.90/sec
+5s pub total=1534 rate=510.00/sec
+5s pub_nosub total=1534 rate=510.00/sec
+5s connect_succ total=510 rate=110.11/sec
+6s pub total=2142 rate=608.00/sec
+6s pub_nosub total=2142 rate=608.00/sec
+6s connect_succ total=608 rate=97.90/sec
+7s pub total=2846 rate=704.00/sec
+7s pub_nosub total=2846 rate=704.00/sec
+7s connect_succ total=704 rate=96.10/sec
+8s pub total=3646 rate=800.00/sec
+8s pub_nosub total=3646 rate=800.00/sec
+8s connect_succ total=800 rate=96.00/sec
+9s pub total=4542 rate=896.00/sec
+9s pub_nosub total=4542 rate=896.00/sec
+9s connect_succ total=896 rate=96.00/sec
+10s pub total=5535 rate=993.00/sec
+10s pub_nosub total=5535 rate=993.00/sec
+10s connect_succ total=993 rate=97.00/sec
+11s pub total=6534 rate=999.00/sec
+11s pub_nosub total=6534 rate=999.00/sec
+11s connect_succ total=999 rate=5.99/sec
+12s pub total=7534 rate=1000.00/sec
+12s pub_nosub total=7534 rate=1000.00/sec
+12s connect_succ total=1000 rate=1.00/sec
+13s pub total=8534 rate=1000.00/sec
+13s pub_nosub total=8534 rate=999.00/sec
+14s pub total=9534 rate=1000.00/sec
+14s pub_nosub total=9534 rate=1001.00/sec
+15s pub total=10534 rate=1000.00/sec
+15s pub_nosub total=10534 rate=1000.00/sec
+16s pub total=11534 rate=1000.00/sec
+16s pub_nosub total=11534 rate=1000.00/sec
+17s pub total=12534 rate=1000.00/sec
+17s pub_nosub total=12534 rate=1000.00/sec
+18s pub total=13534 rate=1000.00/sec
+18s pub_nosub total=13534 rate=1000.00/sec
+19s pub total=14534 rate=1000.00/sec
+19s pub_nosub total=14534 rate=1000.00/sec
+20s pub total=15534 rate=1000.00/sec
+20s pub_nosub total=15534 rate=1000.00/sec
+21s pub total=16534 rate=1000.00/sec
+21s pub_nosub total=16534 rate=1000.00/sec
+22s pub total=17534 rate=1000.00/sec
+22s pub_nosub total=17534 rate=1000.00/sec
+23s pub total=18534 rate=1000.00/sec
+23s pub_nosub total=18534 rate=1000.00/sec
+24s pub total=19534 rate=1000.00/sec
+24s pub_nosub total=19534 rate=999.00/sec
+25s pub total=20534 rate=1000.00/sec
+25s pub_nosub total=20534 rate=1001.00/sec
+26s pub total=21534 rate=1000.00/sec
+26s pub_nosub total=21534 rate=1000.00/sec
+27s pub total=22534 rate=1000.00/sec
+27s pub_nosub total=22534 rate=1000.00/sec
+28s pub total=23534 rate=1000.00/sec
+28s pub_nosub total=23534 rate=1000.00/sec
+29s pub total=24534 rate=1000.00/sec
+29s pub_nosub total=24534 rate=1000.00/sec
+30s pub total=25534 rate=1000.00/sec
+30s pub_nosub total=25534 rate=1000.00/sec
+31s pub total=26518 rate=968.50/sec
+31s pub_nosub total=26531 rate=980.33/sec
+32s pub total=27528 rate=1024.34/sec
+32s pub_nosub total=27532 rate=1015.21/sec
+33s pub total=28534 rate=1008.02/sec
+33s pub_nosub total=28534 rate=1004.01/sec
+34s pub total=29534 rate=1000.00/sec
+34s pub_nosub total=29534 rate=1000.00/sec
+35s pub total=30534 rate=1000.00/sec
+35s pub_nosub total=30534 rate=1000.00/sec
+36s pub total=31534 rate=1000.00/sec
+36s pub_nosub total=31534 rate=1001.00/sec
+37s pub total=32534 rate=1000.00/sec
+37s pub_nosub total=32534 rate=1000.00/sec
+38s pub total=33534 rate=1000.00/sec
+38s pub_nosub total=33534 rate=1000.00/sec
+39s pub total=34534 rate=1000.00/sec
+39s pub_nosub total=34534 rate=999.00/sec
+40s pub total=35529 rate=994.01/sec
+40s pub_nosub total=35535 rate=994.04/sec
+41s pub total=36534 rate=1006.01/sec
+41s pub_nosub total=36534 rate=1007.06/sec
+42s pub total=37534 rate=1000.00/sec
+42s pub_nosub total=37534 rate=999.00/sec
+43s pub total=38534 rate=1000.00/sec
+43s pub_nosub total=38534 rate=1001.00/sec
+44s pub total=39534 rate=1000.00/sec
+44s pub_nosub total=39534 rate=999.00/sec
+45s pub total=40533 rate=999.00/sec
+45s pub_nosub total=40534 rate=1001.00/sec
+46s pub total=41534 rate=1001.00/sec
+46s pub_nosub total=41534 rate=999.00/sec
+47s pub total=42534 rate=1000.00/sec
+47s pub_nosub total=42534 rate=1001.00/sec
+48s pub total=43534 rate=1000.00/sec
+48s pub_nosub total=43534 rate=999.00/sec
+49s pub total=44534 rate=1000.00/sec
+49s pub_nosub total=44534 rate=1001.00/sec
+50s pub total=45534 rate=1000.00/sec
+50s pub_nosub total=45534 rate=999.00/sec
+51s pub total=46534 rate=1000.00/sec
+51s pub_nosub total=46534 rate=1000.00/sec
+52s pub total=47534 rate=1000.00/sec
+52s pub_nosub total=47534 rate=1000.00/sec
+53s pub total=48534 rate=1000.00/sec
+53s pub_nosub total=48534 rate=1000.00/sec
+54s pub total=49534 rate=1000.00/sec
+54s pub_nosub total=49534 rate=1001.00/sec
+55s pub total=50534 rate=1000.00/sec
+55s pub_nosub total=50534 rate=1000.00/sec
+56s pub total=51534 rate=1000.00/sec
+56s pub_nosub total=51534 rate=999.00/sec
+57s pub total=52534 rate=1000.00/sec
+57s pub_nosub total=52534 rate=1001.00/sec
+58s pub total=53534 rate=1000.00/sec
+58s pub_nosub total=53534 rate=1000.00/sec
+59s pub total=54534 rate=1000.00/sec
+59s pub_nosub total=54534 rate=1000.00/sec
+1m0s pub total=55534 rate=1000.00/sec
+1m0s pub_nosub total=55534 rate=1000.00/sec
+1m1s pub total=56534 rate=1000.00/sec
+1m1s pub_nosub total=56534 rate=999.00/sec
+1m2s pub total=57534 rate=1000.00/sec
+1m2s pub_nosub total=57534 rate=999.00/sec
+1m3s pub total=58534 rate=1000.00/sec
+1m3s pub_nosub total=58534 rate=1002.00/sec
+1m4s pub total=59534 rate=1000.00/sec
+1m4s pub_nosub total=59534 rate=1000.00/sec
+1m5s pub total=60534 rate=1000.00/sec
+1m5s pub_nosub total=60534 rate=1000.00/sec
+1m6s pub total=61534 rate=1000.00/sec
+1m6s pub_nosub total=61534 rate=1000.00/sec
+1m7s pub total=62534 rate=1000.00/sec
+1m7s pub_nosub total=62534 rate=1000.00/sec
+1m8s pub total=63534 rate=1000.00/sec
+1m8s pub_nosub total=63534 rate=999.00/sec
+1m9s pub total=64534 rate=1000.00/sec
+1m9s pub_nosub total=64534 rate=1000.00/sec
+1m10s pub total=65534 rate=1000.00/sec
+1m10s pub_nosub total=65534 rate=1000.00/sec
+1m11s pub total=66534 rate=1000.00/sec
+1m11s pub_nosub total=66534 rate=1000.00/sec
+1m12s pub total=67534 rate=1000.00/sec
+1m12s pub_nosub total=67534 rate=999.00/sec
+1m13s pub total=68534 rate=1000.00/sec
+1m13s pub_nosub total=68534 rate=1001.00/sec
+1m14s pub total=69534 rate=1000.00/sec
+1m14s pub_nosub total=69534 rate=1000.00/sec
+1m15s pub total=70534 rate=1000.00/sec
+1m15s pub_nosub total=70534 rate=998.00/sec
+1m16s pub total=71534 rate=1000.00/sec
+1m16s pub_nosub total=71534 rate=1001.00/sec
+1m17s pub total=72534 rate=1000.00/sec
+1m17s pub_nosub total=72534 rate=1002.00/sec
+1m18s pub total=73534 rate=1000.00/sec
+1m18s pub_nosub total=73534 rate=1000.00/sec
+1m19s pub total=74534 rate=1000.00/sec
+1m19s pub_nosub total=74534 rate=1000.00/sec
+1m20s pub total=75534 rate=1000.00/sec
+1m20s pub_nosub total=75534 rate=999.00/sec
+1m21s pub total=76534 rate=1000.00/sec
+1m21s pub_nosub total=76534 rate=1000.00/sec
+1m22s pub total=77534 rate=1000.00/sec
+1m22s pub_nosub total=77534 rate=1001.00/sec
+1m23s pub total=78534 rate=1000.00/sec
+1m23s pub_nosub total=78534 rate=1000.00/sec
+1m24s pub total=79534 rate=1000.00/sec
+1m24s pub_nosub total=79534 rate=1000.00/sec
+1m25s pub total=80534 rate=1000.00/sec
+1m25s pub_nosub total=80534 rate=999.00/sec
+1m26s pub total=81534 rate=1000.00/sec
+1m26s pub_nosub total=81534 rate=1001.00/sec
+1m27s pub total=82534 rate=1000.00/sec
+1m27s pub_nosub total=82534 rate=1000.00/sec
+1m28s pub total=83534 rate=1000.00/sec
+1m28s pub_nosub total=83534 rate=1000.00/sec
+1m29s pub total=84534 rate=1000.00/sec
+1m29s pub_nosub total=84534 rate=1000.00/sec
+1m30s pub total=85534 rate=1000.00/sec
+1m30s pub_nosub total=85534 rate=1000.00/sec
+1m31s pub total=86534 rate=1000.00/sec
+1m31s pub_nosub total=86534 rate=1000.00/sec
+1m32s pub total=87534 rate=1000.00/sec
+1m32s pub_nosub total=87534 rate=1000.00/sec
+1m33s pub total=88534 rate=1000.00/sec
+1m33s pub_nosub total=88534 rate=1000.00/sec
+1m34s pub total=89534 rate=1000.00/sec
+1m34s pub_nosub total=89534 rate=1000.00/sec
+1m35s pub total=90534 rate=1000.00/sec
+1m35s pub_nosub total=90534 rate=1000.00/sec
+1m36s pub total=91534 rate=1000.00/sec
+1m36s pub_nosub total=91534 rate=1000.00/sec
+1m37s pub total=92534 rate=1000.00/sec
+1m37s pub_nosub total=92534 rate=1000.00/sec
+1m38s pub total=93534 rate=1000.00/sec
+1m38s pub_nosub total=93534 rate=1000.00/sec
+1m39s pub total=94534 rate=1000.00/sec
+1m39s pub_nosub total=94534 rate=1000.00/sec
+1m40s pub total=95534 rate=1000.00/sec
+1m40s pub_nosub total=95534 rate=1000.00/sec
+1m41s pub total=96534 rate=1000.00/sec
+1m41s pub_nosub total=96534 rate=1000.00/sec
+1m42s pub total=97529 rate=995.00/sec
+1m42s pub_nosub total=97529 rate=994.01/sec
+1m43s pub total=98534 rate=1005.00/sec
+1m43s pub_nosub total=98534 rate=1005.00/sec
+1m44s pub total=99534 rate=1000.00/sec
+1m44s pub_nosub total=99534 rate=1001.00/sec
+1m45s pub total=100534 rate=1000.00/sec
+1m45s pub_nosub total=100534 rate=1000.00/sec
+1m46s pub total=101534 rate=1000.00/sec
+1m46s pub_nosub total=101534 rate=1000.00/sec
+1m47s pub total=102534 rate=1000.00/sec
+1m47s pub_nosub total=102534 rate=1000.00/sec
+1m48s pub total=103534 rate=1000.00/sec
+1m48s pub_nosub total=103534 rate=1000.00/sec
+1m49s pub total=104534 rate=1000.00/sec
+1m49s pub_nosub total=104534 rate=1000.00/sec
+1m50s pub total=105534 rate=1000.00/sec
+1m50s pub_nosub total=105534 rate=1000.00/sec
+1m51s pub total=106534 rate=1000.00/sec
+1m51s pub_nosub total=106534 rate=1000.00/sec
+1m52s pub total=107534 rate=1000.00/sec
+1m52s pub_nosub total=107534 rate=999.00/sec
+1m53s pub total=108534 rate=1000.00/sec
+1m53s pub_nosub total=108534 rate=1001.00/sec
+1m54s pub total=109534 rate=1000.00/sec
+1m54s pub_nosub total=109534 rate=1000.00/sec
+1m55s pub total=110534 rate=1000.00/sec
+1m55s pub_nosub total=110534 rate=1000.00/sec
+1m56s pub total=111534 rate=1000.00/sec
+1m56s pub_nosub total=111534 rate=1000.00/sec
+1m57s pub total=112534 rate=1000.00/sec
+1m57s pub_nosub total=112534 rate=1000.00/sec
+1m58s pub total=113534 rate=1000.00/sec
+1m58s pub_nosub total=113534 rate=1000.00/sec
+=INFO REPORT==== 3-Dec-2026::04:14:44.438159 ===
+SIGTERM received - shutting down
+
+──────── 1000 дууслаа (брокер амьд). 20 сек амарна ────────
+
+──────── ШАТ: 2000 төхөөрөмж, 1 мсж/с, 120 сек ────────
+Start with 16 workers, addrs pool size: 1 and req interval: 160 ms 
+
+1s pub total=112 rate=111.78/sec
+1s pub_nosub total=112 rate=111.67/sec
+1s connect_succ total=112 rate=111.67/sec
+2s pub total=320 rate=208.00/sec
+2s pub_nosub total=320 rate=208.00/sec
+2s connect_succ total=208 rate=96.00/sec
+3s pub total=624 rate=304.00/sec
+3s pub_nosub total=624 rate=304.30/sec
+3s connect_succ total=304 rate=96.00/sec
+4s pub total=1024 rate=400.00/sec
+4s pub_nosub total=1024 rate=400.00/sec
+4s connect_succ total=400 rate=96.10/sec
+5s pub total=1536 rate=512.00/sec
+5s pub_nosub total=1536 rate=512.00/sec
+5s connect_succ total=512 rate=112.00/sec
+6s pub total=2144 rate=608.00/sec
+6s pub_nosub total=2144 rate=607.39/sec
+6s connect_succ total=608 rate=95.90/sec
+7s pub total=2848 rate=704.00/sec
+7s pub_nosub total=2848 rate=704.00/sec
+7s connect_succ total=704 rate=96.00/sec
+8s pub total=3648 rate=800.00/sec
+8s pub_nosub total=3648 rate=800.80/sec
+8s connect_succ total=800 rate=96.10/sec
+9s pub total=4544 rate=896.00/sec
+9s pub_nosub total=4544 rate=896.00/sec
+9s connect_succ total=896 rate=96.00/sec
+10s pub total=5552 rate=1008.00/sec
+10s pub_nosub total=5552 rate=1008.00/sec
+10s connect_succ total=1008 rate=112.00/sec
+11s pub total=6656 rate=1104.00/sec
+11s pub_nosub total=6656 rate=1104.00/sec
+11s connect_succ total=1104 rate=96.00/sec
+12s pub total=7856 rate=1200.00/sec
+12s pub_nosub total=7856 rate=1200.00/sec
+12s connect_succ total=1200 rate=96.00/sec
+13s pub total=9152 rate=1296.00/sec
+13s pub_nosub total=9152 rate=1296.00/sec
+13s connect_succ total=1296 rate=96.00/sec
+14s pub total=10544 rate=1392.00/sec
+14s pub_nosub total=10544 rate=1392.00/sec
+14s connect_succ total=1392 rate=95.90/sec
+15s pub total=12048 rate=1504.00/sec
+15s pub_nosub total=12048 rate=1504.00/sec
+15s connect_succ total=1504 rate=112.00/sec
+16s pub total=13648 rate=1600.00/sec
+16s pub_nosub total=13648 rate=1600.00/sec
+16s connect_succ total=1600 rate=96.10/sec
+17s pub total=15344 rate=1696.00/sec
+17s pub_nosub total=15344 rate=1696.00/sec
+17s connect_succ total=1696 rate=96.00/sec
+18s pub total=17136 rate=1792.00/sec
+18s pub_nosub total=17136 rate=1792.00/sec
+18s connect_succ total=1792 rate=96.00/sec
+19s pub total=19027 rate=1891.00/sec
+19s pub_nosub total=19027 rate=1891.00/sec
+19s connect_succ total=1901 rate=109.00/sec
+20s pub total=21024 rate=1997.00/sec
+20s pub_nosub total=21024 rate=1997.00/sec
+20s connect_succ total=2000 rate=99.00/sec
+21s pub total=23024 rate=2000.00/sec
+21s pub_nosub total=23024 rate=2000.00/sec
+22s pub total=25024 rate=2000.00/sec
+22s pub_nosub total=25024 rate=2000.00/sec
+23s pub total=27024 rate=2000.00/sec
+23s pub_nosub total=27024 rate=2000.00/sec
+24s pub total=29024 rate=2000.00/sec
+24s pub_nosub total=29024 rate=2000.00/sec
+25s pub total=31024 rate=2000.00/sec
+25s pub_nosub total=31024 rate=2000.00/sec
+26s pub total=33024 rate=2000.00/sec
+26s pub_nosub total=33024 rate=2000.00/sec
+27s pub total=35024 rate=2000.00/sec
+27s pub_nosub total=35024 rate=2000.00/sec
+28s pub total=37024 rate=2000.00/sec
+28s pub_nosub total=37024 rate=2000.00/sec
+29s pub total=39024 rate=2000.00/sec
+29s pub_nosub total=39024 rate=2000.00/sec
+30s pub total=41024 rate=2000.00/sec
+30s pub_nosub total=41024 rate=2000.00/sec
+31s pub total=43024 rate=2000.00/sec
+31s pub_nosub total=43024 rate=2000.00/sec
+32s pub total=45024 rate=2000.00/sec
+32s pub_nosub total=45024 rate=2000.00/sec
+33s pub total=47024 rate=2000.00/sec
+33s pub_nosub total=47024 rate=2000.00/sec
+34s pub total=49024 rate=2000.00/sec
+34s pub_nosub total=49024 rate=2000.00/sec
+35s pub total=51024 rate=2000.00/sec
+35s pub_nosub total=51024 rate=2000.00/sec
+36s pub total=53024 rate=2000.00/sec
+36s pub_nosub total=53024 rate=2000.00/sec
+37s pub total=55024 rate=2000.00/sec
+37s pub_nosub total=55024 rate=2000.00/sec
+38s pub total=57024 rate=2000.00/sec
+38s pub_nosub total=57024 rate=2000.00/sec
+39s pub total=59024 rate=2000.00/sec
+39s pub_nosub total=59024 rate=2000.00/sec
+40s pub total=61024 rate=2000.00/sec
+40s pub_nosub total=61024 rate=2000.00/sec
+41s pub total=63024 rate=2000.00/sec
+41s pub_nosub total=63024 rate=2000.00/sec
+42s pub total=65024 rate=2000.00/sec
+42s pub_nosub total=65024 rate=2000.00/sec
+43s pub total=67024 rate=2000.00/sec
+43s pub_nosub total=67024 rate=2000.00/sec
+44s pub total=69024 rate=2000.00/sec
+44s pub_nosub total=69024 rate=2000.00/sec
+45s pub total=71024 rate=2000.00/sec
+45s pub_nosub total=71024 rate=2000.00/sec
+46s pub total=73024 rate=2000.00/sec
+46s pub_nosub total=73024 rate=2000.00/sec
+47s pub total=75024 rate=2000.00/sec
+47s pub_nosub total=75025 rate=1999.00/sec
+48s pub total=77024 rate=2000.00/sec
+48s pub_nosub total=77024 rate=2001.00/sec
+49s pub total=79024 rate=2000.00/sec
+49s pub_nosub total=79024 rate=2000.00/sec
+50s pub total=81024 rate=2000.00/sec
+50s pub_nosub total=81024 rate=2000.00/sec
+51s pub total=83024 rate=2000.00/sec
+51s pub_nosub total=83024 rate=2000.00/sec
+52s pub total=85024 rate=2000.00/sec
+52s pub_nosub total=85024 rate=2000.00/sec
+53s pub total=87024 rate=2000.00/sec
+53s pub_nosub total=87024 rate=2000.00/sec
+54s pub total=89024 rate=2000.00/sec
+54s pub_nosub total=89024 rate=2000.00/sec
+55s pub total=91024 rate=2000.00/sec
+55s pub_nosub total=91024 rate=2000.00/sec
+56s pub total=93024 rate=2000.00/sec
+56s pub_nosub total=93024 rate=2000.00/sec
+57s pub total=95024 rate=2000.00/sec
+57s pub_nosub total=95024 rate=2000.00/sec
+58s pub total=97024 rate=2000.00/sec
+58s pub_nosub total=97024 rate=2000.00/sec
+59s pub total=99024 rate=2000.00/sec
+59s pub_nosub total=99024 rate=2000.00/sec
+1m0s pub total=101024 rate=2000.00/sec
+1m0s pub_nosub total=101024 rate=2000.00/sec
+1m1s pub total=103024 rate=2000.00/sec
+1m1s pub_nosub total=103024 rate=2000.00/sec
+1m2s pub total=105024 rate=2000.00/sec
+1m2s pub_nosub total=105024 rate=2000.00/sec
+1m3s pub total=107024 rate=2000.00/sec
+1m3s pub_nosub total=107024 rate=2000.00/sec
+1m4s pub total=109024 rate=2000.00/sec
+1m4s pub_nosub total=109024 rate=2000.00/sec
+1m5s pub total=111024 rate=2000.00/sec
+1m5s pub_nosub total=111024 rate=2000.00/sec
+1m6s pub total=113024 rate=2000.00/sec
+1m6s pub_nosub total=113024 rate=2000.00/sec
+1m7s pub total=115024 rate=2000.00/sec
+1m7s pub_nosub total=115024 rate=2000.00/sec
+1m8s pub total=117024 rate=2000.00/sec
+1m8s pub_nosub total=117024 rate=1998.00/sec
+1m9s pub total=119024 rate=2000.00/sec
+1m9s pub_nosub total=119024 rate=2002.00/sec
+1m10s pub total=121024 rate=2000.00/sec
+1m10s pub_nosub total=121024 rate=2000.00/sec
+1m11s pub total=123024 rate=2000.00/sec
+1m11s pub_nosub total=123024 rate=2000.00/sec
+1m12s pub total=125024 rate=2000.00/sec
+1m12s pub_nosub total=125024 rate=2000.00/sec
+1m13s pub total=127024 rate=2000.00/sec
+1m13s pub_nosub total=127024 rate=2000.00/sec
+1m14s pub total=129024 rate=2000.00/sec
+1m14s pub_nosub total=129025 rate=1999.00/sec
+1m15s pub total=131024 rate=2000.00/sec
+1m15s pub_nosub total=131024 rate=2001.00/sec
+1m16s pub total=133024 rate=2000.00/sec
+1m16s pub_nosub total=133024 rate=2000.00/sec
+1m17s pub total=135024 rate=2000.00/sec
+1m17s pub_nosub total=135024 rate=2000.00/sec
+1m18s pub total=137024 rate=2000.00/sec
+1m18s pub_nosub total=137024 rate=2000.00/sec
+1m19s pub total=139024 rate=2000.00/sec
+1m19s pub_nosub total=139024 rate=2000.00/sec
+1m20s pub total=141024 rate=2000.00/sec
+1m20s pub_nosub total=141024 rate=2000.00/sec
+1m21s pub total=143024 rate=2000.00/sec
+1m21s pub_nosub total=143024 rate=2000.00/sec
+1m22s pub total=145024 rate=2000.00/sec
+1m22s pub_nosub total=145024 rate=2000.00/sec
+1m23s pub total=147024 rate=2000.00/sec
+1m23s pub_nosub total=147024 rate=2000.00/sec
+1m24s pub total=149024 rate=2000.00/sec
+1m24s pub_nosub total=149024 rate=2000.00/sec
+1m25s pub total=151024 rate=2000.00/sec
+1m25s pub_nosub total=151024 rate=2000.00/sec
+1m26s pub total=153024 rate=2000.00/sec
+1m26s pub_nosub total=153024 rate=2000.00/sec
+1m27s pub total=155024 rate=2000.00/sec
+1m27s pub_nosub total=155024 rate=2000.00/sec
+1m28s pub total=157024 rate=2000.00/sec
+1m28s pub_nosub total=157024 rate=2000.00/sec
+1m29s pub total=159024 rate=2000.00/sec
+1m29s pub_nosub total=159024 rate=2000.00/sec
+1m30s pub total=161024 rate=2000.00/sec
+1m30s pub_nosub total=161024 rate=2000.00/sec
+1m31s pub total=163024 rate=2000.00/sec
+1m31s pub_nosub total=163024 rate=2000.00/sec
+1m32s pub total=165024 rate=2000.00/sec
+1m32s pub_nosub total=165024 rate=1998.00/sec
+1m33s pub total=167024 rate=2000.00/sec
+1m33s pub_nosub total=167024 rate=2002.00/sec
+1m34s pub total=169024 rate=2000.00/sec
+1m34s pub_nosub total=169024 rate=2000.00/sec
+1m35s pub total=171024 rate=2000.00/sec
+1m35s pub_nosub total=171024 rate=2000.00/sec
+1m36s pub total=173024 rate=2000.00/sec
+1m36s pub_nosub total=173024 rate=2000.00/sec
+1m37s pub total=175024 rate=2000.00/sec
+1m37s pub_nosub total=175024 rate=2000.00/sec
+1m38s pub total=177024 rate=2000.00/sec
+1m38s pub_nosub total=177024 rate=2000.00/sec
+1m39s pub total=179024 rate=2000.00/sec
+1m39s pub_nosub total=179024 rate=2000.00/sec
+1m40s pub total=181024 rate=2000.00/sec
+1m40s pub_nosub total=181024 rate=2000.00/sec
+1m41s pub total=183024 rate=2000.00/sec
+1m41s pub_nosub total=183024 rate=2000.00/sec
+1m42s pub total=185024 rate=2000.00/sec
+1m42s pub_nosub total=185024 rate=2000.00/sec
+1m43s pub total=187024 rate=2000.00/sec
+1m43s pub_nosub total=187024 rate=2000.00/sec
+1m44s pub total=189024 rate=2000.00/sec
+1m44s pub_nosub total=189024 rate=2000.00/sec
+1m45s pub total=191024 rate=2000.00/sec
+1m45s pub_nosub total=191024 rate=2000.00/sec
+1m46s pub total=193024 rate=2000.00/sec
+1m46s pub_nosub total=193024 rate=2000.00/sec
+1m47s pub total=195024 rate=2000.00/sec
+1m47s pub_nosub total=195026 rate=2000.00/sec
+1m48s pub total=197024 rate=2000.00/sec
+1m48s pub_nosub total=197026 rate=2002.00/sec
+1m49s pub total=199024 rate=2000.00/sec
+1m49s pub_nosub total=199028 rate=1998.00/sec
+1m50s pub total=201024 rate=2000.00/sec
+1m50s pub_nosub total=201026 rate=2002.00/sec
+1m51s pub total=203024 rate=2000.00/sec
+1m51s pub_nosub total=203027 rate=1999.00/sec
+1m52s pub total=205024 rate=2000.00/sec
+1m52s pub_nosub total=205024 rate=1999.00/sec
+1m53s pub total=207024 rate=2000.00/sec
+1m53s pub_nosub total=207024 rate=2000.00/sec
+1m54s pub total=209024 rate=2000.00/sec
+1m54s pub_nosub total=209024 rate=2000.00/sec
+1m55s pub total=211024 rate=2000.00/sec
+1m55s pub_nosub total=211024 rate=2000.00/sec
+=INFO REPORT==== 3-Dec-2026::04:17:06.718976 ===
+SIGTERM received - shutting down
+
+1m56s pub total=213024 rate=2000.00/sec
+1m56s pub_nosub total=213024 rate=2000.00/sec
+──────── 2000 дууслаа (брокер амьд). 20 сек амарна ────────
+
+→ Бүх шат дууслаа. collect_metrics.py-г зогсоож CSV-г шинжилнэ.
+   python3 lab04/plot_scaling.py measurements/loadtest-cloud-ramp-*.csv
+
+════════════════════════════════════════════════════════
+ СҮҮЛИЙН АМЖИЛТТАЙ ШАТ : 2000 холболт
+ Зорилт                : cloud  (localhost:1883)
+
+ ТАЙЛАНД БИЧИХ ЗҮЙЛ: аль нөөц ТҮРҮҮЛЖ ханасан бэ?
+   · CPU %, RAM, файлын дескриптор (ulimit -n)
+════════════════════════════════════════════════════════

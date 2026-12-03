@@ -1,0 +1,215 @@
+→ [edge] 200 нийтлэгч × 5 мсж/с = 1000 мсж/с зорилтот
+  Зөвхөн ачаалал : 16.00 Mbit/с  (2000 Б × 8)
+  Утсан дээр ≈    : 17.84 Mbit/с  (2230 Б/мсж: MQTT+TCP/IP+Ethernet)
+  Сэдэв гүүрийн 'out' дүрэмд багтвал ижил хэмжээ Pi-гаас өгсөх урсгал
+  (uplink)-аар үүл рүү дахин гарна (100 Mb/s-ийн аль хэсэг вэ?).
+Start with 16 workers, addrs pool size: 1 and req interval: 160 ms 
+
+1s pub total=336 rate=335.33/sec
+1s pub_succ total=336 rate=335.33/sec
+1s connect_succ total=112 rate=111.78/sec
+2s pub total=1146 rate=810.00/sec
+2s pub_succ total=1146 rate=810.00/sec
+2s connect_succ total=193 rate=81.00/sec
+3s pub total=2136 rate=990.00/sec
+3s pub_succ total=2136 rate=990.00/sec
+3s connect_succ total=199 rate=6.00/sec
+4s pub total=3136 rate=1000.00/sec
+4s pub_succ total=3136 rate=1000.00/sec
+4s connect_succ total=200 rate=1.00/sec
+5s pub total=4136 rate=1000.00/sec
+5s pub_succ total=4136 rate=1000.00/sec
+6s pub total=5136 rate=1000.00/sec
+6s pub_succ total=5136 rate=1000.00/sec
+7s pub total=6136 rate=1000.00/sec
+7s pub_succ total=6136 rate=1000.00/sec
+8s pub total=7136 rate=1000.00/sec
+8s pub_succ total=7136 rate=1000.00/sec
+9s pub total=8136 rate=1000.00/sec
+9s pub_succ total=8136 rate=999.00/sec
+10s pub total=9136 rate=1000.00/sec
+10s pub_succ total=9136 rate=1001.00/sec
+11s pub total=10136 rate=1000.00/sec
+11s pub_succ total=10136 rate=1000.00/sec
+12s pub total=11136 rate=1000.00/sec
+12s pub_succ total=11136 rate=1000.00/sec
+13s pub total=12136 rate=1000.00/sec
+13s pub_succ total=12136 rate=1000.00/sec
+14s pub total=13136 rate=1000.00/sec
+14s pub_succ total=13136 rate=1000.00/sec
+15s pub total=14136 rate=1000.00/sec
+15s pub_succ total=14136 rate=1000.00/sec
+16s pub total=15136 rate=1000.00/sec
+16s pub_succ total=15136 rate=1000.00/sec
+17s pub total=16136 rate=1000.00/sec
+17s pub_succ total=16136 rate=1000.00/sec
+18s pub total=17136 rate=1000.00/sec
+18s pub_succ total=17136 rate=1000.00/sec
+19s pub total=18136 rate=1000.00/sec
+19s pub_succ total=18136 rate=1000.00/sec
+20s pub total=19136 rate=1000.00/sec
+20s pub_succ total=19136 rate=1000.00/sec
+21s pub total=20136 rate=1000.00/sec
+21s pub_succ total=20136 rate=1000.00/sec
+22s pub total=21136 rate=1000.00/sec
+22s pub_succ total=21136 rate=1000.00/sec
+23s pub total=22136 rate=1000.00/sec
+23s pub_succ total=22136 rate=1000.00/sec
+24s pub total=23136 rate=1000.00/sec
+24s pub_succ total=23136 rate=1000.00/sec
+25s pub total=24136 rate=1000.00/sec
+25s pub_succ total=24136 rate=1000.00/sec
+26s pub total=25136 rate=1000.00/sec
+26s pub_succ total=25136 rate=1000.00/sec
+27s pub total=26136 rate=1000.00/sec
+27s pub_succ total=26136 rate=1000.00/sec
+28s pub total=27136 rate=1000.00/sec
+28s pub_succ total=27136 rate=1000.00/sec
+29s pub total=28136 rate=1000.00/sec
+29s pub_succ total=28136 rate=1000.00/sec
+30s pub total=29136 rate=1000.00/sec
+30s pub_succ total=29136 rate=999.00/sec
+31s pub total=30136 rate=1000.00/sec
+31s pub_succ total=30136 rate=1001.00/sec
+32s pub total=31136 rate=1000.00/sec
+32s pub_succ total=31136 rate=1000.00/sec
+33s pub total=32136 rate=1000.00/sec
+33s pub_succ total=32136 rate=1000.00/sec
+34s pub total=33136 rate=1000.00/sec
+34s pub_succ total=33136 rate=1000.00/sec
+35s pub total=34136 rate=1000.00/sec
+35s pub_succ total=34136 rate=1000.00/sec
+36s pub total=35136 rate=1000.00/sec
+36s pub_succ total=35136 rate=1000.00/sec
+37s pub total=36136 rate=1000.00/sec
+37s pub_succ total=36136 rate=1000.00/sec
+38s pub total=37136 rate=1000.00/sec
+38s pub_succ total=37136 rate=1000.00/sec
+39s pub total=38132 rate=996.00/sec
+39s pub_succ total=38136 rate=999.00/sec
+40s pub total=39136 rate=1004.00/sec
+40s pub_succ total=39136 rate=1001.00/sec
+41s pub total=40136 rate=1000.00/sec
+41s pub_succ total=40136 rate=1000.00/sec
+42s pub total=41136 rate=1000.00/sec
+42s pub_succ total=41136 rate=1000.00/sec
+43s pub total=42136 rate=1000.00/sec
+43s pub_succ total=42136 rate=1000.00/sec
+44s pub total=43136 rate=1000.00/sec
+44s pub_succ total=43136 rate=1000.00/sec
+45s pub total=44136 rate=1000.00/sec
+45s pub_succ total=44136 rate=1000.00/sec
+46s pub total=45136 rate=1000.00/sec
+46s pub_succ total=45136 rate=1000.00/sec
+47s pub total=46136 rate=1000.00/sec
+47s pub_succ total=46136 rate=1000.00/sec
+48s pub total=47136 rate=1000.00/sec
+48s pub_succ total=47136 rate=1000.00/sec
+49s pub total=48136 rate=1000.00/sec
+49s pub_succ total=48136 rate=1000.00/sec
+50s pub total=49136 rate=1000.00/sec
+50s pub_succ total=49136 rate=1000.00/sec
+51s pub total=50136 rate=1000.00/sec
+51s pub_succ total=50136 rate=1000.00/sec
+52s pub total=51136 rate=1000.00/sec
+52s pub_succ total=51136 rate=1000.00/sec
+53s pub total=52136 rate=1000.00/sec
+53s pub_succ total=52136 rate=1000.00/sec
+54s pub total=53136 rate=1000.00/sec
+54s pub_succ total=53136 rate=1000.00/sec
+55s pub total=54136 rate=1000.00/sec
+55s pub_succ total=54136 rate=1000.00/sec
+56s pub total=55136 rate=1000.00/sec
+56s pub_succ total=55136 rate=1000.00/sec
+57s pub total=56136 rate=1000.00/sec
+57s pub_succ total=56136 rate=1000.00/sec
+58s pub total=57136 rate=1000.00/sec
+58s pub_succ total=57136 rate=1000.00/sec
+59s pub total=58136 rate=1000.00/sec
+59s pub_succ total=58136 rate=999.00/sec
+1m0s pub total=59136 rate=1000.00/sec
+1m0s pub_succ total=59136 rate=1001.00/sec
+1m1s pub total=60136 rate=1000.00/sec
+1m1s pub_succ total=60136 rate=1000.00/sec
+1m2s pub total=61136 rate=1000.00/sec
+1m2s pub_succ total=61136 rate=999.00/sec
+1m3s pub total=62136 rate=1000.00/sec
+1m3s pub_succ total=62136 rate=1001.00/sec
+1m4s pub total=63136 rate=1000.00/sec
+1m4s pub_succ total=63136 rate=1000.00/sec
+1m5s pub total=64136 rate=1000.00/sec
+1m5s pub_succ total=64136 rate=1000.00/sec
+1m6s pub total=65136 rate=1000.00/sec
+1m6s pub_succ total=65136 rate=1000.00/sec
+1m7s pub total=66136 rate=1000.00/sec
+1m7s pub_succ total=66136 rate=1000.00/sec
+1m8s pub total=67136 rate=1000.00/sec
+1m8s pub_succ total=67136 rate=1000.00/sec
+1m9s pub total=68136 rate=1000.00/sec
+1m9s pub_succ total=68136 rate=1000.00/sec
+1m10s pub total=69134 rate=998.00/sec
+1m10s pub_succ total=69136 rate=1000.00/sec
+1m11s pub total=70136 rate=1002.00/sec
+1m11s pub_succ total=70136 rate=999.00/sec
+1m12s pub total=71129 rate=986.10/sec
+1m12s pub_succ total=71129 rate=973.53/sec
+1m13s pub total=72097 rate=974.82/sec
+1m13s pub_succ total=72097 rate=988.76/sec
+1m14s pub total=73081 rate=984.00/sec
+1m14s pub_overrun total=163 rate=2.20/sec
+1m14s pub_succ total=73086 rate=988.01/sec
+1m15s pub total=74136 rate=1055.00/sec
+1m15s pub_succ total=74136 rate=1051.05/sec
+1m16s pub total=75136 rate=1000.00/sec
+1m16s pub_succ total=75136 rate=1000.00/sec
+1m17s pub total=76136 rate=1000.00/sec
+1m17s pub_succ total=76136 rate=999.00/sec
+1m18s pub total=77112 rate=975.02/sec
+1m18s pub_succ total=77112 rate=975.02/sec
+1m19s pub total=78136 rate=1025.03/sec
+1m19s pub_succ total=78136 rate=1026.05/sec
+1m20s pub total=79136 rate=1000.00/sec
+1m20s pub_succ total=79136 rate=1000.00/sec
+1m21s pub total=80136 rate=1000.00/sec
+1m21s pub_succ total=80136 rate=1000.00/sec
+1m22s pub total=81136 rate=1000.00/sec
+1m22s pub_succ total=81136 rate=999.00/sec
+1m23s pub total=82136 rate=1000.00/sec
+1m23s pub_succ total=82136 rate=1001.00/sec
+1m24s pub total=83136 rate=1000.00/sec
+1m24s pub_succ total=83136 rate=1000.00/sec
+1m25s pub total=84136 rate=1000.00/sec
+1m25s pub_succ total=84136 rate=999.00/sec
+1m26s pub total=85136 rate=1000.00/sec
+1m26s pub_succ total=85136 rate=1001.00/sec
+1m27s pub total=86125 rate=989.00/sec
+1m27s pub_succ total=86126 rate=989.01/sec
+1m28s pub total=87136 rate=1011.00/sec
+1m28s pub_succ total=87136 rate=1010.00/sec
+1m29s pub total=88136 rate=1000.00/sec
+1m29s pub_succ total=88136 rate=1001.00/sec
+1m30s pub total=89129 rate=993.00/sec
+1m30s pub_succ total=89129 rate=991.02/sec
+1m31s pub total=90136 rate=1007.00/sec
+1m31s pub_succ total=90136 rate=1008.01/sec
+1m32s pub total=91136 rate=1000.00/sec
+1m32s pub_succ total=91136 rate=1000.00/sec
+1m33s pub total=92136 rate=1000.00/sec
+1m33s pub_succ total=92136 rate=1001.00/sec
+=INFO REPORT==== 3-Dec-2026::03:26:40.123300 ===
+SIGTERM received - shutting down
+
+
+→ Тасаллаа (Ctrl+C). Шатны түүхийг хэвлэж байна…
+
+════════════════════════════════════════════════════════
+ СҮҮЛИЙН АМЖИЛТТАЙ ШАТ : байхгүй (эхний шат ч давсангүй)
+ Зорилт                : edge  (192.168.137.212:1883)
+
+ ТАЙЛАНД БИЧИХ ЗҮЙЛ: аль нөөц ТҮРҮҮЛЖ ханасан бэ?
+   · сул RAM (MiB)      → measure_stack.sh --role edge гаралт
+   · mosquitto MEM %    → docker stats (128 MiB хязгаарын хэдэн %)
+   · өгсөх урсгал Mbit/с → Pi-гийн eth0 tx_bytes өсөлт
+   · CPU %              → 4×A53 ханасан эсэх
+   Таамгаа (Хүснэгт 4.2) хэмжилттэй харьцуул.
+════════════════════════════════════════════════════════

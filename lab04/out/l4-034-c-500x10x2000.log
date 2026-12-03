@@ -1,0 +1,1127 @@
+→ [edge] 500 нийтлэгч × 10 мсж/с = 5000 мсж/с зорилтот
+  Зөвхөн ачаалал : 80.00 Mbit/с  (2000 Б × 8)
+  Утсан дээр ≈    : 89.20 Mbit/с  (2230 Б/мсж: MQTT+TCP/IP+Ethernet)
+  Сэдэв гүүрийн 'out' дүрэмд багтвал ижил хэмжээ Pi-гаас өгсөх урсгал
+  (uplink)-аар үүл рүү дахин гарна (100 Mb/s-ийн аль хэсэг вэ?).
+Start with 16 workers, addrs pool size: 1 and req interval: 160 ms 
+
+1s pub total=624 rate=622.13/sec
+1s pub_succ total=624 rate=621.51/sec
+1s connect_succ total=112 rate=111.55/sec
+2s pub total=2226 rate=1602.00/sec
+2s pub_succ total=2226 rate=1603.60/sec
+2s connect_succ total=208 rate=96.10/sec
+3s pub total=4817 rate=2591.00/sec
+3s pub_succ total=4819 rate=2593.00/sec
+3s connect_succ total=304 rate=96.00/sec
+4s pub total=8407 rate=3590.00/sec
+4s pub_succ total=8410 rate=3591.00/sec
+4s connect_succ total=400 rate=96.00/sec
+5s pub total=12985 rate=4578.00/sec
+5s pub_succ total=12985 rate=4575.00/sec
+5s connect_succ total=497 rate=96.90/sec
+6s pub total=17987 rate=5002.00/sec
+6s pub_succ total=17988 rate=5003.00/sec
+6s connect_succ total=500 rate=3.00/sec
+7s pub total=22985 rate=4998.00/sec
+7s pub_succ total=22988 rate=5000.00/sec
+8s pub total=27986 rate=5001.00/sec
+8s pub_succ total=27989 rate=5001.00/sec
+9s pub total=32956 rate=4960.08/sec
+9s pub_succ total=32981 rate=4957.30/sec
+10s pub total=37947 rate=5001.00/sec
+10s pub_succ total=37947 rate=5001.01/sec
+11s pub total=42978 rate=5031.00/sec
+11s pub_succ total=42978 rate=5025.97/sec
+12s pub total=47964 rate=4986.00/sec
+12s pub_succ total=47974 rate=4996.00/sec
+13s pub total=52962 rate=4998.00/sec
+13s pub_succ total=52962 rate=4992.99/sec
+14s pub total=57979 rate=5017.00/sec
+14s pub_succ total=57984 rate=5022.00/sec
+15s pub total=62972 rate=4993.00/sec
+15s pub_succ total=62972 rate=4988.00/sec
+16s pub total=67989 rate=5017.00/sec
+16s pub_succ total=67989 rate=5017.00/sec
+17s pub total=72986 rate=4997.00/sec
+17s pub_succ total=72988 rate=4999.00/sec
+18s pub total=77977 rate=4991.00/sec
+18s pub_succ total=77982 rate=4994.00/sec
+19s pub total=82982 rate=5005.00/sec
+19s pub_succ total=82982 rate=5000.00/sec
+20s pub total=87987 rate=5005.00/sec
+20s pub_succ total=87989 rate=5007.00/sec
+21s pub total=92967 rate=4980.00/sec
+21s pub_succ total=92967 rate=4978.00/sec
+22s pub total=97960 rate=4993.00/sec
+22s pub_succ total=97961 rate=4984.03/sec
+23s pub total=102906 rate=4946.00/sec
+23s pub_succ total=102973 rate=4987.06/sec
+24s pub total=107978 rate=5072.00/sec
+24s pub_succ total=107989 rate=5051.36/sec
+25s pub total=112975 rate=4997.00/sec
+25s pub_succ total=112981 rate=4992.00/sec
+26s pub total=117956 rate=4981.00/sec
+26s pub_succ total=117972 rate=4986.01/sec
+27s pub total=122932 rate=4976.00/sec
+27s pub_succ total=122936 rate=4968.97/sec
+28s pub total=127980 rate=5048.00/sec
+28s pub_succ total=127986 rate=5050.00/sec
+29s pub total=132978 rate=4998.00/sec
+29s pub_succ total=132980 rate=4994.00/sec
+30s pub total=137962 rate=4984.00/sec
+30s pub_succ total=137969 rate=4984.02/sec
+31s pub total=142982 rate=5020.00/sec
+31s pub_succ total=142986 rate=5022.02/sec
+32s pub total=147812 rate=4830.00/sec
+32s pub_succ total=147815 rate=4829.00/sec
+33s pub total=152544 rate=4732.00/sec
+33s pub_succ total=152544 rate=4719.56/sec
+34s pub total=155458 rate=2914.00/sec
+34s pub_overrun total=2063 rate=60.67/sec
+34s pub_succ total=155458 rate=2919.84/sec
+35s pub total=158875 rate=3417.00/sec
+35s pub_overrun total=5481 rate=3418.00/sec
+35s pub_succ total=158877 rate=3419.00/sec
+36s pub total=161928 rate=3053.00/sec
+36s pub_overrun total=8533 rate=3052.00/sec
+36s pub_succ total=161928 rate=3051.00/sec
+37s pub total=166614 rate=4686.00/sec
+37s pub_overrun total=13222 rate=4689.00/sec
+37s pub_succ total=166627 rate=4699.00/sec
+38s pub total=170218 rate=3604.00/sec
+38s pub_overrun total=16825 rate=3603.00/sec
+38s pub_succ total=170224 rate=3597.00/sec
+39s pub total=173270 rate=3052.00/sec
+39s pub_overrun total=19876 rate=3051.00/sec
+39s pub_succ total=173271 rate=3047.00/sec
+40s pub total=173944 rate=674.00/sec
+40s pub_overrun total=20549 rate=673.00/sec
+40s pub_succ total=173944 rate=672.33/sec
+42s pub total=179438 rate=2747.00/sec
+42s pub_overrun total=26048 rate=2749.50/sec
+42s pub_succ total=179444 rate=2751.38/sec
+43s pub total=187010 rate=7572.00/sec
+43s pub_overrun total=33615 rate=7567.00/sec
+43s pub_succ total=187010 rate=7566.00/sec
+client(498): publish error - tcp_closed
+client(497): publish error - tcp_closed
+client(248): publish error - tcp_closed
+client(499): publish error - tcp_closed
+client(500): publish error - tcp_closed
+client(217): publish error - tcp_closed
+client(310): publish error - tcp_closed
+client(465): publish error - tcp_closed
+client(434): publish error - tcp_closed
+client(498): EXIT for {shutdown,tcp_closed}
+client(31): publish error - tcp_closed
+client(279): publish error - tcp_closed
+client(155): publish error - tcp_closed
+client(62): publish error - tcp_closed
+client(497): EXIT for {shutdown,tcp_closed}
+client(248): EXIT for {shutdown,tcp_closed}
+client(499): EXIT for {shutdown,tcp_closed}
+client(500): EXIT for {shutdown,tcp_closed}
+client(217): EXIT for {shutdown,tcp_closed}
+client(310): EXIT for {shutdown,tcp_closed}
+client(465): EXIT for {shutdown,tcp_closed}
+client(434): EXIT for {shutdown,tcp_closed}
+client(31): EXIT for {shutdown,tcp_closed}
+client(279): EXIT for {shutdown,tcp_closed}
+client(155): EXIT for {shutdown,tcp_closed}
+client(62): EXIT for {shutdown,tcp_closed}
+client(93): publish error - tcp_closed
+client(372): publish error - tcp_closed
+client(496): publish error - tcp_closed
+client(186): publish error - tcp_closed
+client(124): publish error - tcp_closed
+client(403): publish error - tcp_closed
+client(341): publish error - tcp_closed
+client(495): publish error - tcp_closed
+client(154): publish error - tcp_closed
+client(92): publish error - tcp_closed
+client(309): publish error - tcp_closed
+client(402): publish error - tcp_closed
+client(30): publish error - tcp_closed
+client(340): publish error - tcp_closed
+client(247): publish error - tcp_closed
+client(93): EXIT for {shutdown,tcp_closed}
+client(433): publish error - tcp_closed
+client(464): publish error - tcp_closed
+client(372): EXIT for {shutdown,tcp_closed}
+client(496): EXIT for {shutdown,tcp_closed}
+client(371): publish error - tcp_closed
+client(216): publish error - tcp_closed
+client(186): EXIT for {shutdown,tcp_closed}
+client(185): publish error - tcp_closed
+client(124): EXIT for {shutdown,tcp_closed}
+client(341): EXIT for {shutdown,tcp_closed}
+client(403): EXIT for {shutdown,tcp_closed}
+client(495): EXIT for {shutdown,tcp_closed}
+client(154): EXIT for {shutdown,tcp_closed}
+client(92): EXIT for {shutdown,tcp_closed}
+client(309): EXIT for {shutdown,tcp_closed}
+client(402): EXIT for {shutdown,tcp_closed}
+client(278): publish error - tcp_closed
+client(61): publish error - tcp_closed
+client(339): publish error - tcp_closed
+client(30): EXIT for {shutdown,tcp_closed}
+client(340): EXIT for {shutdown,tcp_closed}
+client(247): EXIT for {shutdown,tcp_closed}
+client(433): EXIT for {shutdown,tcp_closed}
+client(464): EXIT for {shutdown,tcp_closed}
+client(371): EXIT for {shutdown,tcp_closed}
+client(216): EXIT for {shutdown,tcp_closed}
+client(185): EXIT for {shutdown,tcp_closed}
+client(463): publish error - tcp_closed
+client(278): EXIT for {shutdown,tcp_closed}
+client(61): EXIT for {shutdown,tcp_closed}
+client(339): EXIT for {shutdown,tcp_closed}
+client(463): EXIT for {shutdown,tcp_closed}
+client(432): publish error - tcp_closed
+client(494): publish error - tcp_closed
+client(60): publish error - tcp_closed
+client(29): publish error - tcp_closed
+client(401): publish error - tcp_closed
+client(153): publish error - tcp_closed
+client(432): EXIT for {shutdown,tcp_closed}
+client(60): EXIT for {shutdown,tcp_closed}
+client(494): EXIT for {shutdown,tcp_closed}
+client(29): EXIT for {shutdown,tcp_closed}
+client(153): EXIT for {shutdown,tcp_closed}
+client(401): EXIT for {shutdown,tcp_closed}
+client(121): publish error - tcp_closed
+client(184): publish error - tcp_closed
+client(28): publish error - tcp_closed
+client(400): publish error - tcp_closed
+client(27): publish error - tcp_closed
+client(212): publish error - tcp_closed
+client(307): publish error - tcp_closed
+client(245): publish error - tcp_closed
+client(59): publish error - tcp_closed
+client(462): publish error - tcp_closed
+client(89): publish error - tcp_closed
+client(122): publish error - tcp_closed
+client(121): EXIT for {shutdown,tcp_closed}
+client(184): EXIT for {shutdown,tcp_closed}
+client(28): EXIT for {shutdown,tcp_closed}
+client(459): publish error - tcp_closed
+client(26): publish error - tcp_closed
+client(215): publish error - tcp_closed
+client(400): EXIT for {shutdown,tcp_closed}
+client(27): EXIT for {shutdown,tcp_closed}
+client(212): EXIT for {shutdown,tcp_closed}
+client(307): EXIT for {shutdown,tcp_closed}
+client(245): EXIT for {shutdown,tcp_closed}
+client(462): EXIT for {shutdown,tcp_closed}
+client(59): EXIT for {shutdown,tcp_closed}
+client(122): EXIT for {shutdown,tcp_closed}
+client(89): EXIT for {shutdown,tcp_closed}
+client(459): EXIT for {shutdown,tcp_closed}
+client(26): EXIT for {shutdown,tcp_closed}
+client(215): EXIT for {shutdown,tcp_closed}
+client(244): publish error - tcp_closed
+client(370): publish error - tcp_closed
+client(152): publish error - tcp_closed
+client(461): publish error - tcp_closed
+client(399): publish error - tcp_closed
+client(430): publish error - tcp_closed
+client(338): publish error - tcp_closed
+client(151): publish error - tcp_closed
+client(246): publish error - tcp_closed
+client(273): publish error - tcp_closed
+client(180): publish error - tcp_closed
+client(368): publish error - tcp_closed
+client(457): publish error - tcp_closed
+client(306): publish error - tcp_closed
+client(493): publish error - tcp_closed
+client(275): publish error - tcp_closed
+client(492): publish error - tcp_closed
+client(460): publish error - tcp_closed
+client(120): publish error - tcp_closed
+client(87): publish error - tcp_closed
+client(117): publish error - tcp_closed
+client(85): publish error - tcp_closed
+client(431): publish error - tcp_closed
+client(429): publish error - tcp_closed
+client(336): publish error - tcp_closed
+client(183): publish error - tcp_closed
+client(398): publish error - tcp_closed
+client(91): publish error - tcp_closed
+client(396): publish error - tcp_closed
+client(214): publish error - tcp_closed
+client(90): publish error - tcp_closed
+client(150): publish error - tcp_closed
+client(182): publish error - tcp_closed
+client(274): publish error - tcp_closed
+client(276): publish error - tcp_closed
+client(337): publish error - tcp_closed
+client(57): publish error - tcp_closed
+client(178): publish error - tcp_closed
+client(427): publish error - tcp_closed
+client(148): publish error - tcp_closed
+client(305): publish error - tcp_closed
+client(123): publish error - tcp_closed
+client(213): publish error - tcp_closed
+client(308): publish error - tcp_closed
+client(395): publish error - tcp_closed
+client(333): publish error - tcp_closed
+client(243): publish error - tcp_closed
+client(244): EXIT for {shutdown,tcp_closed}
+client(370): EXIT for {shutdown,tcp_closed}
+client(152): EXIT for {shutdown,tcp_closed}
+client(461): EXIT for {shutdown,tcp_closed}
+client(399): EXIT for {shutdown,tcp_closed}
+client(430): EXIT for {shutdown,tcp_closed}
+client(338): EXIT for {shutdown,tcp_closed}
+client(151): EXIT for {shutdown,tcp_closed}
+client(246): EXIT for {shutdown,tcp_closed}
+client(273): EXIT for {shutdown,tcp_closed}
+client(180): EXIT for {shutdown,tcp_closed}
+client(368): EXIT for {shutdown,tcp_closed}
+client(457): EXIT for {shutdown,tcp_closed}
+client(306): EXIT for {shutdown,tcp_closed}
+client(493): EXIT for {shutdown,tcp_closed}
+client(275): EXIT for {shutdown,tcp_closed}
+client(492): EXIT for {shutdown,tcp_closed}
+client(460): EXIT for {shutdown,tcp_closed}
+client(120): EXIT for {shutdown,tcp_closed}
+client(87): EXIT for {shutdown,tcp_closed}
+client(117): EXIT for {shutdown,tcp_closed}
+client(85): EXIT for {shutdown,tcp_closed}
+client(431): EXIT for {shutdown,tcp_closed}
+client(429): EXIT for {shutdown,tcp_closed}
+client(336): EXIT for {shutdown,tcp_closed}
+client(183): EXIT for {shutdown,tcp_closed}
+client(398): EXIT for {shutdown,tcp_closed}
+client(91): EXIT for {shutdown,tcp_closed}
+client(396): EXIT for {shutdown,tcp_closed}
+client(214): EXIT for {shutdown,tcp_closed}
+client(90): EXIT for {shutdown,tcp_closed}
+client(150): EXIT for {shutdown,tcp_closed}
+client(182): EXIT for {shutdown,tcp_closed}
+client(274): EXIT for {shutdown,tcp_closed}
+client(276): EXIT for {shutdown,tcp_closed}
+client(337): EXIT for {shutdown,tcp_closed}
+client(178): EXIT for {shutdown,tcp_closed}
+client(57): EXIT for {shutdown,tcp_closed}
+client(427): EXIT for {shutdown,tcp_closed}
+client(148): EXIT for {shutdown,tcp_closed}
+client(305): EXIT for {shutdown,tcp_closed}
+client(123): EXIT for {shutdown,tcp_closed}
+client(213): EXIT for {shutdown,tcp_closed}
+client(308): EXIT for {shutdown,tcp_closed}
+client(395): EXIT for {shutdown,tcp_closed}
+client(333): EXIT for {shutdown,tcp_closed}
+client(243): EXIT for {shutdown,tcp_closed}
+client(23): publish error - tcp_closed
+client(277): publish error - tcp_closed
+client(119): publish error - tcp_closed
+client(366): publish error - tcp_closed
+client(56): publish error - tcp_closed
+client(490): publish error - tcp_closed
+client(369): publish error - tcp_closed
+client(491): publish error - tcp_closed
+client(118): publish error - tcp_closed
+client(25): publish error - tcp_closed
+client(428): publish error - tcp_closed
+client(210): publish error - tcp_closed
+client(181): publish error - tcp_closed
+client(149): publish error - tcp_closed
+client(271): publish error - tcp_closed
+client(211): publish error - tcp_closed
+client(24): publish error - tcp_closed
+client(303): publish error - tcp_closed
+client(54): publish error - tcp_closed
+client(397): publish error - tcp_closed
+client(367): publish error - tcp_closed
+client(241): publish error - tcp_closed
+client(88): publish error - tcp_closed
+client(489): publish error - tcp_closed
+client(147): publish error - tcp_closed
+client(242): publish error - tcp_closed
+client(334): publish error - tcp_closed
+client(209): publish error - tcp_closed
+client(365): publish error - tcp_closed
+client(488): publish error - tcp_closed
+client(240): publish error - tcp_closed
+client(58): publish error - tcp_closed
+client(179): publish error - tcp_closed
+client(272): publish error - tcp_closed
+client(116): publish error - tcp_closed
+client(426): publish error - tcp_closed
+client(302): publish error - tcp_closed
+client(86): publish error - tcp_closed
+client(304): publish error - tcp_closed
+client(55): publish error - tcp_closed
+client(364): publish error - tcp_closed
+client(458): publish error - tcp_closed
+client(23): EXIT for {shutdown,tcp_closed}
+client(277): EXIT for {shutdown,tcp_closed}
+client(119): EXIT for {shutdown,tcp_closed}
+client(366): EXIT for {shutdown,tcp_closed}
+client(56): EXIT for {shutdown,tcp_closed}
+client(363): publish error - tcp_closed
+client(22): publish error - tcp_closed
+client(335): publish error - tcp_closed
+client(490): EXIT for {shutdown,tcp_closed}
+client(369): EXIT for {shutdown,tcp_closed}
+client(491): EXIT for {shutdown,tcp_closed}
+client(118): EXIT for {shutdown,tcp_closed}
+client(25): EXIT for {shutdown,tcp_closed}
+client(428): EXIT for {shutdown,tcp_closed}
+client(115): publish error - tcp_closed
+client(332): publish error - tcp_closed
+client(270): publish error - tcp_closed
+client(210): EXIT for {shutdown,tcp_closed}
+client(181): EXIT for {shutdown,tcp_closed}
+client(394): publish error - tcp_closed
+client(53): publish error - tcp_closed
+client(301): publish error - tcp_closed
+client(423): publish error - tcp_closed
+client(149): EXIT for {shutdown,tcp_closed}
+client(299): publish error - tcp_closed
+client(454): publish error - tcp_closed
+client(393): publish error - tcp_closed
+client(202): publish error - tcp_closed
+client(391): publish error - tcp_closed
+client(206): publish error - tcp_closed
+client(486): publish error - tcp_closed
+client(114): publish error - tcp_closed
+client(52): publish error - tcp_closed
+client(455): publish error - tcp_closed
+client(487): publish error - tcp_closed
+client(392): publish error - tcp_closed
+client(267): publish error - tcp_closed
+client(20): publish error - tcp_closed
+client(424): publish error - tcp_closed
+client(238): publish error - tcp_closed
+client(330): publish error - tcp_closed
+client(268): publish error - tcp_closed
+client(485): publish error - tcp_closed
+client(113): publish error - tcp_closed
+client(84): publish error - tcp_closed
+client(82): publish error - tcp_closed
+client(456): publish error - tcp_closed
+client(51): publish error - tcp_closed
+client(207): publish error - tcp_closed
+client(271): EXIT for {shutdown,tcp_closed}
+client(177): publish error - tcp_closed
+client(361): publish error - tcp_closed
+client(176): publish error - tcp_closed
+client(300): publish error - tcp_closed
+client(419): publish error - tcp_closed
+client(83): publish error - tcp_closed
+client(331): publish error - tcp_closed
+client(269): publish error - tcp_closed
+client(145): publish error - tcp_closed
+client(146): publish error - tcp_closed
+client(362): publish error - tcp_closed
+client(237): publish error - tcp_closed
+client(143): publish error - tcp_closed
+client(208): publish error - tcp_closed
+client(357): publish error - tcp_closed
+client(175): publish error - tcp_closed
+client(21): publish error - tcp_closed
+client(236): publish error - tcp_closed
+client(144): publish error - tcp_closed
+client(211): EXIT for {shutdown,tcp_closed}
+client(483): publish error - tcp_closed
+client(297): publish error - tcp_closed
+client(112): publish error - tcp_closed
+client(422): publish error - tcp_closed
+client(19): publish error - tcp_closed
+client(24): EXIT for {shutdown,tcp_closed}
+client(205): publish error - tcp_closed
+client(80): publish error - tcp_closed
+client(266): publish error - tcp_closed
+client(50): publish error - tcp_closed
+client(81): publish error - tcp_closed
+client(204): publish error - tcp_closed
+client(359): publish error - tcp_closed
+client(235): publish error - tcp_closed
+client(360): publish error - tcp_closed
+client(421): publish error - tcp_closed
+client(174): publish error - tcp_closed
+client(49): publish error - tcp_closed
+client(452): publish error - tcp_closed
+client(142): publish error - tcp_closed
+client(484): publish error - tcp_closed
+client(111): publish error - tcp_closed
+client(18): publish error - tcp_closed
+client(453): publish error - tcp_closed
+client(328): publish error - tcp_closed
+client(390): publish error - tcp_closed
+client(329): publish error - tcp_closed
+client(303): EXIT for {shutdown,tcp_closed}
+client(54): EXIT for {shutdown,tcp_closed}
+client(397): EXIT for {shutdown,tcp_closed}
+client(147): EXIT for {shutdown,tcp_closed}
+client(334): EXIT for {shutdown,tcp_closed}
+client(209): EXIT for {shutdown,tcp_closed}
+client(365): EXIT for {shutdown,tcp_closed}
+client(488): EXIT for {shutdown,tcp_closed}
+client(240): EXIT for {shutdown,tcp_closed}
+client(58): EXIT for {shutdown,tcp_closed}
+client(179): EXIT for {shutdown,tcp_closed}
+client(272): EXIT for {shutdown,tcp_closed}
+client(302): EXIT for {shutdown,tcp_closed}
+client(116): EXIT for {shutdown,tcp_closed}
+client(86): EXIT for {shutdown,tcp_closed}
+client(304): EXIT for {shutdown,tcp_closed}
+client(55): EXIT for {shutdown,tcp_closed}
+client(364): EXIT for {shutdown,tcp_closed}
+client(458): EXIT for {shutdown,tcp_closed}
+client(367): EXIT for {shutdown,tcp_closed}
+client(241): EXIT for {shutdown,tcp_closed}
+client(88): EXIT for {shutdown,tcp_closed}
+client(489): EXIT for {shutdown,tcp_closed}
+client(426): EXIT for {shutdown,tcp_closed}
+client(242): EXIT for {shutdown,tcp_closed}
+client(363): EXIT for {shutdown,tcp_closed}
+client(22): EXIT for {shutdown,tcp_closed}
+client(335): EXIT for {shutdown,tcp_closed}
+client(115): EXIT for {shutdown,tcp_closed}
+client(332): EXIT for {shutdown,tcp_closed}
+client(270): EXIT for {shutdown,tcp_closed}
+client(394): EXIT for {shutdown,tcp_closed}
+client(53): EXIT for {shutdown,tcp_closed}
+client(423): EXIT for {shutdown,tcp_closed}
+client(301): EXIT for {shutdown,tcp_closed}
+client(299): EXIT for {shutdown,tcp_closed}
+client(454): EXIT for {shutdown,tcp_closed}
+client(393): EXIT for {shutdown,tcp_closed}
+client(202): EXIT for {shutdown,tcp_closed}
+client(391): EXIT for {shutdown,tcp_closed}
+client(206): EXIT for {shutdown,tcp_closed}
+client(486): EXIT for {shutdown,tcp_closed}
+client(114): EXIT for {shutdown,tcp_closed}
+client(52): EXIT for {shutdown,tcp_closed}
+client(455): EXIT for {shutdown,tcp_closed}
+client(487): EXIT for {shutdown,tcp_closed}
+client(392): EXIT for {shutdown,tcp_closed}
+client(267): EXIT for {shutdown,tcp_closed}
+client(20): EXIT for {shutdown,tcp_closed}
+client(424): EXIT for {shutdown,tcp_closed}
+client(238): EXIT for {shutdown,tcp_closed}
+client(330): EXIT for {shutdown,tcp_closed}
+client(268): EXIT for {shutdown,tcp_closed}
+client(485): EXIT for {shutdown,tcp_closed}
+client(84): EXIT for {shutdown,tcp_closed}
+client(82): EXIT for {shutdown,tcp_closed}
+client(113): EXIT for {shutdown,tcp_closed}
+client(456): EXIT for {shutdown,tcp_closed}
+client(51): EXIT for {shutdown,tcp_closed}
+client(207): EXIT for {shutdown,tcp_closed}
+client(177): EXIT for {shutdown,tcp_closed}
+client(176): EXIT for {shutdown,tcp_closed}
+client(300): EXIT for {shutdown,tcp_closed}
+client(361): EXIT for {shutdown,tcp_closed}
+client(419): EXIT for {shutdown,tcp_closed}
+client(331): EXIT for {shutdown,tcp_closed}
+client(83): EXIT for {shutdown,tcp_closed}
+client(145): EXIT for {shutdown,tcp_closed}
+client(269): EXIT for {shutdown,tcp_closed}
+client(146): EXIT for {shutdown,tcp_closed}
+client(362): EXIT for {shutdown,tcp_closed}
+client(141): publish error - tcp_closed
+client(389): publish error - tcp_closed
+client(481): publish error - tcp_closed
+client(420): publish error - tcp_closed
+client(358): publish error - tcp_closed
+client(327): publish error - tcp_closed
+client(172): publish error - tcp_closed
+client(233): publish error - tcp_closed
+client(78): publish error - tcp_closed
+client(109): publish error - tcp_closed
+client(265): publish error - tcp_closed
+client(137): publish error - tcp_closed
+client(48): publish error - tcp_closed
+client(200): publish error - tcp_closed
+client(170): publish error - tcp_closed
+client(323): publish error - tcp_closed
+client(295): publish error - tcp_closed
+client(203): publish error - tcp_closed
+client(11): publish error - tcp_closed
+client(294): publish error - tcp_closed
+client(387): publish error - tcp_closed
+client(388): publish error - tcp_closed
+client(263): publish error - tcp_closed
+client(292): publish error - tcp_closed
+client(386): publish error - tcp_closed
+client(351): publish error - tcp_closed
+client(475): publish error - tcp_closed
+client(319): publish error - tcp_closed
+client(416): publish error - tcp_closed
+client(107): publish error - tcp_closed
+client(134): publish error - tcp_closed
+client(171): publish error - tcp_closed
+client(165): publish error - tcp_closed
+client(46): publish error - tcp_closed
+client(480): publish error - tcp_closed
+client(290): publish error - tcp_closed
+client(228): publish error - tcp_closed
+client(449): publish error - tcp_closed
+client(425): publish error - tcp_closed
+client(324): publish error - tcp_closed
+client(417): publish error - tcp_closed
+client(473): publish error - tcp_closed
+client(105): publish error - tcp_closed
+client(106): publish error - tcp_closed
+client(288): publish error - tcp_closed
+client(45): publish error - tcp_closed
+client(139): publish error - tcp_closed
+client(293): publish error - tcp_closed
+client(44): publish error - tcp_closed
+client(355): publish error - tcp_closed
+client(413): publish error - tcp_closed
+client(140): publish error - tcp_closed
+client(234): publish error - tcp_closed
+client(135): publish error - tcp_closed
+client(260): publish error - tcp_closed
+client(384): publish error - tcp_closed
+client(264): publish error - tcp_closed
+client(16): publish error - tcp_closed
+client(476): publish error - tcp_closed
+client(322): publish error - tcp_closed
+client(414): publish error - tcp_closed
+client(231): publish error - tcp_closed
+client(477): publish error - tcp_closed
+client(77): publish error - tcp_closed
+client(478): publish error - tcp_closed
+client(385): publish error - tcp_closed
+client(382): publish error - tcp_closed
+client(291): publish error - tcp_closed
+client(448): publish error - tcp_closed
+client(474): publish error - tcp_closed
+client(198): publish error - tcp_closed
+client(444): publish error - tcp_closed
+client(75): publish error - tcp_closed
+client(47): publish error - tcp_closed
+client(289): publish error - tcp_closed
+client(298): publish error - tcp_closed
+client(450): publish error - tcp_closed
+client(451): publish error - tcp_closed
+client(195): publish error - tcp_closed
+client(356): publish error - tcp_closed
+client(381): publish error - tcp_closed
+client(138): publish error - tcp_closed
+client(197): publish error - tcp_closed
+client(166): publish error - tcp_closed
+client(9): publish error - tcp_closed
+client(445): publish error - tcp_closed
+client(41): publish error - tcp_closed
+client(168): publish error - tcp_closed
+client(43): publish error - tcp_closed
+client(74): publish error - tcp_closed
+client(321): publish error - tcp_closed
+client(71): publish error - tcp_closed
+client(101): publish error - tcp_closed
+client(104): publish error - tcp_closed
+client(39): publish error - tcp_closed
+client(199): publish error - tcp_closed
+client(12): publish error - tcp_closed
+client(352): publish error - tcp_closed
+client(259): publish error - tcp_closed
+client(164): publish error - tcp_closed
+client(383): publish error - tcp_closed
+client(13): publish error - tcp_closed
+client(418): publish error - tcp_closed
+client(320): publish error - tcp_closed
+client(76): publish error - tcp_closed
+client(133): publish error - tcp_closed
+client(325): publish error - tcp_closed
+client(354): publish error - tcp_closed
+client(479): publish error - tcp_closed
+client(201): publish error - tcp_closed
+client(103): publish error - tcp_closed
+client(173): publish error - tcp_closed
+client(73): publish error - tcp_closed
+client(108): publish error - tcp_closed
+client(42): publish error - tcp_closed
+client(237): EXIT for {shutdown,tcp_closed}
+client(40): publish error - tcp_closed
+client(227): publish error - tcp_closed
+client(353): publish error - tcp_closed
+client(296): publish error - tcp_closed
+client(482): publish error - tcp_closed
+client(79): publish error - tcp_closed
+client(326): publish error - tcp_closed
+client(15): publish error - tcp_closed
+client(446): publish error - tcp_closed
+client(262): publish error - tcp_closed
+client(169): publish error - tcp_closed
+client(110): publish error - tcp_closed
+client(14): publish error - tcp_closed
+client(261): publish error - tcp_closed
+client(447): publish error - tcp_closed
+client(415): publish error - tcp_closed
+client(167): publish error - tcp_closed
+client(258): publish error - tcp_closed
+client(10): publish error - tcp_closed
+client(230): publish error - tcp_closed
+client(257): publish error - tcp_closed
+client(136): publish error - tcp_closed
+client(229): publish error - tcp_closed
+client(17): publish error - tcp_closed
+client(72): publish error - tcp_closed
+client(196): publish error - tcp_closed
+client(239): publish error - tcp_closed
+client(412): publish error - tcp_closed
+client(232): publish error - tcp_closed
+client(143): EXIT for {shutdown,tcp_closed}
+client(208): EXIT for {shutdown,tcp_closed}
+client(175): EXIT for {shutdown,tcp_closed}
+client(21): EXIT for {shutdown,tcp_closed}
+client(357): EXIT for {shutdown,tcp_closed}
+client(236): EXIT for {shutdown,tcp_closed}
+client(144): EXIT for {shutdown,tcp_closed}
+client(483): EXIT for {shutdown,tcp_closed}
+client(297): EXIT for {shutdown,tcp_closed}
+client(112): EXIT for {shutdown,tcp_closed}
+client(80): EXIT for {shutdown,tcp_closed}
+client(19): EXIT for {shutdown,tcp_closed}
+client(205): EXIT for {shutdown,tcp_closed}
+client(266): EXIT for {shutdown,tcp_closed}
+client(204): EXIT for {shutdown,tcp_closed}
+client(359): EXIT for {shutdown,tcp_closed}
+client(50): EXIT for {shutdown,tcp_closed}
+client(235): EXIT for {shutdown,tcp_closed}
+client(81): EXIT for {shutdown,tcp_closed}
+client(360): EXIT for {shutdown,tcp_closed}
+client(421): EXIT for {shutdown,tcp_closed}
+client(174): EXIT for {shutdown,tcp_closed}
+client(49): EXIT for {shutdown,tcp_closed}
+client(422): EXIT for {shutdown,tcp_closed}
+client(452): EXIT for {shutdown,tcp_closed}
+client(142): EXIT for {shutdown,tcp_closed}
+client(484): EXIT for {shutdown,tcp_closed}
+client(111): EXIT for {shutdown,tcp_closed}
+client(18): EXIT for {shutdown,tcp_closed}
+client(453): EXIT for {shutdown,tcp_closed}
+client(328): EXIT for {shutdown,tcp_closed}
+client(329): EXIT for {shutdown,tcp_closed}
+client(390): EXIT for {shutdown,tcp_closed}
+client(443): publish error - tcp_closed
+client(102): publish error - tcp_closed
+client(256): publish error - tcp_closed
+client(163): publish error - tcp_closed
+client(132): publish error - tcp_closed
+client(193): publish error - tcp_closed
+client(254): publish error - tcp_closed
+client(349): publish error - tcp_closed
+client(378): publish error - tcp_closed
+client(131): publish error - tcp_closed
+client(350): publish error - tcp_closed
+client(8): publish error - tcp_closed
+client(226): publish error - tcp_closed
+client(380): publish error - tcp_closed
+client(347): publish error - tcp_closed
+client(194): publish error - tcp_closed
+client(287): publish error - tcp_closed
+client(192): publish error - tcp_closed
+client(410): publish error - tcp_closed
+client(7): publish error - tcp_closed
+client(100): publish error - tcp_closed
+client(5): publish error - tcp_closed
+client(472): publish error - tcp_closed
+client(225): publish error - tcp_closed
+client(440): publish error - tcp_closed
+client(348): publish error - tcp_closed
+client(162): publish error - tcp_closed
+client(130): publish error - tcp_closed
+client(469): publish error - tcp_closed
+client(408): publish error - tcp_closed
+client(411): publish error - tcp_closed
+client(69): publish error - tcp_closed
+client(318): publish error - tcp_closed
+client(377): publish error - tcp_closed
+client(471): publish error - tcp_closed
+client(160): publish error - tcp_closed
+client(253): publish error - tcp_closed
+client(191): publish error - tcp_closed
+client(407): publish error - tcp_closed
+client(68): publish error - tcp_closed
+client(97): publish error - tcp_closed
+client(441): publish error - tcp_closed
+client(159): publish error - tcp_closed
+client(286): publish error - tcp_closed
+client(3): publish error - tcp_closed
+client(409): publish error - tcp_closed
+client(345): publish error - tcp_closed
+client(252): publish error - tcp_closed
+client(34): publish error - tcp_closed
+client(346): publish error - tcp_closed
+client(439): publish error - tcp_closed
+client(315): publish error - tcp_closed
+client(283): publish error - tcp_closed
+client(313): publish error - tcp_closed
+client(66): publish error - tcp_closed
+client(35): publish error - tcp_closed
+client(251): publish error - tcp_closed
+client(158): publish error - tcp_closed
+client(314): publish error - tcp_closed
+client(128): publish error - tcp_closed
+client(190): publish error - tcp_closed
+client(438): publish error - tcp_closed
+client(250): publish error - tcp_closed
+client(343): publish error - tcp_closed
+client(36): publish error - tcp_closed
+client(376): publish error - tcp_closed
+client(282): publish error - tcp_closed
+client(344): publish error - tcp_closed
+client(379): publish error - tcp_closed
+client(189): publish error - tcp_closed
+client(95): publish error - tcp_closed
+client(129): publish error - tcp_closed
+client(37): publish error - tcp_closed
+client(470): publish error - tcp_closed
+client(222): publish error - tcp_closed
+client(67): publish error - tcp_closed
+client(317): publish error - tcp_closed
+client(38): publish error - tcp_closed
+client(468): publish error - tcp_closed
+client(221): publish error - tcp_closed
+client(224): publish error - tcp_closed
+client(220): publish error - tcp_closed
+client(284): publish error - tcp_closed
+client(126): publish error - tcp_closed
+client(223): publish error - tcp_closed
+client(316): publish error - tcp_closed
+client(437): publish error - tcp_closed
+client(467): publish error - tcp_closed
+client(156): publish error - tcp_closed
+client(280): publish error - tcp_closed
+client(219): publish error - tcp_closed
+client(311): publish error - tcp_closed
+client(63): publish error - tcp_closed
+client(373): publish error - tcp_closed
+client(218): publish error - tcp_closed
+client(404): publish error - tcp_closed
+client(125): publish error - tcp_closed
+client(157): publish error - tcp_closed
+client(436): publish error - tcp_closed
+client(342): publish error - tcp_closed
+client(32): publish error - tcp_closed
+client(405): publish error - tcp_closed
+client(466): publish error - tcp_closed
+client(99): publish error - tcp_closed
+client(6): publish error - tcp_closed
+client(435): publish error - tcp_closed
+client(187): publish error - tcp_closed
+client(94): publish error - tcp_closed
+client(442): publish error - tcp_closed
+client(255): publish error - tcp_closed
+client(285): publish error - tcp_closed
+client(70): publish error - tcp_closed
+client(98): publish error - tcp_closed
+client(127): publish error - tcp_closed
+client(375): publish error - tcp_closed
+client(64): publish error - tcp_closed
+client(188): publish error - tcp_closed
+client(312): publish error - tcp_closed
+client(96): publish error - tcp_closed
+client(281): publish error - tcp_closed
+client(65): publish error - tcp_closed
+client(33): publish error - tcp_closed
+client(406): publish error - tcp_closed
+client(374): publish error - tcp_closed
+client(161): publish error - tcp_closed
+client(249): publish error - tcp_closed
+client(2): publish error - tcp_closed
+client(1): publish error - tcp_closed
+client(4): publish error - tcp_closed
+client(389): EXIT for {shutdown,tcp_closed}
+client(481): EXIT for {shutdown,tcp_closed}
+client(358): EXIT for {shutdown,tcp_closed}
+client(172): EXIT for {shutdown,tcp_closed}
+client(233): EXIT for {shutdown,tcp_closed}
+client(109): EXIT for {shutdown,tcp_closed}
+client(327): EXIT for {shutdown,tcp_closed}
+client(137): EXIT for {shutdown,tcp_closed}
+client(420): EXIT for {shutdown,tcp_closed}
+client(48): EXIT for {shutdown,tcp_closed}
+client(265): EXIT for {shutdown,tcp_closed}
+client(141): EXIT for {shutdown,tcp_closed}
+client(78): EXIT for {shutdown,tcp_closed}
+client(200): EXIT for {shutdown,tcp_closed}
+client(170): EXIT for {shutdown,tcp_closed}
+client(323): EXIT for {shutdown,tcp_closed}
+client(295): EXIT for {shutdown,tcp_closed}
+client(203): EXIT for {shutdown,tcp_closed}
+client(11): EXIT for {shutdown,tcp_closed}
+client(294): EXIT for {shutdown,tcp_closed}
+client(388): EXIT for {shutdown,tcp_closed}
+client(387): EXIT for {shutdown,tcp_closed}
+client(263): EXIT for {shutdown,tcp_closed}
+client(292): EXIT for {shutdown,tcp_closed}
+client(386): EXIT for {shutdown,tcp_closed}
+client(351): EXIT for {shutdown,tcp_closed}
+client(475): EXIT for {shutdown,tcp_closed}
+client(319): EXIT for {shutdown,tcp_closed}
+client(416): EXIT for {shutdown,tcp_closed}
+client(107): EXIT for {shutdown,tcp_closed}
+client(134): EXIT for {shutdown,tcp_closed}
+client(171): EXIT for {shutdown,tcp_closed}
+client(165): EXIT for {shutdown,tcp_closed}
+client(46): EXIT for {shutdown,tcp_closed}
+client(480): EXIT for {shutdown,tcp_closed}
+client(290): EXIT for {shutdown,tcp_closed}
+client(228): EXIT for {shutdown,tcp_closed}
+client(449): EXIT for {shutdown,tcp_closed}
+client(425): EXIT for {shutdown,tcp_closed}
+client(324): EXIT for {shutdown,tcp_closed}
+client(417): EXIT for {shutdown,tcp_closed}
+client(473): EXIT for {shutdown,tcp_closed}
+client(105): EXIT for {shutdown,tcp_closed}
+client(106): EXIT for {shutdown,tcp_closed}
+client(288): EXIT for {shutdown,tcp_closed}
+client(45): EXIT for {shutdown,tcp_closed}
+client(293): EXIT for {shutdown,tcp_closed}
+client(139): EXIT for {shutdown,tcp_closed}
+client(44): EXIT for {shutdown,tcp_closed}
+client(355): EXIT for {shutdown,tcp_closed}
+client(413): EXIT for {shutdown,tcp_closed}
+client(140): EXIT for {shutdown,tcp_closed}
+client(234): EXIT for {shutdown,tcp_closed}
+client(135): EXIT for {shutdown,tcp_closed}
+client(260): EXIT for {shutdown,tcp_closed}
+client(384): EXIT for {shutdown,tcp_closed}
+client(264): EXIT for {shutdown,tcp_closed}
+client(16): EXIT for {shutdown,tcp_closed}
+client(476): EXIT for {shutdown,tcp_closed}
+client(322): EXIT for {shutdown,tcp_closed}
+client(414): EXIT for {shutdown,tcp_closed}
+client(231): EXIT for {shutdown,tcp_closed}
+client(477): EXIT for {shutdown,tcp_closed}
+client(77): EXIT for {shutdown,tcp_closed}
+client(478): EXIT for {shutdown,tcp_closed}
+client(385): EXIT for {shutdown,tcp_closed}
+client(382): EXIT for {shutdown,tcp_closed}
+client(291): EXIT for {shutdown,tcp_closed}
+client(448): EXIT for {shutdown,tcp_closed}
+client(474): EXIT for {shutdown,tcp_closed}
+client(198): EXIT for {shutdown,tcp_closed}
+client(444): EXIT for {shutdown,tcp_closed}
+client(75): EXIT for {shutdown,tcp_closed}
+client(47): EXIT for {shutdown,tcp_closed}
+client(289): EXIT for {shutdown,tcp_closed}
+client(298): EXIT for {shutdown,tcp_closed}
+client(195): EXIT for {shutdown,tcp_closed}
+client(450): EXIT for {shutdown,tcp_closed}
+client(356): EXIT for {shutdown,tcp_closed}
+client(451): EXIT for {shutdown,tcp_closed}
+client(381): EXIT for {shutdown,tcp_closed}
+client(138): EXIT for {shutdown,tcp_closed}
+client(197): EXIT for {shutdown,tcp_closed}
+client(166): EXIT for {shutdown,tcp_closed}
+client(9): EXIT for {shutdown,tcp_closed}
+client(445): EXIT for {shutdown,tcp_closed}
+client(168): EXIT for {shutdown,tcp_closed}
+client(41): EXIT for {shutdown,tcp_closed}
+client(43): EXIT for {shutdown,tcp_closed}
+client(74): EXIT for {shutdown,tcp_closed}
+client(321): EXIT for {shutdown,tcp_closed}
+client(71): EXIT for {shutdown,tcp_closed}
+client(101): EXIT for {shutdown,tcp_closed}
+client(104): EXIT for {shutdown,tcp_closed}
+client(39): EXIT for {shutdown,tcp_closed}
+client(12): EXIT for {shutdown,tcp_closed}
+client(199): EXIT for {shutdown,tcp_closed}
+client(352): EXIT for {shutdown,tcp_closed}
+client(259): EXIT for {shutdown,tcp_closed}
+client(164): EXIT for {shutdown,tcp_closed}
+client(418): EXIT for {shutdown,tcp_closed}
+client(13): EXIT for {shutdown,tcp_closed}
+client(383): EXIT for {shutdown,tcp_closed}
+client(133): EXIT for {shutdown,tcp_closed}
+client(76): EXIT for {shutdown,tcp_closed}
+client(320): EXIT for {shutdown,tcp_closed}
+client(325): EXIT for {shutdown,tcp_closed}
+client(354): EXIT for {shutdown,tcp_closed}
+client(479): EXIT for {shutdown,tcp_closed}
+client(201): EXIT for {shutdown,tcp_closed}
+client(73): EXIT for {shutdown,tcp_closed}
+client(103): EXIT for {shutdown,tcp_closed}
+client(173): EXIT for {shutdown,tcp_closed}
+client(108): EXIT for {shutdown,tcp_closed}
+client(42): EXIT for {shutdown,tcp_closed}
+client(40): EXIT for {shutdown,tcp_closed}
+client(227): EXIT for {shutdown,tcp_closed}
+client(353): EXIT for {shutdown,tcp_closed}
+client(79): EXIT for {shutdown,tcp_closed}
+client(482): EXIT for {shutdown,tcp_closed}
+client(446): EXIT for {shutdown,tcp_closed}
+client(326): EXIT for {shutdown,tcp_closed}
+client(296): EXIT for {shutdown,tcp_closed}
+client(15): EXIT for {shutdown,tcp_closed}
+client(110): EXIT for {shutdown,tcp_closed}
+client(262): EXIT for {shutdown,tcp_closed}
+client(169): EXIT for {shutdown,tcp_closed}
+client(14): EXIT for {shutdown,tcp_closed}
+client(261): EXIT for {shutdown,tcp_closed}
+client(447): EXIT for {shutdown,tcp_closed}
+client(415): EXIT for {shutdown,tcp_closed}
+client(167): EXIT for {shutdown,tcp_closed}
+client(258): EXIT for {shutdown,tcp_closed}
+client(10): EXIT for {shutdown,tcp_closed}
+client(230): EXIT for {shutdown,tcp_closed}
+client(257): EXIT for {shutdown,tcp_closed}
+client(136): EXIT for {shutdown,tcp_closed}
+client(229): EXIT for {shutdown,tcp_closed}
+client(17): EXIT for {shutdown,tcp_closed}
+client(72): EXIT for {shutdown,tcp_closed}
+client(196): EXIT for {shutdown,tcp_closed}
+client(239): EXIT for {shutdown,tcp_closed}
+client(412): EXIT for {shutdown,tcp_closed}
+client(232): EXIT for {shutdown,tcp_closed}
+client(443): EXIT for {shutdown,tcp_closed}
+client(102): EXIT for {shutdown,tcp_closed}
+client(256): EXIT for {shutdown,tcp_closed}
+client(163): EXIT for {shutdown,tcp_closed}
+client(132): EXIT for {shutdown,tcp_closed}
+client(193): EXIT for {shutdown,tcp_closed}
+client(254): EXIT for {shutdown,tcp_closed}
+client(349): EXIT for {shutdown,tcp_closed}
+client(378): EXIT for {shutdown,tcp_closed}
+client(131): EXIT for {shutdown,tcp_closed}
+client(350): EXIT for {shutdown,tcp_closed}
+client(8): EXIT for {shutdown,tcp_closed}
+client(226): EXIT for {shutdown,tcp_closed}
+client(380): EXIT for {shutdown,tcp_closed}
+client(347): EXIT for {shutdown,tcp_closed}
+client(194): EXIT for {shutdown,tcp_closed}
+client(287): EXIT for {shutdown,tcp_closed}
+client(192): EXIT for {shutdown,tcp_closed}
+client(410): EXIT for {shutdown,tcp_closed}
+client(7): EXIT for {shutdown,tcp_closed}
+client(100): EXIT for {shutdown,tcp_closed}
+client(5): EXIT for {shutdown,tcp_closed}
+client(472): EXIT for {shutdown,tcp_closed}
+client(225): EXIT for {shutdown,tcp_closed}
+client(440): EXIT for {shutdown,tcp_closed}
+client(348): EXIT for {shutdown,tcp_closed}
+client(162): EXIT for {shutdown,tcp_closed}
+client(130): EXIT for {shutdown,tcp_closed}
+client(469): EXIT for {shutdown,tcp_closed}
+client(408): EXIT for {shutdown,tcp_closed}
+client(411): EXIT for {shutdown,tcp_closed}
+client(69): EXIT for {shutdown,tcp_closed}
+client(318): EXIT for {shutdown,tcp_closed}
+client(377): EXIT for {shutdown,tcp_closed}
+client(471): EXIT for {shutdown,tcp_closed}
+client(160): EXIT for {shutdown,tcp_closed}
+client(253): EXIT for {shutdown,tcp_closed}
+client(191): EXIT for {shutdown,tcp_closed}
+client(407): EXIT for {shutdown,tcp_closed}
+client(68): EXIT for {shutdown,tcp_closed}
+client(97): EXIT for {shutdown,tcp_closed}
+client(441): EXIT for {shutdown,tcp_closed}
+client(159): EXIT for {shutdown,tcp_closed}
+client(286): EXIT for {shutdown,tcp_closed}
+client(3): EXIT for {shutdown,tcp_closed}
+client(409): EXIT for {shutdown,tcp_closed}
+client(345): EXIT for {shutdown,tcp_closed}
+client(252): EXIT for {shutdown,tcp_closed}
+client(34): EXIT for {shutdown,tcp_closed}
+client(346): EXIT for {shutdown,tcp_closed}
+client(439): EXIT for {shutdown,tcp_closed}
+client(315): EXIT for {shutdown,tcp_closed}
+client(283): EXIT for {shutdown,tcp_closed}
+client(313): EXIT for {shutdown,tcp_closed}
+client(66): EXIT for {shutdown,tcp_closed}
+client(35): EXIT for {shutdown,tcp_closed}
+client(251): EXIT for {shutdown,tcp_closed}
+client(314): EXIT for {shutdown,tcp_closed}
+client(158): EXIT for {shutdown,tcp_closed}
+client(190): EXIT for {shutdown,tcp_closed}
+client(438): EXIT for {shutdown,tcp_closed}
+client(128): EXIT for {shutdown,tcp_closed}
+client(250): EXIT for {shutdown,tcp_closed}
+client(343): EXIT for {shutdown,tcp_closed}
+client(379): EXIT for {shutdown,tcp_closed}
+client(129): EXIT for {shutdown,tcp_closed}
+client(36): EXIT for {shutdown,tcp_closed}
+client(37): EXIT for {shutdown,tcp_closed}
+client(376): EXIT for {shutdown,tcp_closed}
+client(282): EXIT for {shutdown,tcp_closed}
+client(344): EXIT for {shutdown,tcp_closed}
+client(189): EXIT for {shutdown,tcp_closed}
+client(95): EXIT for {shutdown,tcp_closed}
+client(470): EXIT for {shutdown,tcp_closed}
+client(222): EXIT for {shutdown,tcp_closed}
+client(67): EXIT for {shutdown,tcp_closed}
+client(317): EXIT for {shutdown,tcp_closed}
+client(38): EXIT for {shutdown,tcp_closed}
+client(468): EXIT for {shutdown,tcp_closed}
+client(221): EXIT for {shutdown,tcp_closed}
+client(220): EXIT for {shutdown,tcp_closed}
+client(126): EXIT for {shutdown,tcp_closed}
+client(224): EXIT for {shutdown,tcp_closed}
+client(284): EXIT for {shutdown,tcp_closed}
+client(223): EXIT for {shutdown,tcp_closed}
+client(316): EXIT for {shutdown,tcp_closed}
+client(437): EXIT for {shutdown,tcp_closed}
+client(467): EXIT for {shutdown,tcp_closed}
+client(156): EXIT for {shutdown,tcp_closed}
+client(280): EXIT for {shutdown,tcp_closed}
+client(219): EXIT for {shutdown,tcp_closed}
+client(311): EXIT for {shutdown,tcp_closed}
+client(63): EXIT for {shutdown,tcp_closed}
+client(373): EXIT for {shutdown,tcp_closed}
+client(218): EXIT for {shutdown,tcp_closed}
+client(404): EXIT for {shutdown,tcp_closed}
+client(125): EXIT for {shutdown,tcp_closed}
+client(157): EXIT for {shutdown,tcp_closed}
+client(436): EXIT for {shutdown,tcp_closed}
+client(342): EXIT for {shutdown,tcp_closed}
+client(32): EXIT for {shutdown,tcp_closed}
+client(405): EXIT for {shutdown,tcp_closed}
+client(466): EXIT for {shutdown,tcp_closed}
+client(99): EXIT for {shutdown,tcp_closed}
+client(435): EXIT for {shutdown,tcp_closed}
+client(6): EXIT for {shutdown,tcp_closed}
+client(187): EXIT for {shutdown,tcp_closed}
+client(94): EXIT for {shutdown,tcp_closed}
+client(285): EXIT for {shutdown,tcp_closed}
+client(442): EXIT for {shutdown,tcp_closed}
+client(255): EXIT for {shutdown,tcp_closed}
+client(70): EXIT for {shutdown,tcp_closed}
+client(98): EXIT for {shutdown,tcp_closed}
+client(127): EXIT for {shutdown,tcp_closed}
+client(375): EXIT for {shutdown,tcp_closed}
+client(64): EXIT for {shutdown,tcp_closed}
+client(188): EXIT for {shutdown,tcp_closed}
+client(312): EXIT for {shutdown,tcp_closed}
+client(96): EXIT for {shutdown,tcp_closed}
+client(281): EXIT for {shutdown,tcp_closed}
+client(65): EXIT for {shutdown,tcp_closed}
+client(406): EXIT for {shutdown,tcp_closed}
+client(33): EXIT for {shutdown,tcp_closed}
+client(374): EXIT for {shutdown,tcp_closed}
+client(161): EXIT for {shutdown,tcp_closed}
+client(249): EXIT for {shutdown,tcp_closed}
+client(2): EXIT for {shutdown,tcp_closed}
+client(1): EXIT for {shutdown,tcp_closed}
+client(4): EXIT for {shutdown,tcp_closed}
+44s pub total=188733 rate=1723.00/sec
+44s pub_fail total=1000 rate=22.73/sec
+44s pub_overrun total=35338 rate=1723.00/sec
+44s pub_succ total=188733 rate=1723.00/sec
+=INFO REPORT==== 3-Dec-2026::03:30:44.907659 ===
+SIGTERM received - shutting down
+
+
+→ Тасаллаа (Ctrl+C). Шатны түүхийг хэвлэж байна…
+
+════════════════════════════════════════════════════════
+ СҮҮЛИЙН АМЖИЛТТАЙ ШАТ : байхгүй (эхний шат ч давсангүй)
+ Зорилт                : edge  (192.168.137.212:1883)
+
+ ТАЙЛАНД БИЧИХ ЗҮЙЛ: аль нөөц ТҮРҮҮЛЖ ханасан бэ?
+   · сул RAM (MiB)      → measure_stack.sh --role edge гаралт
+   · mosquitto MEM %    → docker stats (128 MiB хязгаарын хэдэн %)
+   · өгсөх урсгал Mbit/с → Pi-гийн eth0 tx_bytes өсөлт
+   · CPU %              → 4×A53 ханасан эсэх
+   Таамгаа (Хүснэгт 4.2) хэмжилттэй харьцуул.
+════════════════════════════════════════════════════════
