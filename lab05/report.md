@@ -9,7 +9,7 @@
 | Төгөлдөр | EMQX ба InfluxDB стек, `verify`-ийн хоёр хуваалт (`--bridge-log`, `--cut-log`), `cleansession` ба дарааллын хязгаарын харьцуулалт (Алхам 5), багтаамжийн паспорт |
 | Хаш-Эрдэнэ | Ирмэгийн mosquitto ба гүүрний тохиргоо, `bridge.jsonl` ба `uplink-events.jsonl` бүртгэл, эвдрэл үүсгэлт (`failure_inject.sh`), сэргээлт ба эвдрэлийн матриц (Алхам 6) |
 
-**Git commit:** `e32216f`   **Tag:** `lab05-done`
+**Git commit:** `64c500b`   **Tag:** `lab05-done`
 
 ---
 
