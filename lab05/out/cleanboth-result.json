@@ -1,0 +1,33 @@
+{
+  "run_id": "cleanboth",
+  "via": "edge",
+  "sent_ok": 1784,
+  "stored": 1784,
+  "lost": 0,
+  "loss_pct": 0.0,
+  "gaps": [],
+  "bridge_down_events": 1,
+  "bridge_down_seconds": 2.1,
+  "sent_while_bridge_down": 0,
+  "lost_while_bridge_down": 0,
+  "loss_pct_while_bridge_down": 0.0,
+  "sent_while_bridge_up": 1784,
+  "lost_while_bridge_up": 0,
+  "loss_pct_while_bridge_up": 0.0,
+  "cut_down_events": 5,
+  "cut_down_seconds": 404.9,
+  "sent_while_cut_down": 595,
+  "lost_while_cut_down": 0,
+  "loss_pct_while_cut_down": 0.0,
+  "sent_while_cut_up": 1189,
+  "lost_while_cut_up": 0,
+  "loss_pct_while_cut_up": 0.0,
+  "mttr_s": -0.2,
+  "mttr_per_cut_s": [
+    -0.2
+  ],
+  "disconnects": 0,
+  "reconnects": 0,
+  "publish_failed": 0,
+  "qos": 1
+}

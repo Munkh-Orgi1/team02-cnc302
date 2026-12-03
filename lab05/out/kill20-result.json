@@ -1,0 +1,13 @@
+{
+  "run_id": "kill20",
+  "via": "edge",
+  "sent_ok": 467,
+  "stored": 467,
+  "lost": 0,
+  "loss_pct": 0.0,
+  "gaps": [],
+  "disconnects": 1,
+  "reconnects": 1,
+  "publish_failed": 228,
+  "qos": 1
+}

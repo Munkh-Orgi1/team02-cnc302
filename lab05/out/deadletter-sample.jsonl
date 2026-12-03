@@ -1,0 +1,1 @@
+{"ts":1796282595863,"stage":"parse","reason":"range:temperature","topic":"cnc302/shutis/mhts/lab/dev9999/telemetry","raw":"{\"ts\":1796282595843,\"temperature\":9999,\"humidity\":50,\"vibration_rms\":0.3}"}
