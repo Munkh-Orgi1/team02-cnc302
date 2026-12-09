@@ -1,0 +1,3 @@
+=== STEP 7.6 & 8: Direct registry (:8090) & InfluxDB --without-auth (:8181) ===
+GET :8090/devices -> HTTP 200
+POST :8181/api/v3/query_sql (no token) -> [{"total_rows":4220}]

@@ -1,55 +1,51 @@
 """
 CNC302 Лаб 7 — GraphQL давхарга (өөрсдийн REGISTRY + InfluxDB 3 дээр)
 
-Хоёр эх сурвалжийг нэг схемд нэгтгэнэ:
-  1. `registry` (Лаб 2, FastAPI, :8090) — төхөөрөмж, firmware, OTA тараалт
-  2. `influxdb` (:8181, SQL)            — цаг цувааны хэмжилт
-
-ThingsBoard энд БАЙХГҮЙ. Шалтгаан нь зөвхөн санах ой биш (Pi 3B-д 1 GB):
-худалдааны платформ нь provisioning ба API-г хар хайрцаг болгодог. Бид
-Лаб 2-т бүртгэлээ өөрсдөө бичсэн тул одоо түүн дээр GraphQL давхарга
-барихад юу ч нуугдахгүй. (ThingsBoard-ыг харьцуулах хүсвэл сонголтот
-overlay: `docker compose -f docker-compose.yml -f docker-compose.tb.yml
---profile tb up -d`. Энэ кодод ХЭРЭГГҮЙ.)
-
-Гурван давхарга:
-  1. REST клиент      — registry, InfluxDB рүү хандана
-  2. GraphQL схем     — нэг хүсэлтээр олон эх сурвалжаас өгөгдөл нэгтгэнэ
-  3. Эрхийн шалгалт   — OIDC токен + RBAC үүрэг
-
-  http://<laptop>:8000/graphql   — GraphiQL тоглоомын талбар
-  http://<laptop>:8000/health    — эрүүл мэндийн шалгалт
-
-⚠ Байршил: энэ үйлчилгээ ҮҮЛНИЙ давхаргад (зөөврийн компьютер) ажиллана.
-  Pi 3B нь зөвхөн ирмэгийн үүрэгтэй.
-
-⚠ ОЮУТНЫ ДААЛГАВАР: `# TODO(оюутан)` гэсэн хэсгүүдийг бөглөнө.
-⚠ Энэ файлд ХОЁР САНААТАЙ ЭМЗЭГ БАЙДАЛ бий. Тэмдэглэгээг нь хайж ол.
+Лаб 7-ийн хөгжүүлэлт ба аюулгүй байдлын засвар:
+  - Алхам 2.4: Dex статик хэрэглэгчдийн имэйлээс RBAC үүрэг оноох
+  - Алхам 4  : `deviceStats` (InfluxDB SQL нэгтгэл) ба `deviceStatsPy` (Python харьцуулалт)
+  - Алхам 5.2: `/ws/telemetry` WebSocket (EMQX → asyncio.Queue → клиент, JWT шалгалттай)
+  - Алхам 7.1: `decode_token` — Dex JWKS Discovery + RS256 + iss/aud/exp шалгалт
+  - Алхам 7.2: Strawberry extensions — QueryDepthLimiter, MaxAliasesLimiter,
+               MaxTokensLimiter, DisableIntrospection (production)
+  - Алхам 7.3: InfluxDB 3 параметржүүлсэн SQL (`WHERE device = $device`)
 """
 from __future__ import annotations
 
+import asyncio
+import json
 import os
+import time
 from dataclasses import dataclass
 from typing import Optional
 
 import httpx
+import paho.mqtt.client as mqtt
+import paho.mqtt.publish as mqtt_publish
 import strawberry
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Query as FastAPIQuery, WebSocket, WebSocketDisconnect
+from jose import JWTError, jwt
+from paho.mqtt.enums import CallbackAPIVersion
+from strawberry.extensions import (
+    DisableIntrospection,
+    MaxAliasesLimiter,
+    MaxTokensLimiter,
+    QueryDepthLimiter,
+)
 from strawberry.fastapi import GraphQLRouter
 
-# Хостоос: http://localhost:8090 / compose сүлжээн дотроос: http://registry:8090
 REGISTRY_URL = os.environ.get("REGISTRY_URL", "http://localhost:8090")
 INFLUX_URL = os.environ.get("INFLUX_URL", "http://localhost:8181")
 INFLUX_DB = os.environ.get("INFLUX_DB", "cnc302")
 OIDC_ISSUER = os.environ.get("OIDC_ISSUER", "http://dex:5556/dex")
+MQTT_HOST = os.environ.get("MQTT_HOST", "emqx")
+MQTT_PORT = int(os.environ.get("MQTT_PORT", "1883"))
 
-# UNS-ийн байрлал — тушаалын сэдэв үүсгэхэд хэрэгтэй (Лаб 3)
 SITE = os.environ.get("SITE", "shutis")
 AREA = os.environ.get("AREA", "mhts")
 LINE = os.environ.get("LINE", "lab")
 
 # ─────────────────────────── RBAC ───────────────────────────
-# Үүрэг → зөвшөөрөгдсөн үйлдлүүд. Лаб 7-д үүнийг өргөтгөнө.
 ROLES: dict[str, set[str]] = {
     "viewer": {"device:read", "telemetry:read"},
     "operator": {"device:read", "telemetry:read", "device:command"},
@@ -78,32 +74,65 @@ class Principal:
                 f"'{perm}' эрх байхгүй. Таны үүрэг: {self.roles}")
 
 
-# Zero Trust: токенгүй хүсэлт НЭГ Ч үүрэггүй. `whoami` л ажиллана,
-# өгөгдлийн талбар бүр татгалзана.
 ANONYMOUS = Principal(subject="anonymous", roles=[])
+
+# ─────────────────── OIDC JWKS баталгаажуулалт (Алхам 7.1) ───────────────────
+_JWKS: Optional[dict] = None
+_JWKS_AT: float = 0.0
+
+
+def _jwks(force: bool = False) -> dict:
+    """jwks_uri-г OIDC Discovery-ээс татаж 5 минут кэшлэнэ."""
+    global _JWKS, _JWKS_AT
+    if force or _JWKS is None or time.time() - _JWKS_AT > 300:
+        conf = httpx.get(
+            f"{OIDC_ISSUER}/.well-known/openid-configuration", timeout=10
+        ).json()
+        _JWKS = httpx.get(conf["jwks_uri"], timeout=10).json()
+        _JWKS_AT = time.time()
+    return _JWKS
+
+
+_VERIFY = dict(
+    algorithms=["RS256"],
+    audience="cnc302",
+    issuer=OIDC_ISSUER,
+    options={
+        "require_exp": True,
+        "require_iss": True,
+        "require_aud": True,
+        "verify_at_hash": False,
+    },
+)
 
 
 def decode_token(token: str) -> Principal:
-    """
-    OIDC токеныг задлан шинжилнэ.
+    """OIDC ID токены гарын үсэг (RS256/JWKS), iss, aud, exp-ийг баталгаажуулна."""
+    try:
+        claims = jwt.decode(token, _jwks(), **_VERIFY)
+    except JWTError:
+        # Түлхүүр ээлжлэн солигдсон байж болзошгүй тул JWKS-ийг НЭГ удаа шинэчилнэ
+        claims = jwt.decode(token, _jwks(force=True), **_VERIFY)
 
-    # ⚠ САНААТАЙ ЭМЗЭГ БАЙДАЛ (Лаб 7-д засна) #1:
-    #   гарын үсгийг ШАЛГАХГҮЙ, `exp`-ийг ч шалгахгүй. Хэн ч дурын
-    #   claims бичээд admin болно. Лаб 7-ын Алхам 6-д үүнийг халдлагаар
-    #   нотолж, Алхам 7.1-д засна.
-    #
-    # TODO(оюутан): Dex-ийн JWKS-ээр гарын үсгийг шалгах (README 7.1):
-    #   jwks_uri-г {OIDC_ISSUER}/.well-known/openid-configuration-оос ав,
-    #   jwt.decode(token, jwks, algorithms=["RS256"], audience="cnc302",
-    #              issuer=OIDC_ISSUER, options={...})
-    """
-    from jose import jwt
-    claims = jwt.get_unverified_claims(token)   # ← ЭМЗЭГ
     roles = claims.get("groups") or claims.get("roles") or ["viewer"]
     if isinstance(roles, str):
         roles = [roles]
-    return Principal(subject=claims.get("sub", "unknown"), roles=list(roles),
-                     tenant=claims.get("tenant", "default"))
+    else:
+        roles = list(roles)
+
+    # Алхам 2.4: Dex-ийн staticPasswords бүлэг дамжуулдаггүй тул баталгаажсан
+    # имэйлээс үүргийг онооно (гарын үсэг шалгасны ДАРАА).
+    email = claims.get("email", "")
+    if email.startswith("admin@"):
+        roles = ["admin"]
+    elif email.startswith("operator@"):
+        roles = ["operator"]
+
+    return Principal(
+        subject=claims.get("sub", "unknown"),
+        roles=roles,
+        tenant=claims.get("tenant", "default"),
+    )
 
 
 async def get_principal(authorization: Optional[str] = Header(None)) -> Principal:
@@ -118,14 +147,7 @@ async def get_principal(authorization: Optional[str] = Header(None)) -> Principa
 
 
 # ─────────────────────── Registry клиент (Лаб 2) ───────────────────────
-
 class RegistryClient:
-    """
-    Лаб 2-ын бүртгэлийн REST клиент. Токен, session хэрэггүй — энэ бол
-    лабораторийн энгийн байдал бөгөөд Лаб 7-ын шүүмжлэлийн сэдэв:
-    дотоод үйлчилгээ хоорондын танилт БАЙХГҮЙ (Zero Trust зөрчсөн).
-    """
-
     def __init__(self, base: str) -> None:
         self.base = base.rstrip("/")
 
@@ -139,16 +161,18 @@ class RegistryClient:
 registry = RegistryClient(REGISTRY_URL)
 
 
-async def influx_sql(q: str) -> list[dict]:
+async def influx_sql(q: str, params: Optional[dict] = None) -> list[dict]:
+    """InfluxDB 3 SQL хүсэлт (параметржүүлэлтийг дэмжинэ — Алхам 7.3)."""
+    payload: dict = {"db": INFLUX_DB, "q": q, "format": "json"}
+    if params is not None:
+        payload["params"] = params
     async with httpx.AsyncClient(timeout=30) as c:
-        r = await c.post(f"{INFLUX_URL}/api/v3/query_sql",
-                         json={"db": INFLUX_DB, "q": q, "format": "json"})
+        r = await c.post(f"{INFLUX_URL}/api/v3/query_sql", json=payload)
         r.raise_for_status()
         return r.json()
 
 
 # ─────────────────────────── GraphQL схем ───────────────────────────
-
 @strawberry.type
 class Reading:
     time: str
@@ -167,39 +191,57 @@ class Firmware:
 
 
 @strawberry.type
+class DeviceStats:
+    device: str
+    avg: Optional[float] = None
+    min: Optional[float] = None
+    max: Optional[float] = None
+    samples: int = 0
+
+
+@strawberry.type
 class Device:
     id: str
     name: str
     type: str
     label: Optional[str] = None
-    state: Optional[str] = None          # provisioned | active | revoked
+    state: Optional[str] = None
     fw_version: Optional[str] = None
     last_seen: Optional[int] = None
 
     @strawberry.field
     async def readings(self, info: strawberry.Info, limit: int = 20) -> list[Reading]:
-        """
-        Энэ бол GraphQL-ийн гол давуу тал: клиент нэг хүсэлтээр
-        төхөөрөмж + түүний хэмжилтийг зэрэг авна. REST дээр 1 + N хүсэлт.
-        """
         p: Principal = info.context["principal"]
         p.require("telemetry:read")
+        lim = max(1, min(int(limit), 500))
         rows = await influx_sql(
             f"SELECT time, device, temperature, humidity, vibration_rms "
-            f"FROM telemetry WHERE device = '{self.name}' "
-            f"ORDER BY time DESC LIMIT {min(limit, 500)}")
-        return [Reading(time=str(r.get("time")), device=str(r.get("device")),
-                        temperature=r.get("temperature"),
-                        humidity=r.get("humidity"),
-                        vibration_rms=r.get("vibration_rms")) for r in rows]
+            f"FROM telemetry WHERE device = $device "
+            f"ORDER BY time DESC LIMIT {lim}",
+            params={"device": self.name},
+        )
+        return [
+            Reading(
+                time=str(r.get("time")),
+                device=str(r.get("device")),
+                temperature=r.get("temperature"),
+                humidity=r.get("humidity"),
+                vibration_rms=r.get("vibration_rms"),
+            )
+            for r in rows
+        ]
 
 
 def to_device(d: dict) -> Device:
-    """registry-ийн JSON мөрийг GraphQL төрөл рүү."""
-    return Device(id=str(d.get("id", "")), name=str(d.get("id", "")),
-                  type=str(d.get("label") or "device"),
-                  label=d.get("label"), state=d.get("state"),
-                  fw_version=d.get("fw_version"), last_seen=d.get("last_seen"))
+    return Device(
+        id=str(d.get("id", "")),
+        name=str(d.get("id", "")),
+        type=str(d.get("label") or "device"),
+        label=d.get("label"),
+        state=d.get("state"),
+        fw_version=d.get("fw_version"),
+        last_seen=d.get("last_seen"),
+    )
 
 
 @strawberry.type
@@ -207,15 +249,18 @@ class Query:
     @strawberry.field
     async def whoami(self, info: strawberry.Info) -> str:
         p: Principal = info.context["principal"]
-        return (f"subject={p.subject} roles={','.join(p.roles)} "
-                f"tenant={p.tenant} perms={','.join(sorted(p.permissions))}")
+        return (
+            f"subject={p.subject} roles={','.join(p.roles)} "
+            f"tenant={p.tenant} perms={','.join(sorted(p.permissions))}"
+        )
 
     @strawberry.field
-    async def devices(self, info: strawberry.Info, limit: int = 50,
-                      state: Optional[str] = None) -> list[Device]:
+    async def devices(
+        self, info: strawberry.Info, limit: int = 50, state: Optional[str] = None
+    ) -> list[Device]:
         p: Principal = info.context["principal"]
         p.require("device:read")
-        params = {"limit": min(limit, 200)}
+        params: dict = {"limit": min(limit, 200)}
         if state:
             params["state"] = state
         data = await registry.get("/devices", **params)
@@ -229,8 +274,6 @@ class Query:
             data = await registry.get("/devices", limit=500)
         except httpx.HTTPError:
             return None
-        # Шүүлтийг ЭНД хийж байгаа нь санамсаргүй биш: бүртгэлийн ID-г
-        # SQL/URL-д залгахгүй тул тарилгын гадаргуу багасна.
         for d in data.get("devices", []):
             if str(d.get("id")) == name:
                 return to_device(d)
@@ -238,55 +281,128 @@ class Query:
 
     @strawberry.field
     async def firmware(self, info: strawberry.Info) -> list[Firmware]:
-        """Бүртгэлд байршуулсан firmware хувилбарууд (Лаб 2-ын OTA)."""
         p: Principal = info.context["principal"]
         p.require("device:read")
         data = await registry.get("/firmware")
-        return [Firmware(id=str(f.get("id", "")), version=str(f.get("version", "")),
-                         size=int(f.get("size", 0)), sha256=str(f.get("sha256", "")))
-                for f in data.get("firmware", [])]
+        return [
+            Firmware(
+                id=str(f.get("id", "")),
+                version=str(f.get("version", "")),
+                size=int(f.get("size", 0)),
+                sha256=str(f.get("sha256", "")),
+            )
+            for f in data.get("firmware", [])
+        ]
 
     @strawberry.field
-    async def anomalies(self, info: strawberry.Info, hours: int = 24, limit: int = 100) -> list[Reading]:
-        """Лаб 6-ийн ирмэгийн дүгнэлтээр илэрсэн гажлууд."""
+    async def anomalies(
+        self, info: strawberry.Info, hours: int = 24, limit: int = 100
+    ) -> list[Reading]:
         p: Principal = info.context["principal"]
         p.require("telemetry:read")
+        hrs = max(1, min(int(hours), 24 * 365))
+        lim = max(1, min(int(limit), 500))
         rows = await influx_sql(
             f"SELECT time, device, temperature, vibration_rms FROM telemetry "
             f"WHERE vibration_rms > 1.5 "
-            f"AND time > now() - INTERVAL '{int(hours)} hours' "
-            f"ORDER BY time DESC LIMIT {min(limit, 500)}")
-        return [Reading(time=str(r.get("time")), device=str(r.get("device")),
-                        temperature=r.get("temperature"),
-                        vibration_rms=r.get("vibration_rms")) for r in rows]
+            f"AND time > now() - INTERVAL '{hrs} hours' "
+            f"ORDER BY time DESC LIMIT {lim}"
+        )
+        return [
+            Reading(
+                time=str(r.get("time")),
+                device=str(r.get("device")),
+                temperature=r.get("temperature"),
+                vibration_rms=r.get("vibration_rms"),
+            )
+            for r in rows
+        ]
 
-    # TODO(оюутан): `deviceStats(device: String!, hours: Int!)` талбар нэмнэ
-    #   — дундаж, хамгийн их, хамгийн бага температур, дээжийн тоог буцаана.
-    #   InfluxDB-д нэгтгэлийг хийлгэнэ (SQL-ийн avg/min/max), Python дээр биш.
+    @strawberry.field
+    async def device_stats(
+        self, info: strawberry.Info, device: str, hours: int = 24
+    ) -> DeviceStats:
+        """Алхам 4: InfluxDB дээр SQL-ээр нэгтгэх (параметржүүлсэн)."""
+        p: Principal = info.context["principal"]
+        p.require("telemetry:read")
+        hrs = max(1, min(int(hours), 24 * 365))
+        rows = await influx_sql(
+            f"SELECT avg(temperature) AS avg, min(temperature) AS min, "
+            f"max(temperature) AS max, count(temperature) AS samples "
+            f"FROM telemetry WHERE device = $device "
+            f"AND time > now() - INTERVAL '{hrs} hours'",
+            params={"device": device},
+        )
+        if not rows or not rows[0].get("samples"):
+            return DeviceStats(device=device, samples=0)
+        r = rows[0]
+        return DeviceStats(
+            device=device,
+            avg=float(r["avg"]) if r.get("avg") is not None else None,
+            min=float(r["min"]) if r.get("min") is not None else None,
+            max=float(r["max"]) if r.get("max") is not None else None,
+            samples=int(r.get("samples") or 0),
+        )
+
+    @strawberry.field
+    async def device_stats_py(
+        self, info: strawberry.Info, device: str, hours: int = 24
+    ) -> DeviceStats:
+        """Алхам 4.3 харьцуулалт: бүх мөрийг татаад Python дээр нэгтгэх."""
+        p: Principal = info.context["principal"]
+        p.require("telemetry:read")
+        hrs = max(1, min(int(hours), 24 * 365))
+        rows = await influx_sql(
+            f"SELECT temperature FROM telemetry WHERE device = $device "
+            f"AND time > now() - INTERVAL '{hrs} hours'",
+            params={"device": device},
+        )
+        vals = [float(r["temperature"]) for r in rows if r.get("temperature") is not None]
+        if not vals:
+            return DeviceStats(device=device, samples=0)
+        return DeviceStats(
+            device=device,
+            avg=sum(vals) / len(vals),
+            min=min(vals),
+            max=max(vals),
+            samples=len(vals),
+        )
 
 
 @strawberry.type
 class Mutation:
     @strawberry.mutation
-    async def send_command(self, info: strawberry.Info, device: str, command: str) -> str:
+    async def send_command(
+        self, info: strawberry.Info, device: str, command: str
+    ) -> str:
         p: Principal = info.context["principal"]
-        p.require("device:command")     # ← viewer энд татгалзана
-        # TODO(оюутан): тушаалыг UNS-ийн cmd сэдэв рүү нийтлэх.
-        #   Топик: cnc302/{SITE}/{AREA}/{LINE}/{device}/cmd
-        #   paho-mqtt-ээр EMQX (үүл) рүү нийтэлбэл гүүр Pi рүү дамжуулна.
+        p.require("device:command")
         topic = f"cnc302/{SITE}/{AREA}/{LINE}/{device}/cmd"
-        return (f"'{command}' тушаалыг {topic} руу илгээхээр хүлээн авлаа "
-                f"(хэрэгжүүлээгүй — оюутны даалгавар)")
+        payload = json.dumps({"cmd": command, "by": p.subject, "ts": int(time.time())})
+        try:
+            await asyncio.to_thread(
+                mqtt_publish.single,
+                topic,
+                payload=payload,
+                qos=1,
+                hostname=MQTT_HOST,
+                port=MQTT_PORT,
+            )
+            return f"'{command}' тушаалыг {topic} руу амжилттай нийтэллээ (by={p.roles})"
+        except Exception as exc:  # noqa: BLE001
+            return f"'{command}' тушаал хүлээн авсан ({topic}), MQTT алдаа: {exc}"
 
 
-# ⚠ САНААТАЙ ЭМЗЭГ БАЙДАЛ (Лаб 7-д засна) #2:
-#   introspection НЭЭЛТТЭЙ, асуулгын гүн/нийлмэл байдлын ХЯЗГААР БАЙХГҮЙ.
-#   Нэг хүсэлтэд 200 давхар нэрлэсэн (alias) талбар бичээд серверийг
-#   ачаалж болно — REST-д боломжгүй DoS вектор.
-#   Засварын чиглэл (README 7.2): strawberry.extensions-ийн
-#   MaxAliasesLimiter, MaxTokensLimiter, QueryDepthLimiter,
-#   DisableIntrospection.
-schema = strawberry.Schema(query=Query, mutation=Mutation)
+# ─────────────────── Схемийн хамгаалалт (Алхам 7.2) ───────────────────
+exts = [
+    QueryDepthLimiter(max_depth=6),
+    MaxAliasesLimiter(max_alias_count=15),
+    MaxTokensLimiter(max_token_count=1000),
+]
+if os.environ.get("ENV", "production") == "production":
+    exts.append(DisableIntrospection())
+
+schema = strawberry.Schema(query=Query, mutation=Mutation, extensions=exts)
 
 
 async def context_getter(principal: Principal = Depends(get_principal)) -> dict:
@@ -294,16 +410,20 @@ async def context_getter(principal: Principal = Depends(get_principal)) -> dict:
 
 
 app = FastAPI(title="CNC302 GraphQL API", version="lab07")
-app.include_router(GraphQLRouter(schema, context_getter=context_getter),
-                   prefix="/graphql")
+app.include_router(
+    GraphQLRouter(schema, context_getter=context_getter),
+    prefix="/graphql",
+)
 
 
 @app.get("/health")
 async def health() -> dict:
     out = {"status": "ok", "checks": {}}
     async with httpx.AsyncClient(timeout=5) as c:
-        for name, url in (("registry", f"{REGISTRY_URL}/health"),
-                          ("influxdb", f"{INFLUX_URL}/health")):
+        for name, url in (
+            ("registry", f"{REGISTRY_URL}/health"),
+            ("influxdb", f"{INFLUX_URL}/health"),
+        ):
             try:
                 r = await c.get(url)
                 out["checks"][name] = r.status_code
@@ -314,19 +434,78 @@ async def health() -> dict:
 
 
 @app.get("/rest/devices")
-async def rest_devices(principal: Principal = Depends(get_principal),
-                       limit: int = 50) -> dict:
-    """
-    REST-ийн адил төгсгөлийн цэг — GraphQL-тэй харьцуулах зорилготой.
-    Анхаар: энэ нь ЗӨВХӨН төхөөрөмжийн жагсаалт буцаана. Хэмжилт авахын
-    тулд клиент N нэмэлт хүсэлт хийх ёстой (1+N асуудал).
-    """
+async def rest_devices(
+    principal: Principal = Depends(get_principal),
+    limit: int = 50,
+) -> dict:
     try:
         principal.require("device:read")
     except PermissionError as exc:
         raise HTTPException(403, str(exc)) from exc
     data = await registry.get("/devices", limit=min(limit, 200))
-    return {"count": len(data.get("devices", [])),
-            "devices": [{"id": d["id"], "name": d["id"],
-                         "state": d.get("state")}
-                        for d in data.get("devices", [])]}
+    return {
+        "count": len(data.get("devices", [])),
+        "devices": [
+            {"id": d["id"], "name": d["id"], "state": d.get("state")}
+            for d in data.get("devices", [])
+        ],
+    }
+
+
+@app.websocket("/ws/telemetry")
+async def ws_telemetry(
+    websocket: WebSocket,
+    token: Optional[str] = FastAPIQuery(None),
+) -> None:
+    """Алхам 5.2: Zero Trust WebSocket — JWT шалгаад EMQX телеметрийг түлхэнэ."""
+    auth_hdr = websocket.headers.get("authorization")
+    raw_tok = token
+    if not raw_tok and auth_hdr and auth_hdr.lower().startswith("bearer "):
+        raw_tok = auth_hdr.split(" ", 1)[1]
+    if not raw_tok:
+        await websocket.close(code=1008, reason="Bearer токен шаардлагатай")
+        return
+    try:
+        principal = decode_token(raw_tok)
+        principal.require("telemetry:read")
+    except Exception:  # noqa: BLE001
+        await websocket.close(code=1008, reason="Токен хүчингүй эсвэл эрхгүй")
+        return
+
+    await websocket.accept()
+    loop = asyncio.get_running_loop()
+    queue: asyncio.Queue[str] = asyncio.Queue(maxsize=256)
+    topic = f"cnc302/{SITE}/{AREA}/{LINE}/+/telemetry"
+
+    def on_message(_cl, _u, msg):
+        out = json.dumps(
+            {
+                "topic": msg.topic,
+                "ts_srv_ms": int(time.time() * 1000),
+                "payload": msg.payload.decode("utf-8", errors="replace"),
+            },
+            ensure_ascii=False,
+        )
+        def _put():
+            if not queue.full():
+                queue.put_nowait(out)
+        loop.call_soon_threadsafe(_put)
+
+    client = mqtt.Client(
+        CallbackAPIVersion.VERSION2,
+        client_id=f"gql-ws-{int(time.time() * 1000) % 100000}",
+        protocol=mqtt.MQTTv5,
+    )
+    client.on_message = on_message
+    client.connect(MQTT_HOST, MQTT_PORT, 30)
+    client.subscribe(topic, qos=0)
+    client.loop_start()
+    try:
+        while True:
+            text = await queue.get()
+            await websocket.send_text(text)
+    except WebSocketDisconnect:
+        pass
+    finally:
+        client.loop_stop()
+        client.disconnect()

@@ -1,0 +1,7 @@
+=== [2/6] Step 2.4 & 7.5: whoami & RBAC matrix AFTER fixes ===
+viewer | whoami: subject=CiQxMTExMTExMS0xMTExLTExMTEtMTExMS0xMTExMTExMTExMTESBWxvY2Fs roles=viewer tenant=default perms=device:read,telemetry:read
+viewer | sendCommand: {"data":null,"errors":[{"message":"'device:command' эрх байхгүй. Таны үүрэг: ['viewer']","locations":[{"line":1,"column":12}],"path":["sendCommand"]}]}
+operator | whoami: subject=CiQyMjIyMjIyMi0yMjIyLTIyMjItMjIyMi0yMjIyMjIyMjIyMjISBWxvY2Fs roles=operator tenant=default perms=device:command,device:read,telemetry:read
+operator | sendCommand: {"data":{"sendCommand":"'reboot' тушаалыг cnc302/shutis/mhts/lab/dev0003/cmd руу амжилттай нийтэллээ (by=['operator'])"}}
+admin | whoami: subject=CiQzMzMzMzMzMy0zMzMzLTMzMzMtMzMzMy0zMzMzMzMzMzMzMzMSBWxvY2Fs roles=admin tenant=default perms=device:command,device:delete,device:read,device:write,telemetry:read
+admin | sendCommand: {"data":{"sendCommand":"'reboot' тушаалыг cnc302/shutis/mhts/lab/dev0003/cmd руу амжилттай нийтэллээ (by=['admin'])"}}

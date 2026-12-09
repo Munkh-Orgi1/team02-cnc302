@@ -1,0 +1,3 @@
+=== STEP 1: Anonymous whoami & devices ===
+{"data":{"whoami":"subject=anonymous roles= tenant=default perms="}}
+{"data":null,"errors":[{"message":"'device:read' эрх байхгүй. Таны үүрэг: []","locations":[{"line":1,"column":3}],"path":["devices"]}]}

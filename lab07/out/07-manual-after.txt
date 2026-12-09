@@ -1,0 +1,5 @@
+=== [6/6] Manual re-checks AFTER fixes (forged, expired, 20 aliases, introspection) ===
+forged_sig -> HTTP 401: {"detail":"Токен буруу: Signature verification failed."}
+expired_tok -> HTTP 401: {"detail":"Токен буруу: Signature verification failed."}
+complexity_20aliases -> HTTP 200, 29.1 ms: {"data":null,"errors":[{"message":"20 aliases found. Allowed: 15"}]}
+introspection -> HTTP 200: {"data":null,"errors":[{"message":"GraphQL introspection has been disabled, but the requested query contained the field '__schema'.","locations":[{"line":1,"col

@@ -1,0 +1,3 @@
+=== STEP 3: REST vs GraphQL (5 and 50 devices) ===
+N= 5 | GraphQL: 1 req,   186.5 ms,    302 B (devs=5, with_readings=0) | REST:  6 reqs,    78.6 ms,    323 B
+N=50 | GraphQL: 1 req,   820.9 ms,   2822 B (devs=50, with_readings=0) | REST: 51 reqs,   500.0 ms,   3024 B

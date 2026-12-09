@@ -1,0 +1,5 @@
+=== [3/6] Step 4.3: deviceStats (InfluxDB SQL) vs deviceStatsPy (Python) ===
+dev=pi3b-team02 hrs= 24 | SQL:  118.5 ms (1 row, 94 B) | Python:   35.2 ms (0 rows, raw_influx=5467 B, gql=96 B) | stats={'device': 'pi3b-team02', 'avg': None, 'min': None, 'max': None, 'samples': 0}
+dev=pi3b-team02 hrs=720 | SQL:   33.1 ms (1 row, 94 B) | Python:   36.7 ms (0 rows, raw_influx=5467 B, gql=96 B) | stats={'device': 'pi3b-team02', 'avg': None, 'min': None, 'max': None, 'samples': 0}
+dev=dev0003     hrs= 24 | SQL:   42.6 ms (1 row, 109 B) | Python:   44.9 ms (79 rows, raw_influx=1808 B, gql=111 B) | stats={'device': 'dev0003', 'avg': 25.228506329113927, 'min': 22.878, 'max': 27.243, 'samples': 79}
+dev=dev0003     hrs=720 | SQL:   58.2 ms (1 row, 110 B) | Python:   97.0 ms (154 rows, raw_influx=3530 B, gql=112 B) | stats={'device': 'dev0003', 'avg': 23.643155844155846, 'min': 21.376, 'max': 27.243, 'samples': 154}

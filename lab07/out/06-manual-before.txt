@@ -1,0 +1,4 @@
+=== STEP 6.2–6.4: Manual exploit proofs BEFORE fixes ===
+6.2 forged_sig -> HTTP 200: {'data': {'whoami': 'subject=attacker roles=admin tenant=default perms=device:command,device:delete,device:read,device:write,telemetry:read'}}
+6.3 expired_tok -> HTTP 200: {'data': {'whoami': 'subject=attacker roles=admin tenant=default perms=device:command,device:delete,device:read,device:write,telemetry:read'}}
+6.4 complexity_20aliases -> HTTP 200, 34160 B, 18935.0 ms

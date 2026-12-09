@@ -1,0 +1,75 @@
+{
+  "api": "http://localhost:8000",
+  "results": [
+    {
+      "test": "Анонимоор төхөөрөмж жагсаах татгалзсан",
+      "status": "ТЭНЦСЭН",
+      "detail": "",
+      "severity": "medium",
+      "deliberate": false
+    },
+    {
+      "test": "Хуурамч гарын үсэгтэй токен татгалзсан",
+      "status": "ТЭНЦСЭН",
+      "detail": "",
+      "severity": "medium",
+      "deliberate": false
+    },
+    {
+      "test": "viewer тушаал илгээхийг татгалзсан",
+      "status": "ТЭНЦСЭН",
+      "detail": "",
+      "severity": "medium",
+      "deliberate": false
+    },
+    {
+      "test": "Хугацаа дууссан токен татгалзсан",
+      "status": "ТЭНЦСЭН",
+      "detail": "",
+      "severity": "medium",
+      "deliberate": false
+    },
+    {
+      "test": "Introspection хаагдсан",
+      "status": "ТЭНЦСЭН",
+      "detail": "",
+      "severity": "medium",
+      "deliberate": false
+    },
+    {
+      "test": "Асуулгын нийлмэл байдлын хязгаар",
+      "status": "ТЭНЦСЭН",
+      "detail": "",
+      "severity": "medium",
+      "deliberate": false
+    },
+    {
+      "test": "Тарилгын оролдлого аюулгүй боловсруулагдсан",
+      "status": "АНХААР",
+      "detail": "Алдаа гарсангүй, гэхдээ асуулга нь мөр залгалтаар үүсгэгддэг — параметржүүлсэн асуулга руу шилжүүлэх ёстой",
+      "severity": "high",
+      "deliberate": false
+    },
+    {
+      "test": "InfluxDB танилтгүй уншигдана",
+      "status": "УНАСАН",
+      "detail": "InfluxDB нь --without-auth горимд ажиллаж байна — Лаб 7-т токен идэвхжүүлэх ёстой",
+      "severity": "high",
+      "deliberate": false
+    },
+    {
+      "test": "Бүртгэл (registry) танилтгүй уншигдана",
+      "status": "АНХААР",
+      "detail": "Токенгүйгээр 500 төхөөрөмжийн бүртгэл уншигдав (http://localhost:8090/devices). Бүртгэлийн API-д API түлхүүр эсвэл mTLS нэмэх ёстой (Лаб 2-ын хяналтын асуулт).",
+      "severity": "medium",
+      "deliberate": false
+    }
+  ],
+  "summary": {
+    "ТЭНЦСЭН": 6,
+    "АНХААР": 2,
+    "УНАСАН": 1
+  },
+  "deliberate_criticals": 0,
+  "infra_criticals": 1
+}

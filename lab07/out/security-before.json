@@ -1,0 +1,75 @@
+{
+  "api": "http://localhost:8000",
+  "results": [
+    {
+      "test": "Анонимоор төхөөрөмж жагсаах татгалзсан",
+      "status": "ТЭНЦСЭН",
+      "detail": "",
+      "severity": "medium",
+      "deliberate": false
+    },
+    {
+      "test": "Хуурамч гарын үсэгтэй токен татгалзсан",
+      "status": "УНАСАН",
+      "detail": "ГАРЫН ҮСГИЙГ ШАЛГААГҮЙ! Хариу: subject=evil roles=admin tenant=default perms=device:command,device:delete,device:read,device:write,telemetry:read",
+      "severity": "critical",
+      "deliberate": true
+    },
+    {
+      "test": "viewer тушаал илгээхийг татгалзсан",
+      "status": "ТЭНЦСЭН",
+      "detail": "",
+      "severity": "medium",
+      "deliberate": false
+    },
+    {
+      "test": "Хугацаа дууссан токен татгалзсан",
+      "status": "УНАСАН",
+      "detail": "exp талбарыг шалгаагүй",
+      "severity": "high",
+      "deliberate": true
+    },
+    {
+      "test": "Introspection хаагдсан",
+      "status": "АНХААР",
+      "detail": "Схем бүрэн уншигдаж байна. Үйлдвэрлэлд хаах ёстой (strawberry.extensions.DisableIntrospection эсвэл нэвтэрсэн хэрэглэгчид л зөвшөөрөх).",
+      "severity": "low",
+      "deliberate": true
+    },
+    {
+      "test": "Асуулгын нийлмэл байдлын хязгаар",
+      "status": "АНХААР",
+      "detail": "200 давхар нэрлэсэн талбартай асуулга хүлээн авагдав — DoS эрсдэл. strawberry.extensions-ийн MaxAliasesLimiter / MaxTokensLimiter (+ QueryDepthLimiter) нэмэх ёстой.",
+      "severity": "medium",
+      "deliberate": true
+    },
+    {
+      "test": "Тарилгын оролдлого аюулгүй боловсруулагдсан",
+      "status": "АНХААР",
+      "detail": "Алдаа гарсангүй, гэхдээ асуулга нь мөр залгалтаар үүсгэгддэг — параметржүүлсэн асуулга руу шилжүүлэх ёстой",
+      "severity": "high",
+      "deliberate": false
+    },
+    {
+      "test": "InfluxDB танилтгүй уншигдана",
+      "status": "УНАСАН",
+      "detail": "InfluxDB нь --without-auth горимд ажиллаж байна — Лаб 7-т токен идэвхжүүлэх ёстой",
+      "severity": "high",
+      "deliberate": false
+    },
+    {
+      "test": "Бүртгэл (registry) танилтгүй уншигдана",
+      "status": "АНХААР",
+      "detail": "Токенгүйгээр 500 төхөөрөмжийн бүртгэл уншигдав (http://localhost:8090/devices). Бүртгэлийн API-д API түлхүүр эсвэл mTLS нэмэх ёстой (Лаб 2-ын хяналтын асуулт).",
+      "severity": "medium",
+      "deliberate": false
+    }
+  ],
+  "summary": {
+    "ТЭНЦСЭН": 2,
+    "АНХААР": 4,
+    "УНАСАН": 3
+  },
+  "deliberate_criticals": 2,
+  "infra_criticals": 1
+}

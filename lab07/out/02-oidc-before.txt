@@ -1,0 +1,7 @@
+=== STEP 2: OIDC JWT header/claims (NO raw JWT saved) & whoami BEFORE role fix ===
+viewer: alg=RS256 kid=47f4889f9de4c6d588f51c68cd1e8a68e7bb253f iss=http://dex:5556/dex aud=cnc302 email=viewer@cnc302.mn has_groups=False
+  whoami(viewer) => subject=CiQxMTExMTExMS0xMTExLTExMTEtMTExMS0xMTExMTExMTExMTESBWxvY2Fs roles=viewer tenant=default perms=device:read,telemetry:read
+operator: alg=RS256 kid=47f4889f9de4c6d588f51c68cd1e8a68e7bb253f iss=http://dex:5556/dex aud=cnc302 email=operator@cnc302.mn has_groups=False
+  whoami(operator) => subject=CiQyMjIyMjIyMi0yMjIyLTIyMjItMjIyMi0yMjIyMjIyMjIyMjISBWxvY2Fs roles=viewer tenant=default perms=device:read,telemetry:read
+admin: alg=RS256 kid=47f4889f9de4c6d588f51c68cd1e8a68e7bb253f iss=http://dex:5556/dex aud=cnc302 email=admin@cnc302.mn has_groups=False
+  whoami(admin) => subject=CiQzMzMzMzMzMy0zMzMzLTMzMzMtMzMzMy0zMzMzMzMzMzMzMzMSBWxvY2Fs roles=viewer tenant=default perms=device:read,telemetry:read

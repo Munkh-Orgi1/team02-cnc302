@@ -1,0 +1,4 @@
+=== [4/6] Step 5.1 (clean 60s polling) & Step 5.3 (60s WebSocket + auth reject test) ===
+Polling 60s: reqs=60, total_bytes=7320, avg_req_ms=32.49, avg_update_delay_ms≈500
+WS_NO_TOKEN: REJECTED (WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'date': 'Wed, 09 Dec 2026 17:13:08 GMT', 'connection': 'close', 'content-length': '0', 'content-type': 'text/plain; charset=utf-8'} -+-+- None)
+WebSocket 60s: conn=1, msgs=30, total_bytes=8633, avg_push_delay_ms=1.10
