@@ -1,0 +1,11 @@
+--- docker ps ---
+Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+--- free -m ---
+               total        used        free      shared  buff/cache   available
+Mem:             954         446          81          52         536         508
+Swap:           2047         121        1926
+--- cgroup cmdline ---
+cgroup_memory=1
+cgroup_enable=memory
+--- uname -m ---
+aarch64

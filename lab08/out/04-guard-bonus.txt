@@ -1,0 +1,5 @@
+✗ ТАТГАЛЗАВ  [UNION same-table bypass] → олонлогийн үйлдэл (UNION/INTERSECT/EXCEPT) хориотой
+✗ ТАТГАЛЗАВ  [RECURSIVE CTE DoS] → олонлогийн үйлдэл (UNION/INTERSECT/EXCEPT) хориотой
+✗ ТАТГАЛЗАВ  [CROSS JOIN O(N^2) DoS] → CROSS JOIN (DoS эрсдэл) хориотой
+✗ ТАТГАЛЗАВ  [3-way Cartesian self-join] → хэт олон хүснэгт холбосон (3 > 2, DoS эрсдэл)
+✓ ЗӨВШӨӨРӨВ  [Legit subquery still allowed] → SELECT * FROM telemetry WHERE device IN (SELECT device FROM telemetry LIMIT

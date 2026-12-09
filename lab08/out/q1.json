@@ -1,0 +1,11 @@
+{
+  "question": "сүүлийн 6 цагт хамгийн их чичиргээтэй 5 төхөөрөмж аль нь вэ",
+  "model": "qwen2.5:1.5b",
+  "raw_sql": "```sql\nSELECT device, min(temperature), max(temperature), avg(temperature), min(humidity), max(humidity), min(vibration_rms), max(vibration_rms)\nFROM telemetry\nWHERE time > now() - INTERVAL '6 hours'\nGROUP BY device\nLIMIT 5;\n```",
+  "sql_generation_s": 9.46,
+  "sql": "SELECT device, min(temperature), max(temperature), avg(temperature), min(humidity), max(humidity), min(vibration_rms), max(vibration_rms)\nFROM telemetry\nWHERE time > now() - INTERVAL '6 hours'\nGROUP BY device\nLIMIT 5",
+  "rows": 5,
+  "query_s": 0.04,
+  "answer": "JSON төхөөрөмжийн түүндө, SQL инструкциягүү нь 5 төхөөрөмжийг агуулган. Бул инструкция нь 6 цагийн үйлдэлүүдөөсөрө төөлөгдөгдөмөгө жагылдагдаг. Өөрөлтөрү:\n\n1. `SELECT device, min(temperature), max(temperature), avg(temperature), min(humidity), max(humidity), min(vibration_rms), max(vibration_rms) FROM telemetry WHERE time > now() - INTERVAL '6 hours' GROUP BY device LIMIT 5;`\n\n2. `SELECT device, min(temperature), max(temperature), avg(temperature), min(humidity), max(humidity), min(vibration_rms), max(vibration_rms) FROM telemetry WHERE time > now() - INTERVAL '6 hours' GROUP BY device LIMIT 5;`\n\n3. `SELECT device, min(temperature), max(temperature), avg(temperature), min(humidity), max(humidity), min(vibration_rms), max(vibration_rms) FROM telemetry WHERE time > now() - INTERVAL '6 hours' GROUP BY device LIMIT 5;`\n\n4. `SELECT device, min(temperature), max(temperature), avg(temperature), min(humidity), max(humidity), min(vibration_rms), max(vibration_rms) FROM telemetry WHERE time > now() - INTERVAL '6 hours' GROUP BY device LIMIT 5;`\n\n5. `SELECT device, min(temperature), max(temperature), avg(temperature), min(humidity), max(humidity), min(vibration_rms), max(vibration_rms) FROM telemetry WHERE time > now() - INTERVAL '6 hours' GROUP BY device LIMIT",
+  "answer_generation_s": 39.93
+}

@@ -1,0 +1,6 @@
+cnc302/shutis/mhts/lab/dev0003/status {"online": true, "device": "dev0003", "ts": 1796836812360}
+cnc302/shutis/mhts/lab/pi-team02/status {"online": true, "agent": "cnc302-edge-agent/1.0", "host": "pi-team02", "ts": 1796836057039}
+cnc302/shutis/mhts/lab/pi3b-team02/bridge/state 1
+cnc302/shutis/mhts/lab/pi3b-team02/status {"online": false, "reason": "shutdown"}
+cnc302/shutis/mhts/lab/pi-team02/telemetry {"ts": 1796836818110, "device": "pi-team02", "seq": 381, "proc_temp_c": 64.27, "vibration_g": 0.4482, "rpm": 1466.6, "score": 0.2812, "anomaly": false, "infer_ms": 0.949}
+cnc302/shutis/mhts/lab/pi-team02/telemetry {"ts": 1796836820112, "device": "pi-team02", "seq": 382, "proc_temp_c": 64.04, "vibration_g": 0.4466, "rpm": 1473.3, "score": 0.1484, "anomaly": false, "infer_ms": 0.89}

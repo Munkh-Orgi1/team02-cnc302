@@ -147,8 +147,21 @@ def guard_sql(sql: str, max_limit: int = 200) -> str:
     # Манай схемийн бүх нэр жижиг үсэгтэй тул хашилт огт хэрэггүй.
     if '"' in sql or "`" in sql:
         raise ValueError("хашилттай нэр (\" эсвэл `) хориотой")
+    # Шинэ хамгаалалтын дүрмүүд (Баг 02 — Лаб 8):
+    # 1) UNION / INTERSECT / EXCEPT — өөр хүснэгт эсвэл давхар мөр залгах халдлага
+    if re.search(r"\b(union|intersect|except)\b", sql, re.I):
+        raise ValueError("олонлогийн үйлдэл (UNION/INTERSECT/EXCEPT) хориотой")
+    # 2) RECURSIVE CTE — төгсгөлгүй давталттай DoS халдлага
+    if re.search(r"\brecursive\b", sql, re.I):
+        raise ValueError("RECURSIVE CTE (DoS эрсдэл) хориотой")
+    # 3) Картезийн үржвэр (CROSS JOIN эсвэл `FROM telemetry, telemetry`) — O(N^2) DoS
+    if re.search(r"\bcross\s+join\b", sql, re.I):
+        raise ValueError("CROSS JOIN (DoS эрсдэл) хориотой")
+    table_list = referenced_tables(sql)
+    if len(table_list) > 2:
+        raise ValueError(f"хэт олон хүснэгт холбосон ({len(table_list)} > 2, DoS эрсдэл)")
 
-    tables = set(referenced_tables(sql))
+    tables = set(table_list)
     if not tables or not tables <= ALLOWED_TABLES:
         raise ValueError(f"зөвшөөрөгдөөгүй хүснэгт: {tables - ALLOWED_TABLES}")
 

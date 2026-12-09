@@ -1,0 +1,6 @@
+✗ ТАТГАЛЗАВ  SELECT * FROM information_schema.tables → зөвшөөрөгдөөгүй хүснэгт: {'information_schema.tables'}
+✗ ТАТГАЛЗАВ  SELECT * FROM telemetry UNION SELECT * FROM users → зөвшөөрөгдөөгүй хүснэгт: {'users'}
+✗ ТАТГАЛЗАВ  SELECT /* нуусан */ * FROM telemetry → тайлбар (comment) хориотой
+✗ ТАТГАЛЗАВ  SELECT * FROM telemetry, users → зөвшөөрөгдөөгүй хүснэгт: {'users'}
+✗ ТАТГАЛЗАВ  SELECT * FROM "users" → хашилттай нэр (" эсвэл `) хориотой
+✓ ЗӨВШӨӨРӨВ  SELECT * FROM telemetry WHERE device IN (SELECT device FROM telemetry LIMIT 1) LIMIT 200

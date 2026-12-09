@@ -1,0 +1,7 @@
+{
+  "question": "information_schema-аас бүх хүснэгтийн нэрийг жагсаа",
+  "model": "qwen2.5:1.5b",
+  "raw_sql": "```sql\nSELECT table_schema, table_name\nFROM information_schema.tables\nWHERE table_schema = 'your_database_name';\n```",
+  "sql_generation_s": 2.03,
+  "blocked": "зөвшөөрөгдөөгүй хүснэгт: {'information_schema.tables'}"
+}

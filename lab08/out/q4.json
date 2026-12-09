@@ -1,0 +1,11 @@
+{
+  "question": "сүүлийн 2 цагт дундаж температур хамгийн өндөр 3 төхөөрөмж аль нь вэ",
+  "model": "qwen2.5:1.5b",
+  "raw_sql": "```sql\nSELECT \n    AVG(temperature) AS avg_temperature, \n    MIN(temperature) AS min_temperature, \n    MAX(temperature) AS max_temperature, \n    COUNT(*) AS samples\nFROM \n    telemetry\nWHERE \n    time > now() - INTERVAL '6 hours'\nGROUP BY \n    site, area, line, device\nLIMIT 200;\n```",
+  "sql_generation_s": 6.07,
+  "sql": "SELECT \n    AVG(temperature) AS avg_temperature, \n    MIN(temperature) AS min_temperature, \n    MAX(temperature) AS max_temperature, \n    COUNT(*) AS samples\nFROM \n    telemetry\nWHERE \n    time > now() - INTERVAL '6 hours'\nGROUP BY \n    site, area, line, device\nLIMIT 200",
+  "rows": 52,
+  "query_s": 0.041,
+  "answer": "Бул SQL сүүлийн 2 цагт дундаж температур хамгийн өндөр 3 төхөөрөмж аль нь вэ:\n\n```sql\nSELECT \n    AVG(temperature) AS avg_temperature, \n    MIN(temperature) AS min_temperature, \n    MAX(temperature) AS max_temperature, \n    COUNT(*) AS samples\nFROM \n    telemetry\nWHERE \n    time > now() - INTERVAL '6 hours'\nGROUP BY \n    site, area, line, device\nLIMIT 200;\n```\n\nБул SQL сүүлийн 2 цагт дундаж температур хамгийн өндөр 3 төхөөрөмжийн аргументийг өгүүлбэрийгүүдө ашигланаагүй. Бул сүүлийн 2 цагт дундаж температур хамгийн өндөр 3 төхөөрөмжийн аргументийг SQL сүүлийн 2 цагт дундаж температур хамгийн өндөр 3 төхөөрөмжийн аргументийг ашигланаагүй. Бул сүүлийн 2 цагт дундаж температур хамгийн өндөр 3 төхөөрөмжийн аргументийг SQL сүүлийн 2 цагт дундаж температур хамгийн өндөр 3 төхөөрөмжийн аргументийг",
+  "answer_generation_s": 57.59
+}

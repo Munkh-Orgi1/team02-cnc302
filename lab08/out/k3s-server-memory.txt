@@ -1,0 +1,7 @@
+--- docker stats cnc302-k3s-server ---
+NAME                CPU %     MEM USAGE / LIMIT    MEM %
+cnc302-k3s-server   10.84%    534.3MiB / 7.65GiB   6.82%
+--- WSL host free -m ---
+               total        used        free      shared  buff/cache   available
+Mem:            7833        2313        2357         149        3502        5520
+Swap:           2048           1        2046

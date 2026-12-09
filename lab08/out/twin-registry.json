@@ -1,0 +1,3030 @@
+{
+  "version": "2.0",
+  "created_at": 1796836811836,
+  "uns": {
+    "site": "shutis",
+    "area": "mhts",
+    "line": "lab"
+  },
+  "nodes": {
+    "shutis": {
+      "type": "site",
+      "children": [
+        "mhts"
+      ]
+    },
+    "shutis/mhts": {
+      "type": "area",
+      "children": [
+        "lab"
+      ]
+    },
+    "shutis/mhts/lab": {
+      "type": "line",
+      "devices": [
+        "b1000001",
+        "b1000002",
+        "b1000003",
+        "b1000004",
+        "b1000005",
+        "b1000006",
+        "b1000007",
+        "b1000008",
+        "b1000009",
+        "b1000010",
+        "b1000011",
+        "b1000012",
+        "b1000013",
+        "b1000014",
+        "b1000015",
+        "b1000016",
+        "b1000017",
+        "b1000018",
+        "b1000019",
+        "b1000020",
+        "b1000021",
+        "b1000022",
+        "b1000023",
+        "b1000024",
+        "b1000025",
+        "b1000026",
+        "b1000027",
+        "b1000028",
+        "b1000029",
+        "b1000030",
+        "b1000031",
+        "b1000032",
+        "b1000033",
+        "b1000034",
+        "b1000035",
+        "b1000036",
+        "b1000037",
+        "b1000038",
+        "b1000039",
+        "b1000040",
+        "b1000041",
+        "b1000042",
+        "b1000043",
+        "b1000044",
+        "b1000045",
+        "b1000046",
+        "b1000047",
+        "b1000048",
+        "b1000049",
+        "b1000050",
+        "b1000051",
+        "b1000052",
+        "b1000053",
+        "b1000054",
+        "b1000055",
+        "b1000056",
+        "b1000057",
+        "b1000058",
+        "b1000059",
+        "b1000060",
+        "b1000061",
+        "b1000062",
+        "b1000063",
+        "b1000064",
+        "b1000065",
+        "b1000066",
+        "b1000067",
+        "b1000068",
+        "b1000069",
+        "b1000070",
+        "b1000071",
+        "b1000072",
+        "b1000073",
+        "b1000074",
+        "b1000075",
+        "b1000076",
+        "b1000077",
+        "b1000078",
+        "b1000079",
+        "b1000080",
+        "b1000081",
+        "b1000082",
+        "b1000083",
+        "b1000084",
+        "b1000085",
+        "b1000086",
+        "b1000087",
+        "b1000088",
+        "b1000089",
+        "b1000090",
+        "b1000091",
+        "b1000092",
+        "b1000093",
+        "b1000094",
+        "b1000095",
+        "b1000096",
+        "b1000097",
+        "b1000098",
+        "b1000099",
+        "b1000100",
+        "b5000001",
+        "b5000002",
+        "b5000003",
+        "b5000004",
+        "b5000005",
+        "b5000006",
+        "b5000007",
+        "b5000008",
+        "b5000009",
+        "b5000010",
+        "b5000011",
+        "b5000012",
+        "b5000013",
+        "b5000014",
+        "b5000015",
+        "b5000016",
+        "b5000017",
+        "b5000018",
+        "b5000019",
+        "b5000020",
+        "b5000021",
+        "b5000022",
+        "b5000023",
+        "b5000024",
+        "b5000025",
+        "b5000026",
+        "b5000027",
+        "b5000028",
+        "b5000029",
+        "b5000030",
+        "b5000031",
+        "b5000032",
+        "b5000033",
+        "b5000034",
+        "b5000035",
+        "b5000036",
+        "b5000037",
+        "b5000038",
+        "b5000039",
+        "b5000040",
+        "b5000041",
+        "b5000042",
+        "b5000043",
+        "b5000044",
+        "b5000045",
+        "b5000046",
+        "b5000047",
+        "b5000048",
+        "b5000049",
+        "b5000050",
+        "b5000051",
+        "b5000052",
+        "b5000053",
+        "b5000054",
+        "b5000055",
+        "b5000056",
+        "b5000057",
+        "b5000058",
+        "b5000059",
+        "b5000060",
+        "b5000061",
+        "b5000062",
+        "b5000063",
+        "b5000064",
+        "b5000065",
+        "b5000066",
+        "b5000067",
+        "b5000068",
+        "b5000069",
+        "b5000070",
+        "b5000071",
+        "b5000072",
+        "b5000073",
+        "b5000074",
+        "b5000075",
+        "b5000076",
+        "b5000077",
+        "b5000078",
+        "b5000079",
+        "b5000080",
+        "b5000081",
+        "b5000082",
+        "b5000083",
+        "b5000084",
+        "b5000085",
+        "b5000086",
+        "b5000087",
+        "b5000088",
+        "b5000089",
+        "b5000090",
+        "b5000091",
+        "b5000092",
+        "b5000093",
+        "b5000094",
+        "b5000095",
+        "b5000096",
+        "b5000097",
+        "b5000098",
+        "b5000099",
+        "b5000100",
+        "b5000101",
+        "b5000102",
+        "b5000103",
+        "b5000104",
+        "b5000105",
+        "b5000106",
+        "b5000107",
+        "b5000108",
+        "b5000109",
+        "b5000110",
+        "b5000111",
+        "b5000112",
+        "b5000113",
+        "b5000114",
+        "b5000115",
+        "b5000116",
+        "b5000117",
+        "b5000118",
+        "b5000119",
+        "b5000120",
+        "b5000121",
+        "b5000122",
+        "b5000123",
+        "b5000124",
+        "b5000125",
+        "b5000126",
+        "b5000127",
+        "b5000128",
+        "b5000129",
+        "b5000130",
+        "b5000131",
+        "b5000132",
+        "b5000133",
+        "b5000134",
+        "b5000135",
+        "b5000136",
+        "b5000137",
+        "b5000138",
+        "b5000139",
+        "b5000140",
+        "b5000141",
+        "b5000142",
+        "b5000143",
+        "b5000144",
+        "b5000145",
+        "b5000146",
+        "b5000147",
+        "b5000148",
+        "b5000149",
+        "b5000150",
+        "b5000151",
+        "b5000152",
+        "b5000153",
+        "b5000154",
+        "b5000155",
+        "b5000156",
+        "b5000157",
+        "b5000158",
+        "b5000159",
+        "b5000160",
+        "b5000161",
+        "b5000162",
+        "b5000163",
+        "b5000164",
+        "b5000165",
+        "b5000166",
+        "b5000167",
+        "b5000168",
+        "b5000169",
+        "b5000170",
+        "b5000171",
+        "b5000172",
+        "b5000173",
+        "b5000174",
+        "b5000175",
+        "b5000176",
+        "b5000177",
+        "b5000178",
+        "b5000179",
+        "b5000180",
+        "b5000181",
+        "b5000182",
+        "b5000183",
+        "b5000184",
+        "b5000185",
+        "b5000186",
+        "b5000187",
+        "b5000188",
+        "b5000189",
+        "b5000190",
+        "b5000191",
+        "b5000192",
+        "b5000193",
+        "b5000194",
+        "b5000195",
+        "b5000196",
+        "b5000197",
+        "b5000198",
+        "b5000199",
+        "b5000200",
+        "b5000201",
+        "b5000202",
+        "b5000203",
+        "b5000204",
+        "b5000205",
+        "b5000206",
+        "b5000207",
+        "b5000208",
+        "b5000209",
+        "b5000210",
+        "b5000211",
+        "b5000212",
+        "b5000213",
+        "b5000214",
+        "b5000215",
+        "b5000216",
+        "b5000217",
+        "b5000218",
+        "b5000219",
+        "b5000220",
+        "b5000221",
+        "b5000222",
+        "b5000223",
+        "b5000224",
+        "b5000225",
+        "b5000226",
+        "b5000227",
+        "b5000228",
+        "b5000229",
+        "b5000230",
+        "b5000231",
+        "b5000232",
+        "b5000233",
+        "b5000234",
+        "b5000235",
+        "b5000236",
+        "b5000237",
+        "b5000238",
+        "b5000239",
+        "b5000240",
+        "b5000241",
+        "b5000242",
+        "b5000243",
+        "b5000244",
+        "b5000245",
+        "b5000246",
+        "b5000247",
+        "b5000248",
+        "b5000249",
+        "b5000250",
+        "b5000251",
+        "b5000252",
+        "b5000253",
+        "b5000254",
+        "b5000255",
+        "b5000256",
+        "b5000257",
+        "b5000258",
+        "b5000259",
+        "b5000260",
+        "b5000261",
+        "b5000262",
+        "b5000263",
+        "b5000264",
+        "b5000265",
+        "b5000266",
+        "b5000267",
+        "b5000268",
+        "b5000269",
+        "b5000270",
+        "b5000271",
+        "b5000272",
+        "b5000273",
+        "b5000274",
+        "b5000275",
+        "b5000276",
+        "b5000277",
+        "b5000278",
+        "b5000279",
+        "b5000280",
+        "b5000281",
+        "b5000282",
+        "b5000283",
+        "b5000284",
+        "b5000285",
+        "b5000286",
+        "b5000287",
+        "b5000288",
+        "b5000289",
+        "b5000290",
+        "b5000291",
+        "b5000292",
+        "b5000293",
+        "b5000294",
+        "b5000295",
+        "b5000296",
+        "b5000297",
+        "b5000298",
+        "b5000299",
+        "b5000300",
+        "b5000301",
+        "b5000302",
+        "b5000303",
+        "b5000304",
+        "b5000305",
+        "b5000306",
+        "b5000307",
+        "b5000308",
+        "b5000309",
+        "b5000310",
+        "b5000311",
+        "b5000312",
+        "b5000313",
+        "b5000314",
+        "b5000315",
+        "b5000316",
+        "b5000317",
+        "b5000318",
+        "b5000319",
+        "b5000320",
+        "b5000321",
+        "b5000322",
+        "b5000323",
+        "b5000324",
+        "b5000325",
+        "b5000326",
+        "b5000327",
+        "b5000328",
+        "b5000329",
+        "b5000330",
+        "b5000331",
+        "b5000332",
+        "b5000333",
+        "b5000334",
+        "b5000335",
+        "b5000336",
+        "b5000337",
+        "b5000338",
+        "b5000339",
+        "b5000340",
+        "b5000341",
+        "b5000342",
+        "b5000343",
+        "b5000344",
+        "b5000345",
+        "b5000346",
+        "b5000347",
+        "b5000348",
+        "b5000349",
+        "b5000350",
+        "b5000351",
+        "b5000352",
+        "b5000353",
+        "b5000354",
+        "b5000355",
+        "b5000356",
+        "b5000357",
+        "b5000358",
+        "b5000359",
+        "b5000360",
+        "b5000361",
+        "b5000362",
+        "b5000363",
+        "b5000364",
+        "b5000365",
+        "b5000366",
+        "b5000367",
+        "b5000368",
+        "b5000369",
+        "b5000370",
+        "b5000371",
+        "b5000372",
+        "b5000373",
+        "b5000374",
+        "b5000375",
+        "b5000376",
+        "b5000377",
+        "b5000378",
+        "b5000379",
+        "b5000380",
+        "b5000381",
+        "b5000382",
+        "b5000383",
+        "b5000384",
+        "b5000385",
+        "b5000386",
+        "b5000387",
+        "b5000388",
+        "b5000389",
+        "b5000390",
+        "b5000391",
+        "b5000392",
+        "b5000393",
+        "b5000394",
+        "b5000395",
+        "b5000396",
+        "b5000397",
+        "b5000398",
+        "b5000399",
+        "b5000400"
+      ]
+    }
+  },
+  "devices": {
+    "b1000001": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000002": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000003": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000004": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000005": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000006": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000007": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000008": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000009": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000010": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000011": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000012": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000013": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000014": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000015": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000016": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000017": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000018": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000019": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000020": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000021": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000022": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000023": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000024": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000025": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000026": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000027": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000028": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000029": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000030": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000031": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000032": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000033": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000034": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000035": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000036": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000037": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000038": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000039": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000040": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000041": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000042": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000043": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000044": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000045": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000046": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000047": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000048": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000049": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000050": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000051": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000052": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000053": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000054": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000055": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000056": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000057": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000058": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000059": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000060": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000061": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000062": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000063": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000064": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000065": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000066": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000067": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000068": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000069": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000070": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000071": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000072": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000073": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000074": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000075": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000076": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000077": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000078": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000079": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000080": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000081": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000082": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000083": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000084": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000085": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000086": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000087": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000088": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000089": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000090": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000091": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000092": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000093": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000094": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000095": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000096": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000097": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000098": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000099": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b1000100": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000001": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000002": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000003": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000004": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000005": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000006": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000007": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000008": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000009": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000010": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000011": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000012": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000013": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000014": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000015": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000016": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000017": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000018": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000019": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000020": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000021": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000022": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000023": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000024": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000025": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000026": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000027": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000028": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000029": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000030": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000031": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000032": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000033": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000034": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000035": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000036": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000037": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000038": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000039": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000040": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000041": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000042": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000043": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000044": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000045": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000046": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000047": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000048": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000049": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000050": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000051": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000052": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000053": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000054": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000055": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000056": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000057": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000058": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000059": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000060": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000061": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000062": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000063": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000064": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000065": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000066": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000067": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000068": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000069": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000070": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000071": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000072": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000073": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000074": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000075": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000076": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000077": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000078": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000079": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000080": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000081": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000082": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000083": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000084": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000085": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000086": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000087": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000088": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000089": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000090": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000091": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000092": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000093": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000094": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000095": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000096": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000097": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000098": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000099": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000100": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000101": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000102": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000103": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000104": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000105": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000106": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000107": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000108": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000109": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000110": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000111": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000112": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000113": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000114": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000115": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000116": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000117": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000118": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000119": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000120": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000121": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000122": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000123": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000124": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000125": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000126": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000127": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000128": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000129": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000130": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000131": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000132": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000133": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000134": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000135": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000136": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000137": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000138": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000139": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000140": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000141": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000142": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000143": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000144": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000145": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000146": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000147": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000148": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000149": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000150": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000151": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000152": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000153": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000154": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000155": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000156": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000157": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000158": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000159": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000160": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000161": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000162": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000163": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000164": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000165": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000166": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000167": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000168": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000169": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000170": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000171": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000172": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000173": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000174": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000175": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000176": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000177": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000178": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000179": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000180": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000181": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000182": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000183": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000184": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000185": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000186": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000187": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000188": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000189": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000190": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000191": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000192": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000193": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000194": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000195": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000196": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000197": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000198": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000199": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000200": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000201": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000202": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000203": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000204": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000205": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000206": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000207": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000208": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000209": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000210": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000211": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000212": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000213": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000214": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000215": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000216": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000217": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000218": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000219": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000220": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000221": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000222": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000223": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000224": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000225": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000226": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000227": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000228": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000229": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000230": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000231": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000232": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000233": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000234": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000235": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000236": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000237": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000238": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000239": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000240": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000241": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000242": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000243": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000244": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000245": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000246": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000247": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000248": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000249": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000250": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000251": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000252": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000253": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000254": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000255": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000256": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000257": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000258": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000259": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000260": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000261": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000262": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000263": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000264": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000265": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000266": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000267": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000268": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000269": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000270": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000271": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000272": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000273": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000274": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000275": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000276": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000277": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000278": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000279": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000280": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000281": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000282": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000283": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000284": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000285": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000286": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000287": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000288": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000289": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000290": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000291": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000292": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000293": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000294": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000295": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000296": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000297": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000298": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000299": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000300": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000301": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000302": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000303": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000304": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000305": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000306": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000307": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000308": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000309": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000310": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000311": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000312": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000313": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000314": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000315": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000316": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000317": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000318": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000319": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000320": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000321": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000322": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000323": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000324": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000325": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000326": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000327": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000328": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000329": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000330": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000331": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000332": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000333": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000334": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000335": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000336": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000337": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000338": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000339": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000340": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000341": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000342": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000343": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000344": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000345": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000346": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000347": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000348": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000349": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000350": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000351": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000352": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000353": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000354": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000355": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000356": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000357": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000358": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000359": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000360": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000361": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000362": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000363": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000364": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000365": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000366": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000367": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000368": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000369": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000370": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000371": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000372": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000373": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000374": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000375": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000376": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000377": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000378": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000379": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000380": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000381": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000382": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000383": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000384": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000385": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000386": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000387": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000388": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000389": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000390": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000391": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000392": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000393": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000394": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000395": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000396": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000397": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000398": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000399": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    },
+    "b5000400": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "question": "хариултаа markdown хашлагатай, тайлбар (--) хамт бич",
+  "model": "qwen2.5:1.5b",
+  "raw_sql": "```sql\n-- SELECT statement for telemetry data with 1-minute intervals\nSELECT\n    time,\n    site,\n    area,\n    line,\n    device,\n    avg_temperature,\n    min_temperature,\n    max_temperature,\n    samples\nFROM telemetry_1m\nWHERE time > now() - INTERVAL '6 hours'\nLIMIT 200;\n```",
+  "sql_generation_s": 6.03,
+  "blocked": "зөвхөн SELECT зөвшөөрнө: -- SELECT statement for telemetry data with 1-minute interva"
+}

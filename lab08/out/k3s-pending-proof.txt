@@ -1,0 +1,17 @@
+NAME                         READY   STATUS        RESTARTS      AGE     IP           NODE        NOMINATED NODE   READINESS GATES
+edge-agent-b9598b978-7p66d   1/1     Terminating   0             8s      10.42.1.23   pi-team02   <none>           <none>
+edge-agent-b9598b978-896s2   1/1     Terminating   0             8s      10.42.1.18   pi-team02   <none>           <none>
+edge-agent-b9598b978-8m5l5   1/1     Terminating   0             8s      10.42.1.22   pi-team02   <none>           <none>
+edge-agent-b9598b978-9kdc5   1/1     Terminating   0             8s      10.42.1.21   pi-team02   <none>           <none>
+edge-agent-b9598b978-b7mwj   1/1     Running       1 (16s ago)   60s     10.42.1.15   pi-team02   <none>           <none>
+edge-agent-b9598b978-jvpg7   1/1     Running       0             60s     10.42.1.16   pi-team02   <none>           <none>
+edge-agent-b9598b978-rzb9d   1/1     Running       0             60s     10.42.1.14   pi-team02   <none>           <none>
+edge-agent-b9598b978-v5m98   1/1     Terminating   0             8s      10.42.1.20   pi-team02   <none>           <none>
+edge-agent-b9598b978-zc4td   1/1     Terminating   0             8s      10.42.1.19   pi-team02   <none>           <none>
+mosquitto-59bfd69759-nzqw8   1/1     Running       0             7m34s   10.42.1.4    pi-team02   <none>           <none>
+--- Pending event ---
+58s         Warning   FailedScheduling   pod/edge-agent-b9598b978-rp8mh   0/2 nodes are available: 1 Insufficient memory, 1 node(s) didn't match Pod's node affinity/selector. preemption: 0/2 nodes are available: 1 No preemption victims found for incoming pod, 1 Preemption is not helpful for scheduling.
+54s         Warning   FailedScheduling   pod/edge-agent-b9598b978-rp8mh   0/2 nodes are available: 1 Insufficient memory, 1 node(s) didn't match Pod's node affinity/selector. preemption: 0/2 nodes are available: 1 No preemption victims found for incoming pod, 1 Preemption is not helpful for scheduling.
+52s         Warning   FailedScheduling   pod/edge-agent-b9598b978-vngk5   0/2 nodes are available: 1 Insufficient memory, 1 node(s) didn't match Pod's node affinity/selector. preemption: 0/2 nodes are available: 1 No preemption victims found for incoming pod, 1 Preemption is not helpful for scheduling.
+50s         Warning   FailedScheduling   pod/edge-agent-b9598b978-vngk5   0/2 nodes are available: 1 Insufficient memory, 1 node(s) didn't match Pod's node affinity/selector. preemption: 0/2 nodes are available: 1 No preemption victims found for incoming pod, 1 Preemption is not helpful for scheduling.
+48s         Warning   FailedScheduling   pod/edge-agent-b9598b978-vngk5   skip schedule deleting pod: cnc302/edge-agent-b9598b978-vngk5

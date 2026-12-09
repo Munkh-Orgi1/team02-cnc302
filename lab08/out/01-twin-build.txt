@@ -1,0 +1,11 @@
+! бүртгэлд хандаж чадсангүй: Invalid URL '/devices': No scheme supplied. Perhaps you meant https:///devices?
+  registry ажиллаж байна уу? (stack: docker compose --profile core up -d registry)
+  + site     shutis
+  + area     shutis/mhts
+  + line     shutis/mhts/lab
+    → pi3b-team02  (бүртгэлгүй)
+    → dev0003      (бүртгэлгүй)
+
+✓ ихрийн бүтэц: lab08/out/twin.json
+  UNS сэдэв ба хөрөнгийн шатлал ижил байгааг шалга:
+    mosquitto_sub -h localhost -t 'cnc302/shutis/mhts/lab/#' -v

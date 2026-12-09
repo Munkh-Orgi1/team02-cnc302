@@ -1,0 +1,22 @@
+--- t=10s ---
+edge-agent   Deployment/edge-agent   cpu: 10%/70%   1     3     3     3m52s
+edge-agent-558df559-6c7rz   1/1   Running   0     63s   10.42.1.7   pi-team02   <none>   <none>
+edge-agent-558df559-dwd88   1/1   Running   0     65s   10.42.1.6   pi-team02   <none>   <none>
+edge-agent-558df559-rctd6   1/1   Running   0     36s   10.42.1.8   pi-team02   <none>   <none>
+--- Reached maxReplicas=3 snapshot ---
+NAME                                             REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/edge-agent   Deployment/edge-agent   cpu: 70%/70%   1         3         3          4m7s
+
+NAME                             READY   STATUS    RESTARTS   AGE    IP          NODE        NOMINATED NODE   READINESS GATES
+pod/edge-agent-558df559-6c7rz    1/1     Running   0          78s    10.42.1.7   pi-team02   <none>           <none>
+pod/edge-agent-558df559-dwd88    1/1     Running   0          80s    10.42.1.6   pi-team02   <none>           <none>
+pod/edge-agent-558df559-rctd6    1/1     Running   0          51s    10.42.1.8   pi-team02   <none>           <none>
+pod/mosquitto-59bfd69759-nzqw8   1/1     Running   0          4m7s   10.42.1.4   pi-team02   <none>           <none>
+NAME                         CPU(cores)   MEMORY(bytes)   
+edge-agent-558df559-6c7rz    195m         19Mi            
+edge-agent-558df559-dwd88    7m           20Mi            
+edge-agent-558df559-rctd6    10m          19Mi            
+mosquitto-59bfd69759-nzqw8   7m           2Mi             
+               total        used        free      shared  buff/cache   available
+Mem:             954         501          41          20         497         453
+Swap:           2047         190        1857

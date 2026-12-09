@@ -1,0 +1,12 @@
+--- Pi free -m ---
+               total        used        free      shared  buff/cache   available
+Mem:             954         458          51          20         529         496
+Swap:           2047         187        1860
+--- k3s-agent Memory ---
+     Active: active (running) since Thu 2026-12-10 02:14:30 +08; 1min 55s ago
+      Tasks: 66
+     Memory: 437M (peak: 502.8M, swap: 16.1M, swap peak: 27.3M)
+        CPU: 1min 24.651s
+--- kubelet flags ---
+--eviction-hard=imagefs.available<5%,nodefs.available<5%
+--fail-swap-on=false

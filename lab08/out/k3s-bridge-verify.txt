@@ -1,0 +1,13 @@
+--- bridge/state ---
+cnc302/shutis/mhts/lab/pi3b-team02/bridge/state 1
+--- 10 telemetry messages ---
+cnc302/shutis/mhts/lab/pi3b-team02/bridge/state 1
+cnc302/shutis/mhts/lab/pi3b-team02/status {"online": true, "agent": "cnc302-edge-agent/1.0", "host": "edge-agent-558df559-6c7rz", "ts": 1796840271641}
+cnc302/shutis/mhts/lab/pi3b-team02/status {"online": false, "reason": "lwt"}
+cnc302/shutis/mhts/lab/pi3b-team02/status {"online": true, "agent": "cnc302-edge-agent/1.0", "host": "edge-agent-558df559-dwd88", "ts": 1796840272644}
+cnc302/shutis/mhts/lab/pi3b-team02/telemetry {"ts": 1796840272067, "device": "pi3b-team02", "seq": 7, "proc_temp_c": 60.43, "vibration_g": 0.3832, "rpm": 1480.7, "score": 0.0785, "anomaly": false, "infer_ms": 0.028}
+cnc302/shutis/mhts/lab/pi3b-team02/status {"online": false, "reason": "lwt"}
+cnc302/shutis/mhts/lab/pi3b-team02/status {"online": true, "agent": "cnc302-edge-agent/1.0", "host": "edge-agent-558df559-6c7rz", "ts": 1796840273648}
+cnc302/shutis/mhts/lab/pi3b-team02/telemetry {"ts": 1796840273605, "device": "pi3b-team02", "seq": 7, "proc_temp_c": 60.43, "vibration_g": 0.3832, "rpm": 1480.7, "score": 0.0785, "anomaly": false, "infer_ms": 0.023}
+cnc302/shutis/mhts/lab/pi3b-team02/status {"online": false, "reason": "lwt"}
+cnc302/shutis/mhts/lab/pi3b-team02/status {"online": true, "agent": "cnc302-edge-agent/1.0", "host": "edge-agent-558df559-dwd88", "ts": 1796840274651}

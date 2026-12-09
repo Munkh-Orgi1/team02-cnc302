@@ -1,0 +1,34 @@
+--- Pi free -m ---
+               total        used        free      shared  buff/cache   available
+Mem:             954         653          37          20         348         301
+Swap:           2047         206        1841
+--- dmesg killed/oom ---
+--- vmstat 1 5 ---
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 1  0 211104  38268  12780 344580    4   26   102    92 8395    0  1  0 98  0  0  0
+ 1  0 211104  38172  12780 344728    0    0     0     8 9552 1558 23  0 77  0  0  0
+ 1  0 211104  39972  12788 344728    0    0     0    48 9656 1746 23  1 76  0  0  0
+ 1  0 211104  44952  12788 344732    0    0     0     0 9443 1410 22  1 77  0  0  0
+ 1  0 211104  48656  12796 344728    0    0     0    68 9713 1741 23  2 76  0  0  0
+--- top RSS processes on Pi ---
+    PID    PPID   RSS    VSZ COMMAND
+  13906       1 150568 5665436 k3s-agent
+  13958   13906 134244 5666424 containerd
+   1100    1089 35144 662980 pcmanfm
+   1088    1037 30256 918204 wf-panel-pi
+  16105   16047 27688 109168 python
+  16283   16229 27688 109168 python
+  17889   17644 27684 109168 python
+  17897   17683 27684 109168 python
+  16781   16721 27680 109168 python
+  17795   17538 27676 109168 python
+  17861   17662 27676 109168 python
+  18216   18158 27668 109168 python
+   1232     893 25968 293528 xdg-desktop-por
+    922     893 25932 725568 wireplumber
+  18667   18637 24644 644420 wireplumber
+    857       1 19744 1968044 containerd
+    572       1 19484 342724 NetworkManager
+   1172     893 17808 709604 xdg-desktop-por
+   1197     893 15588 414112 xdg-desktop-por

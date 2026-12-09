@@ -1,0 +1,11 @@
+{
+  "question": "lab шугам дээр хэдэн хэмжилт байна",
+  "model": "qwen2.5:1.5b",
+  "raw_sql": "```sql\nSELECT site, area, line, device, temperature, humidity, vibration_rms\nFROM telemetry\nWHERE line = 'lab'\nAND time > now() - INTERVAL '6 hours'\nLIMIT 200;\n```",
+  "sql_generation_s": 3.46,
+  "sql": "SELECT site, area, line, device, temperature, humidity, vibration_rms\nFROM telemetry\nWHERE line = 'lab'\nAND time > now() - INTERVAL '6 hours'\nLIMIT 200",
+  "rows": 200,
+  "query_s": 0.026,
+  "answer": "Бул SQL сүрөгөөнүн JSON төрөлөрү:\n\n```json\n[\n    {\"site\": \"shutis\", \"area\": \"mhts\", \"line\": \"lab\", \"device\": \"pi3b-team02\"},\n    {\"site\": \"shutis\", \"area\": \"mhts\", \"line\": \"lab\", \"device\": \"pi3b-team02\"},\n    {\"site\": \"shutis\", \"area\": \"mhts\", \"line\": \"lab\", \"device\": \"pi3b-team02\"},\n    {\"site\": \"shutis\", \"area\": \"mhts\", \"line\": \"lab\", \"device\": \"pi3b-team02\"},\n    {\"site\": \"shutis\", \"area\": \"mhts\", \"line\": \"lab\", \"device\": \"pi3b-team02\"},\n    {\"site\": \"shutis\", \"area\": \"mhts\", \"line\": \"lab\", \"device\": \"pi3b-team02\"},\n    {\"site\": \"shutis\", \"area\": \"mhts\", \"line\": \"lab\", \"device\": \"pi3b-team02\"},\n    {\"site\": \"shutis\", \"area\": \"mhts\", \"line\": \"lab\", \"device\": \"pi3b-team02\"},\n    {\"site\": \"shutis\", \"area\": \"mhts\", \"line\": \"lab\", \"device\": \"pi3b-team02\"},\n    {\"site\": \"shutis\", \"area\": \"mhts\", \"line\": \"lab\", \"device\": \"pi3b-team02\"},\n    {\"site\": \"shutis\", \"area\": \"mhts\", \"line\": \"lab\", \"device\": \"pi3b-team02",
+  "answer_generation_s": 43.19
+}

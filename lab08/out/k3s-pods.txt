@@ -1,0 +1,5 @@
+NAME                          READY   STATUS        RESTARTS      AGE    IP          NODE        NOMINATED NODE   READINESS GATES
+edge-agent-558df559-6c7rz     1/1     Running       0             15s    10.42.1.7   pi-team02   <none>           <none>
+edge-agent-558df559-dwd88     1/1     Running       0             17s    10.42.1.6   pi-team02   <none>           <none>
+edge-agent-7cdfb9b64d-8qhjm   1/1     Terminating   3 (52s ago)   3m4s   10.42.1.2   pi-team02   <none>           <none>
+mosquitto-59bfd69759-nzqw8    1/1     Running       0             3m4s   10.42.1.4   pi-team02   <none>           <none>

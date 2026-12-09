@@ -1,0 +1,340 @@
+=== Patch+12s ===
+edge-agent   Deployment/edge-agent   cpu: 270%/70%   1     8     3     4m22s
+NAME                         READY   STATUS    RESTARTS   AGE     IP          NODE        NOMINATED NODE   READINESS GATES
+edge-agent-558df559-6c7rz    1/1     Running   0          93s     10.42.1.7   pi-team02   <none>           <none>
+edge-agent-558df559-dwd88    1/1     Running   0          95s     10.42.1.6   pi-team02   <none>           <none>
+edge-agent-558df559-rctd6    1/1     Running   0          66s     10.42.1.8   pi-team02   <none>           <none>
+mosquitto-59bfd69759-nzqw8   1/1     Running   0          4m22s   10.42.1.4   pi-team02   <none>           <none>
+NAME                         CPU(cores)   MEMORY(bytes)   
+edge-agent-558df559-6c7rz    801m         18Mi            
+edge-agent-558df559-dwd88    5m           20Mi            
+edge-agent-558df559-rctd6    6m           18Mi            
+mosquitto-59bfd69759-nzqw8   6m           2Mi             
+               total        used        free      shared  buff/cache   available
+Mem:             954         503          38          20         497         451
+Swap:           2047         190        1857
+=== Patch+24s ===
+edge-agent   Deployment/edge-agent   cpu: 271%/70%   1     8     3     4m36s
+NAME                         READY   STATUS    RESTARTS   AGE     IP          NODE        NOMINATED NODE   READINESS GATES
+edge-agent-558df559-6c7rz    1/1     Running   0          108s    10.42.1.7   pi-team02   <none>           <none>
+edge-agent-558df559-dwd88    1/1     Running   0          110s    10.42.1.6   pi-team02   <none>           <none>
+edge-agent-558df559-rctd6    1/1     Running   0          81s     10.42.1.8   pi-team02   <none>           <none>
+mosquitto-59bfd69759-nzqw8   1/1     Running   0          4m37s   10.42.1.4   pi-team02   <none>           <none>
+NAME                         CPU(cores)   MEMORY(bytes)   
+edge-agent-558df559-6c7rz    801m         18Mi            
+edge-agent-558df559-dwd88    6m           20Mi            
+edge-agent-558df559-rctd6    6m           19Mi            
+mosquitto-59bfd69759-nzqw8   6m           1Mi             
+               total        used        free      shared  buff/cache   available
+Mem:             954         504          37          21         498         450
+Swap:           2047         190        1857
+=== Patch+36s ===
+edge-agent   Deployment/edge-agent   cpu: 270%/70%   1     8     3     4m51s
+NAME                         READY   STATUS    RESTARTS   AGE     IP          NODE        NOMINATED NODE   READINESS GATES
+edge-agent-558df559-6c7rz    1/1     Running   0          2m2s    10.42.1.7   pi-team02   <none>           <none>
+edge-agent-558df559-dwd88    1/1     Running   0          2m4s    10.42.1.6   pi-team02   <none>           <none>
+edge-agent-558df559-rctd6    1/1     Running   0          95s     10.42.1.8   pi-team02   <none>           <none>
+mosquitto-59bfd69759-nzqw8   1/1     Running   0          4m51s   10.42.1.4   pi-team02   <none>           <none>
+NAME                         CPU(cores)   MEMORY(bytes)   
+edge-agent-558df559-6c7rz    800m         18Mi            
+edge-agent-558df559-dwd88    5m           20Mi            
+edge-agent-558df559-rctd6    6m           18Mi            
+mosquitto-59bfd69759-nzqw8   6m           2Mi             
+               total        used        free      shared  buff/cache   available
+Mem:             954         513          27          21         499         441
+Swap:           2047         190        1857
+=== Patch+48s ===
+edge-agent   Deployment/edge-agent   cpu: 271%/70%   1     8     3     5m4s
+NAME                         READY   STATUS              RESTARTS   AGE     IP          NODE        NOMINATED NODE   READINESS GATES
+edge-agent-558df559-6c7rz    1/1     Running             0          2m16s   10.42.1.7   pi-team02   <none>           <none>
+edge-agent-558df559-74pxd    0/1     ContainerCreating   0          4s      <none>      pi-team02   <none>           <none>
+edge-agent-558df559-dwd88    1/1     Running             0          2m18s   10.42.1.6   pi-team02   <none>           <none>
+edge-agent-558df559-g6h7g    0/1     ContainerCreating   0          4s      <none>      pi-team02   <none>           <none>
+edge-agent-558df559-p4ntd    0/1     ContainerCreating   0          4s      <none>      pi-team02   <none>           <none>
+edge-agent-558df559-rctd6    1/1     Running             0          109s    10.42.1.8   pi-team02   <none>           <none>
+edge-agent-558df559-wjt8c    0/1     ContainerCreating   0          4s      <none>      pi-team02   <none>           <none>
+mosquitto-59bfd69759-nzqw8   1/1     Running             0          5m5s    10.42.1.4   pi-team02   <none>           <none>
+NAME                         CPU(cores)   MEMORY(bytes)   
+edge-agent-558df559-6c7rz    801m         18Mi            
+edge-agent-558df559-dwd88    6m           20Mi            
+edge-agent-558df559-rctd6    6m           18Mi            
+mosquitto-59bfd69759-nzqw8   6m           2Mi             
+               total        used        free      shared  buff/cache   available
+Mem:             954         566          53          20         420         388
+Swap:           2047         197        1850
+=== Patch+60s ===
+edge-agent   Deployment/edge-agent   cpu: 246%/70%   1     8     7     5m21s
+NAME                         READY   STATUS    RESTARTS   AGE     IP           NODE        NOMINATED NODE   READINESS GATES
+edge-agent-558df559-6c7rz    1/1     Running   0          2m32s   10.42.1.7    pi-team02   <none>           <none>
+edge-agent-558df559-74pxd    1/1     Running   0          20s     10.42.1.12   pi-team02   <none>           <none>
+edge-agent-558df559-dwd88    1/1     Running   0          2m34s   10.42.1.6    pi-team02   <none>           <none>
+edge-agent-558df559-g6h7g    1/1     Running   0          20s     10.42.1.9    pi-team02   <none>           <none>
+edge-agent-558df559-p4ntd    1/1     Running   0          20s     10.42.1.11   pi-team02   <none>           <none>
+edge-agent-558df559-q8rzw    1/1     Running   0          5s      10.42.1.13   pi-team02   <none>           <none>
+edge-agent-558df559-rctd6    1/1     Running   0          2m5s    10.42.1.8    pi-team02   <none>           <none>
+edge-agent-558df559-wjt8c    1/1     Running   0          20s     10.42.1.10   pi-team02   <none>           <none>
+mosquitto-59bfd69759-nzqw8   1/1     Running   0          5m21s   10.42.1.4    pi-team02   <none>           <none>
+NAME                         CPU(cores)   MEMORY(bytes)   
+edge-agent-558df559-6c7rz    726m         18Mi            
+edge-agent-558df559-dwd88    7m           20Mi            
+edge-agent-558df559-rctd6    7m           18Mi            
+mosquitto-59bfd69759-nzqw8   6m           2Mi             
+               total        used        free      shared  buff/cache   available
+Mem:             954         611          76          20         352         343
+Swap:           2047         206        1841
+=== Patch+72s ===
+edge-agent   Deployment/edge-agent   cpu: 138%/70%   1     8     8     5m36s
+NAME                         READY   STATUS    RESTARTS   AGE     IP           NODE        NOMINATED NODE   READINESS GATES
+edge-agent-558df559-6c7rz    1/1     Running   0          2m47s   10.42.1.7    pi-team02   <none>           <none>
+edge-agent-558df559-74pxd    1/1     Running   0          35s     10.42.1.12   pi-team02   <none>           <none>
+edge-agent-558df559-dwd88    1/1     Running   0          2m49s   10.42.1.6    pi-team02   <none>           <none>
+edge-agent-558df559-g6h7g    1/1     Running   0          35s     10.42.1.9    pi-team02   <none>           <none>
+edge-agent-558df559-p4ntd    1/1     Running   0          35s     10.42.1.11   pi-team02   <none>           <none>
+edge-agent-558df559-q8rzw    1/1     Running   0          20s     10.42.1.13   pi-team02   <none>           <none>
+edge-agent-558df559-rctd6    1/1     Running   0          2m20s   10.42.1.8    pi-team02   <none>           <none>
+edge-agent-558df559-wjt8c    1/1     Running   0          35s     10.42.1.10   pi-team02   <none>           <none>
+mosquitto-59bfd69759-nzqw8   1/1     Running   0          5m36s   10.42.1.4    pi-team02   <none>           <none>
+NAME                         CPU(cores)   MEMORY(bytes)   
+edge-agent-558df559-6c7rz    787m         18Mi            
+edge-agent-558df559-74pxd    216m         18Mi            
+edge-agent-558df559-dwd88    9m           20Mi            
+edge-agent-558df559-g6h7g    10m          18Mi            
+edge-agent-558df559-p4ntd    8m           17Mi            
+edge-agent-558df559-q8rzw    265m         18Mi            
+edge-agent-558df559-rctd6    9m           18Mi            
+edge-agent-558df559-wjt8c    9m           17Mi            
+mosquitto-59bfd69759-nzqw8   14m          2Mi             
+               total        used        free      shared  buff/cache   available
+Mem:             954         607          90          20         341         347
+Swap:           2047         206        1841
+=== Patch+84s ===
+edge-agent   Deployment/edge-agent   cpu: 105%/70%   1     8     8     5m51s
+NAME                         READY   STATUS    RESTARTS   AGE     IP           NODE        NOMINATED NODE   READINESS GATES
+edge-agent-558df559-6c7rz    1/1     Running   0          3m2s    10.42.1.7    pi-team02   <none>           <none>
+edge-agent-558df559-74pxd    1/1     Running   0          50s     10.42.1.12   pi-team02   <none>           <none>
+edge-agent-558df559-dwd88    1/1     Running   0          3m4s    10.42.1.6    pi-team02   <none>           <none>
+edge-agent-558df559-g6h7g    1/1     Running   0          50s     10.42.1.9    pi-team02   <none>           <none>
+edge-agent-558df559-p4ntd    1/1     Running   0          50s     10.42.1.11   pi-team02   <none>           <none>
+edge-agent-558df559-q8rzw    1/1     Running   0          35s     10.42.1.13   pi-team02   <none>           <none>
+edge-agent-558df559-rctd6    1/1     Running   0          2m35s   10.42.1.8    pi-team02   <none>           <none>
+edge-agent-558df559-wjt8c    1/1     Running   0          50s     10.42.1.10   pi-team02   <none>           <none>
+mosquitto-59bfd69759-nzqw8   1/1     Running   0          5m51s   10.42.1.4    pi-team02   <none>           <none>
+NAME                         CPU(cores)   MEMORY(bytes)   
+edge-agent-558df559-6c7rz    787m         18Mi            
+edge-agent-558df559-74pxd    8m           18Mi            
+edge-agent-558df559-dwd88    8m           20Mi            
+edge-agent-558df559-g6h7g    8m           17Mi            
+edge-agent-558df559-p4ntd    8m           18Mi            
+edge-agent-558df559-q8rzw    8m           18Mi            
+edge-agent-558df559-rctd6    8m           18Mi            
+edge-agent-558df559-wjt8c    8m           17Mi            
+mosquitto-59bfd69759-nzqw8   19m          1Mi             
+               total        used        free      shared  buff/cache   available
+Mem:             954         613          81          20         344         341
+Swap:           2047         206        1841
+=== Patch+96s ===
+edge-agent   Deployment/edge-agent   cpu: 110%/70%   1     8     8     6m6s
+NAME                         READY   STATUS    RESTARTS   AGE     IP           NODE        NOMINATED NODE   READINESS GATES
+edge-agent-558df559-6c7rz    1/1     Running   0          3m17s   10.42.1.7    pi-team02   <none>           <none>
+edge-agent-558df559-74pxd    1/1     Running   0          65s     10.42.1.12   pi-team02   <none>           <none>
+edge-agent-558df559-dwd88    1/1     Running   0          3m19s   10.42.1.6    pi-team02   <none>           <none>
+edge-agent-558df559-g6h7g    1/1     Running   0          65s     10.42.1.9    pi-team02   <none>           <none>
+edge-agent-558df559-p4ntd    1/1     Running   0          65s     10.42.1.11   pi-team02   <none>           <none>
+edge-agent-558df559-q8rzw    1/1     Running   0          50s     10.42.1.13   pi-team02   <none>           <none>
+edge-agent-558df559-rctd6    1/1     Running   0          2m50s   10.42.1.8    pi-team02   <none>           <none>
+edge-agent-558df559-wjt8c    1/1     Running   0          65s     10.42.1.10   pi-team02   <none>           <none>
+mosquitto-59bfd69759-nzqw8   1/1     Running   0          6m6s    10.42.1.4    pi-team02   <none>           <none>
+NAME                         CPU(cores)   MEMORY(bytes)   
+edge-agent-558df559-6c7rz    801m         18Mi            
+edge-agent-558df559-74pxd    13m          18Mi            
+edge-agent-558df559-dwd88    8m           20Mi            
+edge-agent-558df559-g6h7g    13m          18Mi            
+edge-agent-558df559-p4ntd    17m          18Mi            
+edge-agent-558df559-q8rzw    8m           18Mi            
+edge-agent-558df559-rctd6    8m           18Mi            
+edge-agent-558df559-wjt8c    18m          18Mi            
+mosquitto-59bfd69759-nzqw8   18m          1Mi             
+               total        used        free      shared  buff/cache   available
+Mem:             954         614          79          20         345         340
+Swap:           2047         206        1841
+=== Patch+108s ===
+edge-agent   Deployment/edge-agent   cpu: 107%/70%   1     8     8     6m21s
+NAME                         READY   STATUS    RESTARTS   AGE     IP           NODE        NOMINATED NODE   READINESS GATES
+edge-agent-558df559-6c7rz    1/1     Running   0          3m32s   10.42.1.7    pi-team02   <none>           <none>
+edge-agent-558df559-74pxd    1/1     Running   0          80s     10.42.1.12   pi-team02   <none>           <none>
+edge-agent-558df559-dwd88    1/1     Running   0          3m34s   10.42.1.6    pi-team02   <none>           <none>
+edge-agent-558df559-g6h7g    1/1     Running   0          80s     10.42.1.9    pi-team02   <none>           <none>
+edge-agent-558df559-p4ntd    1/1     Running   0          80s     10.42.1.11   pi-team02   <none>           <none>
+edge-agent-558df559-q8rzw    1/1     Running   0          65s     10.42.1.13   pi-team02   <none>           <none>
+edge-agent-558df559-rctd6    1/1     Running   0          3m5s    10.42.1.8    pi-team02   <none>           <none>
+edge-agent-558df559-wjt8c    1/1     Running   0          80s     10.42.1.10   pi-team02   <none>           <none>
+mosquitto-59bfd69759-nzqw8   1/1     Running   0          6m21s   10.42.1.4    pi-team02   <none>           <none>
+NAME                         CPU(cores)   MEMORY(bytes)   
+edge-agent-558df559-6c7rz    801m         19Mi            
+edge-agent-558df559-74pxd    8m           18Mi            
+edge-agent-558df559-dwd88    7m           20Mi            
+edge-agent-558df559-g6h7g    8m           18Mi            
+edge-agent-558df559-p4ntd    7m           18Mi            
+edge-agent-558df559-q8rzw    13m          18Mi            
+edge-agent-558df559-rctd6    7m           18Mi            
+edge-agent-558df559-wjt8c    8m           18Mi            
+mosquitto-59bfd69759-nzqw8   18m          1Mi             
+               total        used        free      shared  buff/cache   available
+Mem:             954         610          82          20         346         344
+Swap:           2047         206        1841
+=== Events (last 25) ===
+3m7s        Normal    Started                        pod/edge-agent-558df559-rctd6          Started container agent
+83s         Normal    SuccessfulRescale              horizontalpodautoscaler/edge-agent     New size: 7; reason: cpu resource utilization (percentage of request) above target
+83s         Normal    ScalingReplicaSet              deployment/edge-agent                  Scaled up replica set edge-agent-558df559 to 7 from 3
+83s         Normal    SuccessfulCreate               replicaset/edge-agent-558df559         Created pod: edge-agent-558df559-74pxd
+83s         Normal    SuccessfulCreate               replicaset/edge-agent-558df559         Created pod: edge-agent-558df559-wjt8c
+83s         Normal    SuccessfulCreate               replicaset/edge-agent-558df559         Created pod: edge-agent-558df559-p4ntd
+83s         Normal    SuccessfulCreate               replicaset/edge-agent-558df559         Created pod: edge-agent-558df559-g6h7g
+80s         Normal    Pulled                         pod/edge-agent-558df559-g6h7g          Container image "cnc302/edge-agent:v1" already present on machine
+80s         Normal    Created                        pod/edge-agent-558df559-g6h7g          Created container agent
+79s         Normal    Pulled                         pod/edge-agent-558df559-74pxd          Container image "cnc302/edge-agent:v1" already present on machine
+79s         Normal    Created                        pod/edge-agent-558df559-p4ntd          Created container agent
+79s         Normal    Created                        pod/edge-agent-558df559-74pxd          Created container agent
+79s         Normal    Pulled                         pod/edge-agent-558df559-p4ntd          Container image "cnc302/edge-agent:v1" already present on machine
+79s         Normal    Started                        pod/edge-agent-558df559-g6h7g          Started container agent
+79s         Normal    Created                        pod/edge-agent-558df559-wjt8c          Created container agent
+79s         Normal    Pulled                         pod/edge-agent-558df559-wjt8c          Container image "cnc302/edge-agent:v1" already present on machine
+78s         Normal    Started                        pod/edge-agent-558df559-74pxd          Started container agent
+78s         Normal    Started                        pod/edge-agent-558df559-wjt8c          Started container agent
+78s         Normal    Started                        pod/edge-agent-558df559-p4ntd          Started container agent
+68s         Normal    ScalingReplicaSet              deployment/edge-agent                  Scaled up replica set edge-agent-558df559 to 8 from 7
+68s         Normal    SuccessfulCreate               replicaset/edge-agent-558df559         Created pod: edge-agent-558df559-q8rzw
+68s         Normal    SuccessfulRescale              horizontalpodautoscaler/edge-agent     New size: 8; reason: cpu resource utilization (percentage of request) above target
+66s         Normal    Pulled                         pod/edge-agent-558df559-q8rzw          Container image "cnc302/edge-agent:v1" already present on machine
+66s         Normal    Created                        pod/edge-agent-558df559-q8rzw          Created container agent
+65s         Normal    Started                        pod/edge-agent-558df559-q8rzw          Started container agent
+=== Describe HPA ===
+Name:                                                  edge-agent
+Namespace:                                             cnc302
+Labels:                                                <none>
+Annotations:                                           <none>
+CreationTimestamp:                                     Wed, 09 Dec 2026 18:14:47 +0000
+Reference:                                             Deployment/edge-agent
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  107% (107m) / 70%
+Min replicas:                                          1
+Max replicas:                                          8
+Behavior:
+  Scale Up:
+    Stabilization Window: 60 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods     Value: 4    Period: 15 seconds
+      - Type: Percent  Value: 100  Period: 15 seconds
+  Scale Down:
+    Stabilization Window: 180 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Percent  Value: 100  Period: 15 seconds
+Deployment pods:       8 current / 8 desired
+Conditions:
+  Type            Status  Reason             Message
+  ----            ------  ------             -------
+  AbleToScale     True    ScaleUpStabilized  recent recommendations were lower than current one, applying the lowest recent recommendation
+  ScalingActive   True    ValidMetricFound   the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  True    TooManyReplicas    the desired replica count is more than the maximum replica count
+Events:
+  Type     Reason                        Age                    From                       Message
+  ----     ------                        ----                   ----                       -------
+  Normal   SuccessfulRescale             4m53s                  horizontal-pod-autoscaler  New size: 2; reason: cpu resource utilization (percentage of request) above target
+  Warning  FailedGetResourceMetric       3m38s (x7 over 6m8s)   horizontal-pod-autoscaler  failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+  Warning  FailedComputeMetricsReplicas  3m38s (x7 over 6m8s)   horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+  Warning  FailedGetResourceMetric       3m23s (x3 over 5m23s)  horizontal-pod-autoscaler  failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+  Warning  FailedComputeMetricsReplicas  3m23s (x3 over 5m23s)  horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+  Normal   SuccessfulRescale             3m8s                   horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             83s                    horizontal-pod-autoscaler  New size: 7; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             68s                    horizontal-pod-autoscaler  New size: 8; reason: cpu resource utilization (percentage of request) above target
+=== Describe any non-Running or restarted pods ===
+--- describe edge-agent-558df559-6c7rz ---
+Status:           Running
+IP:               10.42.1.7
+IPs:
+--
+    State:          Running
+      Started:      Wed, 09 Dec 2026 18:17:38 +0000
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     800m
+--- describe edge-agent-558df559-74pxd ---
+Status:           Running
+IP:               10.42.1.12
+IPs:
+--
+    State:          Running
+      Started:      Wed, 09 Dec 2026 18:19:53 +0000
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     800m
+--- describe edge-agent-558df559-dwd88 ---
+Status:           Running
+IP:               10.42.1.6
+IPs:
+--
+    State:          Running
+      Started:      Wed, 09 Dec 2026 18:17:36 +0000
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     800m
+--- describe edge-agent-558df559-g6h7g ---
+Status:           Running
+IP:               10.42.1.9
+IPs:
+--
+    State:          Running
+      Started:      Wed, 09 Dec 2026 18:19:52 +0000
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     800m
+--- describe edge-agent-558df559-p4ntd ---
+Status:           Running
+IP:               10.42.1.11
+IPs:
+--
+    State:          Running
+      Started:      Wed, 09 Dec 2026 18:19:53 +0000
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     800m
+--- describe edge-agent-558df559-q8rzw ---
+Status:           Running
+IP:               10.42.1.13
+IPs:
+--
+    State:          Running
+      Started:      Wed, 09 Dec 2026 18:20:06 +0000
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     800m
+--- describe edge-agent-558df559-rctd6 ---
+Status:           Running
+IP:               10.42.1.8
+IPs:
+--
+    State:          Running
+      Started:      Wed, 09 Dec 2026 18:18:04 +0000
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     800m
+--- describe edge-agent-558df559-wjt8c ---
+Status:           Running
+IP:               10.42.1.10
+IPs:
+--
+    State:          Running
+      Started:      Wed, 09 Dec 2026 18:19:53 +0000
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     800m

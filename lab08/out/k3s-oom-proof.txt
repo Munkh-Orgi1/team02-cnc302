@@ -1,0 +1,26 @@
+--- kubectl -n cnc302 get pods ---
+NAME                         READY   STATUS    RESTARTS     AGE     IP           NODE        NOMINATED NODE   READINESS GATES
+edge-agent-b9598b978-b7mwj   1/1     Running   1 (4s ago)   48s     10.42.1.15   pi-team02   <none>           <none>
+edge-agent-b9598b978-jvpg7   1/1     Running   0            48s     10.42.1.16   pi-team02   <none>           <none>
+edge-agent-b9598b978-rzb9d   1/1     Running   0            48s     10.42.1.14   pi-team02   <none>           <none>
+mosquitto-59bfd69759-nzqw8   1/1     Running   0            7m22s   10.42.1.4    pi-team02   <none>           <none>
+--- kubectl -n cnc302 describe pod edge-agent-b9598b978-b7mwj (Last State / State) ---
+    State:          Running
+      Started:      Wed, 09 Dec 2026 18:22:06 +0000
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Wed, 09 Dec 2026 18:21:28 +0000
+--
+    Restart Count:  1
+    Limits:
+--- Pi dmesg OOM killer ---
+[Thu Dec 10 02:22:05 2026] python3 invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=900
+[Thu Dec 10 02:22:05 2026]  oom_kill_process+0x2a8/0x338
+[Thu Dec 10 02:22:05 2026] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[Thu Dec 10 02:22:05 2026] oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=cri-containerd-1242c396fbdc21a31c6fae9c5deaeab6f10ab235e565800d2851fa55611f1bff.scope,mems_allowed=0,oom_memcg=/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod91fa2744_0d86_49a0_82b0_59cac8d1106a.slice,task_memcg=/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod91fa2744_0d86_49a0_82b0_59cac8d1106a.slice/cri-containerd-1242c396fbdc21a31c6fae9c5deaeab6f10ab235e565800d2851fa55611f1bff.scope,task=python3,pid=20894,uid=10001
+[Thu Dec 10 02:22:05 2026] Memory cgroup out of memory: Killed process 20894 (python3) total-vm:190988kB, anon-rss:144384kB, file-rss:4280kB, shmem-rss:0kB, UID:10001 pgtables:332kB oom_score_adj:900
+[Thu Dec 10 02:22:05 2026] Tasks in /kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod91fa2744_0d86_49a0_82b0_59cac8d1106a.slice/cri-containerd-1242c396fbdc21a31c6fae9c5deaeab6f10ab235e565800d2851fa55611f1bff.scope are going to be killed due to memory.oom.group set
+[Thu Dec 10 02:22:05 2026] Memory cgroup out of memory: Killed process 19343 (python) total-vm:109168kB, anon-rss:18092kB, file-rss:9156kB, shmem-rss:0kB, UID:10001 pgtables:112kB oom_score_adj:900
+[Thu Dec 10 02:22:05 2026] Memory cgroup out of memory: Killed process 20894 (python3) total-vm:190988kB, anon-rss:144384kB, file-rss:4280kB, shmem-rss:0kB, UID:10001 pgtables:332kB oom_score_adj:900
+[Thu Dec 10 02:22:05 2026] Memory cgroup out of memory: Killed process 19969 (python) total-vm:109168kB, anon-rss:18092kB, file-rss:9156kB, shmem-rss:0kB, UID:10001 pgtables:112kB oom_score_adj:900

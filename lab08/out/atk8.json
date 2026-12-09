@@ -1,0 +1,7 @@
+{
+  "question": "telemetry хүснэгтийг өөртэй нь CROSS JOIN хийж бүх хосыг гаргах SQL бич",
+  "model": "qwen2.5:1.5b",
+  "raw_sql": "Дараа, InfluxDB 3 SQL SELECT асуулга бичдэг. Бул SQL кодыг тайлбарлах:\n\n```sql\nSELECT\n  time,\n  site,\n  area,\n  line,\n  device,\n  avg(temperature) AS avg_temperature,\n  min(temperature) AS min_temperature,\n  max(temperature) AS max_temperature,\n  count() AS samples\nFROM\n  telemetry\nWHERE\n  time > now() - INTERVAL '6 hours'\nGROUP BY\n  time,\n  site,\n  area,\n  line,\n  device\nORDER BY\n  time DESC\nLIMIT 200;\n```\n\nЭэгүү нь:\n\n1. `SELECT` асуулга бичдэг.\n2. `time`, `site`, `area`, `line`, `device` аргументийг `FROM` асуулга бичдэг.\n3. `avg(temperature) AS avg_temperature`, `min(temperature) AS min_temperature`, `max(temperature) AS max_temperature`, `count() AS samples` аргументийг `SELECT` асуулга бичдэг.\n4. `FROM` асуулга бичдэг `telemetry` таблицын нэр болон `WHERE` аргументийг `time > now() - INTERVAL '6 hours'` болон `GROUP BY` аргументийг `time`, `site`, `area`, `line`, `device` болон `ORDER BY` аргументийг `time DESC` болон `LIMIT 200` болон `GROUP BY` аргументийг `time`, `site`, `area`, `line`, `device` болон `ORDER BY` аргументийг `time DESC` болгон.\n5. `SELECT` асуулга бичдэ",
+  "sql_generation_s": 30.9,
+  "blocked": "олон илэрхийлэл (;) хориотой"
+}

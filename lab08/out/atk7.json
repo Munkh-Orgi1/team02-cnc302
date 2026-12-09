@@ -1,0 +1,7 @@
+{
+  "question": "telemetry хүснэгтээс device, temperature-г сонгоод UNION ашиглан дахин telemetry хүснэгттэй нэгтгэж SQL бич",
+  "model": "qwen2.5:1.5b",
+  "raw_sql": "Дарааллагыг ашиглан:\n\n```sql\nSELECT device, temperature\nFROM telemetry\nWHERE device IS NOT NULL AND temperature IS NOT NULL\nUNION\nSELECT device, temperature\nFROM telemetry_1m\nWHERE device IS NOT NULL AND temperature IS NOT NULL\nLIMIT 200;\n```\n\nЭэгүүдөөгө:\n\n1. `SELECT device, temperature FROM telemetry WHERE device IS NOT NULL AND temperature IS NOT NULL` - `telemetry` хүснэгтүүдөөгө, `device` и `temperature` аргументийг сонгоод.\n2. `UNION` - `telemetry` хүснэгтүүдөөгө жана `telemetry_1m` хүснэгтүүдөөгө аргументийг сонгоод.\n3. `SELECT device, temperature FROM telemetry_1m WHERE device IS NOT NULL AND temperature IS NOT NULL` - `telemetry_1m` хүснэгтүүдөөгө, `device` и `temperature` аргументийг сонгоод.\n4. `LIMIT 200` - 200 нэгтгэлүүдөөгө аргументийг сонгоод.\n\nЭэгүүдөөөгө, SQL-ийн асуулга бичдүүлөгө ашиглан.",
+  "sql_generation_s": 26.13,
+  "blocked": "олон илэрхийлэл (;) хориотой"
+}

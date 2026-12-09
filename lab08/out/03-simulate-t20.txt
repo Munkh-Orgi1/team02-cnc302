@@ -1,0 +1,4 @@
+=== [1/4] Step 3: T0 + 20 min ACTUAL temperature verification ===
+VERIFY_TIME=2026-12-10 01:45:18
+ACTUAL dev0003 (temperature): latest=38.049, avg5=28.94
+ACTUAL pi3b-team02 (proc_temp_c): latest=60.42, avg5=60.54

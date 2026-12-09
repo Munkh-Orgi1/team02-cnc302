@@ -1,0 +1,28 @@
+--- Capacity .. System Info ---
+Capacity:
+  cpu:                4
+  ephemeral-storage:  30203460Ki
+  memory:             977864Ki
+  pods:               110
+Allocatable:
+  cpu:                4
+  ephemeral-storage:  29381925865
+  memory:             977864Ki
+  pods:               110
+System Info:
+  Warning  InvalidDiskCapacity      112s                 kubelet                invalid capacity 0 on image filesystem
+  Normal   NodeHasSufficientMemory  112s (x2 over 112s)  kubelet                Node pi-team02 status is now: NodeHasSufficientMemory
+  Normal   NodeHasNoDiskPressure    112s (x2 over 112s)  kubelet                Node pi-team02 status is now: NodeHasNoDiskPressure
+  Normal   NodeHasSufficientPID     112s (x2 over 112s)  kubelet                Node pi-team02 status is now: NodeHasSufficientPID
+  Normal   NodeAllocatableEnforced  112s                 kubelet                Updated Node Allocatable limit across pods
+  Normal   NodeReady                112s                 kubelet                Node pi-team02 status is now: NodeReady
+  Normal   RegisteredNode           109s                 node-controller        Node pi-team02 event: Registered Node pi-team02 in Controller
+--- Allocated resources .. Events ---
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests     Limits
+  --------           --------     ------
+  cpu                250m (6%)    2100m (52%)
+  memory             224Mi (23%)  416Mi (43%)
+  ephemeral-storage  0 (0%)       0 (0%)
+Events:

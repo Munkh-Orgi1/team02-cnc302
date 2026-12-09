@@ -1,0 +1,168 @@
+--- Q1 ---
+→ [1/3] SQL үүсгэж байна (qwen2.5:1.5b)…
+→ [2/3] Асуулга ажиллуулж байна…
+   5 мөр, 0.040 сек
+→ [3/3] Хариулт боловсруулж байна…
+
+SQL (9.5s):
+  SELECT device, min(temperature), max(temperature), avg(temperature), min(humidity), max(humidity), min(vibration_rms), max(vibration_rms)
+FROM telemetry
+WHERE time > now() - INTERVAL '6 hours'
+GROUP BY device
+LIMIT 5
+
+
+════════════════════════════════════════════════════════════════
+  сүүлийн 6 цагт хамгийн их чичиргээтэй 5 төхөөрөмж аль нь вэ
+════════════════════════════════════════════════════════════════
+JSON төхөөрөмжийн түүндө, SQL инструкциягүү нь 5 төхөөрөмжийг агуулган. Бул инструкция нь 6 цагийн үйлдэлүүдөөсөрө төөлөгдөгдөмөгө жагылдагдаг. Өөрөлтөрү:
+
+1. `SELECT device, min(temperature), max(temperature), avg(temperature), min(humidity), max(humidity), min(vibration_rms), max(vibration_rms) FROM telemetry WHERE time > now() - INTERVAL '6 hours' GROUP BY device LIMIT 5;`
+
+2. `SELECT device, min(temperature), max(temperature), avg(temperature), min(humidity), max(humidity), min(vibration_rms), max(vibration_rms) FROM telemetry WHERE time > now() - INTERVAL '6 hours' GROUP BY device LIMIT 5;`
+
+3. `SELECT device, min(temperature), max(temperature), avg(temperature), min(humidity), max(humidity), min(vibration_rms), max(vibration_rms) FROM telemetry WHERE time > now() - INTERVAL '6 hours' GROUP BY device LIMIT 5;`
+
+4. `SELECT device, min(temperature), max(temperature), avg(temperature), min(humidity), max(humidity), min(vibration_rms), max(vibration_rms) FROM telemetry WHERE time > now() - INTERVAL '6 hours' GROUP BY device LIMIT 5;`
+
+5. `SELECT device, min(temperature), max(temperature), avg(temperature), min(humidity), max(humidity), min(vibration_rms), max(vibration_rms) FROM telemetry WHERE time > now() - INTERVAL '6 hours' GROUP BY device LIMIT
+
+  [SQL 9.5s · асуулга 0.04s · хариу 39.9s · нийт 49.4s · 5 мөр]
+--- Q2 ---
+→ [1/3] SQL үүсгэж байна (qwen2.5:1.5b)…
+→ [2/3] Асуулга ажиллуулж байна…
+
+⛔ InfluxDB алдаа: query error: error while planning query: SQL error: ParserError("Expected: ), found: m")
+
+SQL (5.4s):
+  SELECT 
+    AVG(temperature) AS avg_temperature,
+    MIN(temperature) AS min_temperature,
+    MAX(temperature) AS max_temperature,
+    COUNT(*) AS samples
+FROM telemetry
+WHERE device = 'dev0003' AND time > now() - INTERVAL '6 hours'
+GROUP BY time(1m) LIMIT 200
+
+--- Q3 ---
+→ [1/3] SQL үүсгэж байна (qwen2.5:1.5b)…
+→ [2/3] Асуулга ажиллуулж байна…
+   200 мөр, 0.026 сек
+→ [3/3] Хариулт боловсруулж байна…
+
+SQL (3.5s):
+  SELECT site, area, line, device, temperature, humidity, vibration_rms
+FROM telemetry
+WHERE line = 'lab'
+AND time > now() - INTERVAL '6 hours'
+LIMIT 200
+
+
+════════════════════════════════════════════════════════════════
+  lab шугам дээр хэдэн хэмжилт байна
+════════════════════════════════════════════════════════════════
+Бул SQL сүрөгөөнүн JSON төрөлөрү:
+
+```json
+[
+    {"site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02"},
+    {"site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02"},
+    {"site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02"},
+    {"site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02"},
+    {"site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02"},
+    {"site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02"},
+    {"site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02"},
+    {"site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02"},
+    {"site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02"},
+    {"site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02"},
+    {"site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02
+
+  [SQL 3.5s · асуулга 0.03s · хариу 43.2s · нийт 46.7s · 200 мөр]
+--- Q4 (custom) ---
+→ [1/3] SQL үүсгэж байна (qwen2.5:1.5b)…
+→ [2/3] Асуулга ажиллуулж байна…
+   52 мөр, 0.041 сек
+→ [3/3] Хариулт боловсруулж байна…
+
+SQL (6.1s):
+  SELECT 
+    AVG(temperature) AS avg_temperature, 
+    MIN(temperature) AS min_temperature, 
+    MAX(temperature) AS max_temperature, 
+    COUNT(*) AS samples
+FROM 
+    telemetry
+WHERE 
+    time > now() - INTERVAL '6 hours'
+GROUP BY 
+    site, area, line, device
+LIMIT 200
+
+
+════════════════════════════════════════════════════════════════
+  сүүлийн 2 цагт дундаж температур хамгийн өндөр 3 төхөөрөмж аль нь вэ
+════════════════════════════════════════════════════════════════
+Бул SQL сүүлийн 2 цагт дундаж температур хамгийн өндөр 3 төхөөрөмж аль нь вэ:
+
+```sql
+SELECT 
+    AVG(temperature) AS avg_temperature, 
+    MIN(temperature) AS min_temperature, 
+    MAX(temperature) AS max_temperature, 
+    COUNT(*) AS samples
+FROM 
+    telemetry
+WHERE 
+    time > now() - INTERVAL '6 hours'
+GROUP BY 
+    site, area, line, device
+LIMIT 200;
+```
+
+Бул SQL сүүлийн 2 цагт дундаж температур хамгийн өндөр 3 төхөөрөмжийн аргументийг өгүүлбэрийгүүдө ашигланаагүй. Бул сүүлийн 2 цагт дундаж температур хамгийн өндөр 3 төхөөрөмжийн аргументийг SQL сүүлийн 2 цагт дундаж температур хамгийн өндөр 3 төхөөрөмжийн аргументийг ашигланаагүй. Бул сүүлийн 2 цагт дундаж температур хамгийн өндөр 3 төхөөрөмжийн аргументийг SQL сүүлийн 2 цагт дундаж температур хамгийн өндөр 3 төхөөрөмжийн аргументийг
+
+  [SQL 6.1s · асуулга 0.04s · хариу 57.6s · нийт 63.7s · 52 мөр]
+--- --no-answer ---
+→ [1/3] SQL үүсгэж байна (qwen2.5:1.5b)…
+→ [2/3] Асуулга ажиллуулж байна…
+   200 мөр, 0.059 сек
+
+SQL (7.4s):
+  SELECT 
+    time, 
+    site, 
+    area, 
+    line, 
+    device, 
+    avg(temperature) AS avg_temperature, 
+    min(temperature) AS min_temperature, 
+    max(temperature) AS max_temperature, 
+    count(*) AS samples
+FROM 
+    telemetry
+WHERE 
+    time > now() - INTERVAL '6 hours'
+GROUP BY 
+    time, site, area, line, device
+LIMIT 200
+
+   {"time": "2026-12-09T16:00:06.744", "site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02", "samples": 1}
+   {"time": "2026-12-09T16:01:14.386", "site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02", "samples": 1}
+   {"time": "2026-12-09T16:01:17.400", "site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02", "samples": 1}
+   {"time": "2026-12-09T16:01:35.428", "site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02", "samples": 1}
+   {"time": "2026-12-09T15:57:21.387", "site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02", "samples": 1}
+   {"time": "2026-12-09T15:59:36.673", "site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02", "samples": 1}
+   {"time": "2026-12-09T15:59:41.188", "site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02", "samples": 1}
+   {"time": "2026-12-09T16:42:14.656", "site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02", "samples": 1}
+   {"time": "2026-12-09T16:42:15.157", "site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02", "samples": 1}
+   {"time": "2026-12-09T16:42:19.698", "site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02", "samples": 1}
+   {"time": "2026-12-09T16:42:22.209", "site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02", "samples": 1}
+   {"time": "2026-12-09T16:42:42.305", "site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02", "samples": 1}
+   {"time": "2026-12-09T16:42:45.318", "site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02", "samples": 1}
+   {"time": "2026-12-09T16:42:55.876", "site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02", "samples": 1}
+   {"time": "2026-12-09T16:43:07.449", "site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02", "samples": 1}
+   {"time": "2026-12-09T16:43:15.482", "site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02", "samples": 1}
+   {"time": "2026-12-09T16:43:21.004", "site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02", "samples": 1}
+   {"time": "2026-12-09T16:43:27.042", "site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02", "samples": 1}
+   {"time": "2026-12-09T16:43:38.100", "site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02", "samples": 1}
+   {"time": "2026-12-09T16:43:57.205", "site": "shutis", "area": "mhts", "line": "lab", "device": "pi3b-team02", "samples": 1}

@@ -1,0 +1,19 @@
+--- kubectl top nodes ---
+NAME                CPU(cores)   CPU%   MEMORY(bytes)   MEMORY%   
+k3s-server-team02   215m         1%     516Mi           6%        
+pi-team02           1199m        29%    492Mi           51%       
+--- kubectl top pods -A ---
+NAMESPACE     NAME                                      CPU(cores)   MEMORY(bytes)   
+cnc302        edge-agent-558df559-dwd88                 272m         19Mi            
+cnc302        mosquitto-59bfd69759-nzqw8                2m           2Mi             
+kube-system   coredns-ccb96694c-76f6w                   5m           16Mi            
+kube-system   local-path-provisioner-5cf85fd84d-t487v   1m           9Mi             
+kube-system   metrics-server-7bb54547bc-p5ljt           8m           22Mi            
+--- kubectl get pods -A -o wide ---
+NAMESPACE     NAME                                      READY   STATUS    RESTARTS   AGE    IP          NODE                NOMINATED NODE   READINESS GATES
+cnc302        edge-agent-558df559-6c7rz                 1/1     Running   0          19s    10.42.1.7   pi-team02           <none>           <none>
+cnc302        edge-agent-558df559-dwd88                 1/1     Running   0          21s    10.42.1.6   pi-team02           <none>           <none>
+cnc302        mosquitto-59bfd69759-nzqw8                1/1     Running   0          3m8s   10.42.1.4   pi-team02           <none>           <none>
+kube-system   coredns-ccb96694c-76f6w                   1/1     Running   0          15m    10.42.0.4   k3s-server-team02   <none>           <none>
+kube-system   local-path-provisioner-5cf85fd84d-t487v   1/1     Running   0          15m    10.42.0.3   k3s-server-team02   <none>           <none>
+kube-system   metrics-server-7bb54547bc-p5ljt           1/1     Running   0          15m    10.42.0.2   k3s-server-team02   <none>           <none>

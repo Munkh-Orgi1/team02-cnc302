@@ -370,17 +370,31 @@ def cmd_simulate(a) -> int:
         mx, my = statistics.fmean(xs), statistics.fmean(temps)
         num = sum((x - mx) * (y - my) for x, y in zip(xs, temps))
         den = sum((x - mx) ** 2 for x in xs) or 1
-        slope = num / den                      # °C / минут
+        slope = num / den                      # °C / минут (суурь шугаман)
         pred = temps[-1] + slope * a.minutes
-        print(f"{dev}: одоо {temps[-1]:.2f}°C, "
-              f"{a.minutes:g} мин дараа {pred:.2f}°C "
-              f"(хандлага {slope:+.3f} °C/мин, {len(pts)} дээж, "
-              f"{xs[-1]:.1f} мин цонх)")
-        if pred > a.temp_alarm:
+
+        # Сайжруулалт (б + в): хөдөлгөөнт дундаж (MA-5) хандлага + 95% итгэлийн интервал
+        w = min(5, max(2, len(temps) // 4))
+        ma = [statistics.fmean(temps[max(0, i - w + 1):i + 1]) for i in range(len(temps))]
+        my_ma = statistics.fmean(ma)
+        slope_ma = sum((x - mx) * (y - my_ma) for x, y in zip(xs, ma)) / den
+        # Хазайлт ба 95% CI (1.96 * SE)
+        intercept_ma = my_ma - slope_ma * mx
+        resid = [y - (intercept_ma + slope_ma * x) for x, y in zip(xs, temps)]
+        s2 = sum(r * r for r in resid) / max(1, len(pts) - 2)
+        x_future = xs[-1] + a.minutes
+        se_pred = (s2 * (1.0 + 1.0 / len(pts) + ((x_future - mx) ** 2) / den)) ** 0.5
+        ci95 = 1.96 * se_pred
+        pred_ma = ma[-1] + slope_ma * a.minutes
+
+        print(f"{dev}: одоо {temps[-1]:.2f}°C (MA-{w} {ma[-1]:.2f}°C), "
+              f"{a.minutes:g} мин таамаг: шугаман={pred:.2f}°C ({slope:+.3f} °C/мин) | "
+              f"MA+CI={pred_ma:.2f}°C ± {ci95:.2f}°C (95% CI [{pred_ma-ci95:.2f}, {pred_ma+ci95:.2f}], "
+              f"хандлага {slope_ma:+.3f} °C/мин, {len(pts)} дээж, {xs[-1]:.1f} мин цонх)")
+        if pred_ma > a.temp_alarm or pred > a.temp_alarm:
             print(f"  ⚠ {a.minutes} минутын дараа {a.temp_alarm}°C давна "
                   f"— урьдчилсан дохиолол")
-    print("\nЭнэ бол хамгийн энгийн зан төлөвийн загвар. Бодит ихэрт "
-          "физик загвар эсвэл ML ашиглана (Лаб 6-ийн загвар энд орж болно).")
+    print("\nЗан төлөвийн загвар: суурь шугаман экстраполяци vs сайжруулсан MA-5 + 95% итгэлийн интервал (б+в).")
     return 0
 
 

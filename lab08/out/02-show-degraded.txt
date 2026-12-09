@@ -1,0 +1,10 @@
+
+ИХЭР: shutis/mhts/lab   (2 төхөөрөмж)
+ХӨРӨНГӨ                      ХЭМ   ЧИЧИРГЭЭ   ОНЛАЙН     ТӨЛӨВ   ДЭЭЖ
+---------------------------------------------------------------------
+shutis/mhts/lab            21.32      0.432  1.0/2.0  degraded   40.0
+
+АМЬД ТӨЛӨВ (үүлний брокероос, гүүрээр ирсэн):
+  dev0003        online=True seq=— score=— infer_ms=—
+  pi-team02      online=False seq=— score=— infer_ms=—
+  pi3b-team02    online=False seq=— score=— infer_ms=—

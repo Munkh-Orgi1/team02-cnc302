@@ -1,0 +1,12 @@
+NAME                                             REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/edge-agent   Deployment/edge-agent   cpu: 8%/70%   1         3         1          7m47s
+
+NAME                             READY   STATUS        RESTARTS   AGE     IP           NODE        NOMINATED NODE   READINESS GATES
+pod/edge-agent-b9598b978-7p66d   1/1     Terminating   0          21s     10.42.1.23   pi-team02   <none>           <none>
+pod/edge-agent-b9598b978-896s2   1/1     Terminating   0          21s     10.42.1.18   pi-team02   <none>           <none>
+pod/edge-agent-b9598b978-8m5l5   1/1     Terminating   0          21s     10.42.1.22   pi-team02   <none>           <none>
+pod/edge-agent-b9598b978-9kdc5   1/1     Terminating   0          21s     10.42.1.21   pi-team02   <none>           <none>
+pod/edge-agent-b9598b978-rzb9d   1/1     Running       0          73s     10.42.1.14   pi-team02   <none>           <none>
+pod/edge-agent-b9598b978-v5m98   1/1     Terminating   0          21s     10.42.1.20   pi-team02   <none>           <none>
+pod/edge-agent-b9598b978-zc4td   1/1     Terminating   0          21s     10.42.1.19   pi-team02   <none>           <none>
+pod/mosquitto-59bfd69759-nzqw8   1/1     Running       0          7m47s   10.42.1.4    pi-team02   <none>           <none>

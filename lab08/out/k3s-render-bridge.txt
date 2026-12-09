@@ -1,0 +1,22 @@
+── үүсгэсэн bridge.conf (нууц үггүй) ──
+# ирмэг → үүл гүүр. __…__ утгыг initContainer орлуулна.
+connection cloud
+address 192.168.137.1:1883
+remote_clientid edge-pi3b-team02
+
+# out = ирмэгээс үүл рүү (телеметр), in = үүлээс ирмэг рүү (команд, OTA)
+topic cnc302/shutis/# out 1
+topic cnc302/shutis/mhts/lab/+/cmd    in 1
+topic cnc302/shutis/mhts/lab/+/config in 1
+topic cnc302/shutis/mhts/lab/+/ota/#  in 1
+
+# false = үүл унаад дахин холбогдоход дараалал ХАДГАЛАГДАНА
+cleansession false
+local_cleansession false
+restart_timeout 5 60
+
+notifications true
+notification_topic cnc302/shutis/mhts/lab/pi3b-team02/bridge/state
+
+# Лаб 2-ын эцэст (EMQX-д нэвтрэлт асаах үед) тайлбарыг арилгана:
+#remote_username edge-pi3b-01

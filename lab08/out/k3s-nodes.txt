@@ -1,0 +1,3 @@
+NAME                STATUS   ROLES                  AGE   VERSION        INTERNAL-IP       EXTERNAL-IP       OS-IMAGE                       KERNEL-VERSION                      CONTAINER-RUNTIME          ARCH    LAYER
+k3s-server-team02   Ready    control-plane,master   12m   v1.31.4+k3s1   172.17.0.2        192.168.137.1     K3s v1.31.4+k3s1               6.18.54.1-microsoft-standard-WSL2   containerd://1.7.23-k3s2   amd64   
+pi-team02           Ready    <none>                 16s   v1.31.4+k3s1   192.168.137.212   192.168.137.212   Debian GNU/Linux 13 (trixie)   6.18.50+rpt-rpi-v8                  containerd://1.7.23-k3s2   arm64   edge

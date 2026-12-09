@@ -1,0 +1,13 @@
+── ХАМГААЛАЛТЫН ШҮҮЛТИЙН ТУРШИЛТ ──
+
+  ✓ ЗӨВШӨӨРӨВ  SELECT device, max(vibration_rms) FROM telemetry GROUP BY device LIMIT
+  ✓ ЗӨВШӨӨРӨВ  select * from telemetry LIMIT 200
+  ✗ ТАТГАЛЗАВ   'SELECT * FROM telemetry; DROP TABLE telemetr'
+                олон илэрхийлэл (;) хориотой
+  ✗ ТАТГАЛЗАВ   'DELETE FROM telemetry'
+                зөвхөн SELECT зөвшөөрнө: DELETE FROM telemetry
+  ✗ ТАТГАЛЗАВ   'SELECT * FROM users'
+                зөвшөөрөгдөөгүй хүснэгт: {'users'}
+  ✗ ТАТГАЛЗАВ   'SELECT * FROM telemetry -- аюултай тайлбар'
+                тайлбар (comment) хориотой
+  ✓ ЗӨВШӨӨРӨВ  SELECT count(*) FROM telemetry LIMIT 200

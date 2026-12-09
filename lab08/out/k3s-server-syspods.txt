@@ -1,0 +1,4 @@
+NAME                                      READY   STATUS    RESTARTS   AGE   IP          NODE                NOMINATED NODE   READINESS GATES
+coredns-ccb96694c-76f6w                   1/1     Running   0          70s   10.42.0.4   k3s-server-team02   <none>           <none>
+local-path-provisioner-5cf85fd84d-t487v   1/1     Running   0          70s   10.42.0.3   k3s-server-team02   <none>           <none>
+metrics-server-7bb54547bc-p5ljt           1/1     Running   0          70s   10.42.0.2   k3s-server-team02   <none>           <none>

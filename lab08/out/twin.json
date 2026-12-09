@@ -1,0 +1,31 @@
+{
+  "version": "2.0",
+  "created_at": 1796837017926,
+  "uns": {
+    "site": "shutis",
+    "area": "mhts",
+    "line": "lab"
+  },
+  "nodes": {
+    "shutis": {
+      "type": "site",
+      "children": [
+        "mhts"
+      ]
+    },
+    "shutis/mhts": {
+      "type": "area",
+      "children": [
+        "lab"
+      ]
+    },
+    "shutis/mhts/lab": {
+      "type": "line",
+      "devices": [
+        "pi3b-team02",
+        "dev0003"
+      ]
+    }
+  },
+  "devices": {}
+}
