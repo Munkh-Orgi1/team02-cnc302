@@ -1,0 +1,5 @@
+   9400  6.2 50080 /home/cnc302/cnc302/edge/.venv/bin/python agent/edge_agent.py --detector ../lab06/models/model_int8.tflite --threads 2 --interval 0.5 --anomaly-rate 0.05 --count 600 --filter --health-every 15
+   9400  2.2 50092 /home/cnc302/cnc302/edge/.venv/bin/python agent/edge_agent.py --detector ../lab06/models/model_int8.tflite --threads 2 --interval 0.5 --anomaly-rate 0.05 --count 600 --filter --health-every 15
+   9400  1.4 50092 /home/cnc302/cnc302/edge/.venv/bin/python agent/edge_agent.py --detector ../lab06/models/model_int8.tflite --threads 2 --interval 0.5 --anomaly-rate 0.05 --count 600 --filter --health-every 15
+   9400  1.1 50092 /home/cnc302/cnc302/edge/.venv/bin/python agent/edge_agent.py --detector ../lab06/models/model_int8.tflite --threads 2 --interval 0.5 --anomaly-rate 0.05 --count 600 --filter --health-every 15
+   9400  0.9 50096 /home/cnc302/cnc302/edge/.venv/bin/python agent/edge_agent.py --detector ../lab06/models/model_int8.tflite --threads 2 --interval 0.5 --anomaly-rate 0.05 --count 600 --filter --health-every 15
