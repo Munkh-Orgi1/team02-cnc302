@@ -73,6 +73,17 @@ Pi дээр зэрэг ажилласан: `measure_stack.sh --role edge --watch
 
 Ханалтын шинжилгээ, багтаамжийн томьёо, график ба үзүүлэн.
 
+
+### Терминалын баталгаа (PowerShell / WSL + Raspberry Pi)
+
+![Зураг 4.1 — Pi 3B+ суурь төлөв ба ирмэгийн mosquitto шатлалт ачааллын тест](out/shots/01-baseline-edge-ramp.jpeg)
+
+![Зураг 4.2 — Өгсөх урсгалын ачаалал ба Pi 128 MiB контейнерийн OOMKilled нотолгоо (CONSTRAINT_MEMCG)](out/shots/02-uplink-oom-evidence.jpeg)
+
+![Зураг 4.3 — Үүлний EMQX 5.8.6 шатлалт ачааллын тест ба CSV хэмжилт](out/shots/03-cloud-ramp-emqx.jpeg)
+
+![Зураг 4.4 — EMQX Rule Engine дохиолол, метрик, CPU өөрчлөлт ба саатлын хэмжилт](out/shots/04-rule-engine-latency.jpeg)
+
 ---
 
 ## 2. Үр дүн
@@ -507,3 +518,4 @@ CPU 6 % байсан тул 90 % шүүлт хийхэд ч хангалттай
 | `lab04/out/l4-034-*.log` | Гурван uplink гүйлтийн emqtt-bench гаралт |
 | `lab04/out/l4-05-*.txt`, `.json` | Rule engine-ийн нотолгоо |
 | `lab04/out/oom-evidence.txt` | Kernel memcg OOM-ын бүрэн лог |
+- `lab04/out/shots/01-baseline-edge-ramp.jpeg` – `04-rule-engine-latency.jpeg` — Windows PowerShell терминалын баталгааны зургууд
