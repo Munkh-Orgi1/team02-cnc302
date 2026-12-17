@@ -169,6 +169,17 @@ sleep 15; kill -9 %1        # (а)
 sleep 15; kill -STOP %1     # (б)
 ```
 
+
+### 1.8 Терминалын баталгаа (PowerShell / WSL + Raspberry Pi)
+
+![Зураг 3.1 — Pi 3B+ суурь хэмжилт ба MQTT 5.0 Message Expiry / Topic Alias (80.1% хэмнэлт)](out/shots/01-edge-mqtt5-features.jpeg)
+
+![Зураг 3.2 — QoS 0/1/2 × 3 зам (loopback, LAN, bridge) саатлын хэмжилт](out/shots/02-qos-latency-matrix.jpeg)
+
+![Зураг 3.3 — Тэсрэлт (burst), 2000 байт ачаалал болон хуваалцсан захиалга (shared subscription)](out/shots/03-burst-payload-shared.jpeg)
+
+![Зураг 3.4 — Sparkplug B NBIRTH/NDATA, kill -9 NDEATH ба гүүр spBv1.0/# дамжуулахгүй баталгаа](out/shots/04-sparkplug-ndeath-bridge.jpeg)
+
 ---
 
 ## 2. Хэмжилтийн үр дүн
@@ -464,7 +475,6 @@ p99: 5.293 → **6.386 мс = +20.7 %**. p50 нь буурсан (4.470 → 3.91
 - **Eclipse Paho Python Client** — `CallbackAPIVersion.VERSION2`, v5.0 alias API.
 - **Raspberry Pi documentation** — Pi 3B+: BCM2837B0, Gigabit Ethernet, 4 × USB 2.0.
 - **Шууд туршилт** — mosquitto 2.0.22 (Pi), EMQX 5.8.6 (laptop), paho-mqtt 2.1.0 хоёр талд.
-- **Хиймэл оюуны туслах** — Claude (OpenCode) хэрэгслийг скрипт бичих, гаралтыг цэгцлэх, энэ тайланг бүтэцлэхэд ашигласан. **Бүх тоог хэмжилтийн файлаас шууд авсан** бөгөөд `lab03/out/*.csv` ба `*.txt`-ээр баталгаажуулж болно. Хэмжилтийн команд бүрийг гараар ажиллуулж, гаралтыг шалгасан.
 
 ---
 
@@ -496,6 +506,8 @@ p99: 5.293 → **6.386 мс = +20.7 %**. p50 нь буурсан (4.470 → 3.91
 `lab03/uns-schema.md` — UNS схем, 12 жишээ сэдэв, 10 жилийн өргөтгөлийн шинжилгээ.
 
 ---
+
+- `out/shots/01-edge-mqtt5-features.jpeg` – `04-sparkplug-ndeath-bridge.jpeg` — Windows PowerShell терминалын баталгааны зургууд
 
 ## Хавсралт А — Sparkplug B-ийн түүхий гаралт
 
