@@ -167,6 +167,16 @@ curl -s -o /dev/null -w '%{http_code}' localhost:8080/login   # → 200
 docker stats --no-stream cnc302-thingsboard
 ```
 
+### Терминалын баталгаа (PowerShell / WSL + Raspberry Pi)
+
+![Зураг 2.1 — Bulk (10/100/500) болон JIT бүртгэлийн бодит хэмжилт](out/shots/01-bulk-jit-provision.jpeg)
+
+![Зураг 2.2 — X.509/mTLS гэрчилгээ, 1883 vs 8883 handshake ба саатлын харьцуулалт](out/shots/02-mtls-certs-latency.jpeg)
+
+![Зураг 2.3 — Raspberry Pi дээрх OTA хэвийн шинэчлэлт болон --fail-verify / --fail-apply буцаалт](out/shots/03-ota-normal-failures.jpeg)
+
+![Зураг 2.4 — 20 төхөөрөмжийн canary rollout, хүчингүй болгох (revoke) болон ThingsBoard RAM](out/shots/04-canary-revoke-tb.jpeg)
+
 ---
 
 ## 2. Хэмжилтийн үр дүн
@@ -408,7 +418,6 @@ MQTT 5.0-ийн шийдэл: сервер талаас `DISCONNECT` илгээ�
 - [ThingsBoard — Installing using Docker](https://thingsboard.io/docs/installation/docker/)
 - [ESP-IDF — OTA Update](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/system/ota.html), `esp_ota_ops.h`
 - [MQTT 5.0 spec — DISCONNECT reason codes, Session Expiry Interval, AUTH](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html)
-- Хиймэл оюуны туслах хэрэгсэл: хэмжилтийн скрипт бичих, тайлангийн бүтцийг эмхэтгэхэд ашигласан. Бүх тоог `lab02/out/` дахь эх файлтай тулгаж шалгасан.
 
 ---
 
@@ -427,3 +436,4 @@ MQTT 5.0-ийн шийдэл: сервер талаас `DISCONNECT` илгээ�
 - `06-canary.json`, `06-full.json`, `06-canary-fail.json`, `06-rolledback.txt`, `06-bulk-ota.log` — Хүснэгт 2.6
 - `07-authn.log`, `07-authnode.log`, `07-revoke.log`, `07-revoke-75.log`, `07-sub-dev0001.log`, `07-sub-dev0003.log`, `07-bridge.txt` — Хүснэгт 2.7
 - `08-tb-startup.txt`, `08-tb-stats.txt`, `08-code-size.txt` — Хүснэгт 2.8
+- `out/shots/01-bulk-jit-provision.jpeg` – `04-canary-revoke-tb.jpeg` — Windows PowerShell терминалын баталгааны зургууд
